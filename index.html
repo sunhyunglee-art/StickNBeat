@@ -46,7 +46,7 @@ body.mode-play #score .beat-line,body.mode-play #score .sub-line,body.practice #
 .cell.q{border-left:1px dashed var(--line)}
 body.is-playing .cell.q,body.hide-sub .cell.q{border-left-color:transparent}
 body.is-playing #score .sub-line,body.hide-sub #score .sub-line{display:none}
-.cell.on::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--on)}
+.cell.on::after{content:"";width:14px;height:14px;border-radius:999px;background:var(--on)}
 .cell.on.x::after{content:"✕";width:auto;height:auto;background:none;line-height:1}
 .cell.on.oh::after{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid var(--acc);background:transparent}
 .cell.on.cr::after{content:"✕";width:14.4px;height:14.4px;border-radius:50%;border:1.44px solid currentColor;background:none;font-size:.624rem;line-height:1;display:grid;place-items:center}
@@ -263,8 +263,16 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 }
 
 .edit-group{position:relative}
-.edit-group-close{position:absolute;top:-6px;right:8px;width:18px;height:18px;min-height:18px;padding:0;border:0!important;background:transparent!important;box-shadow:none!important;font-size:.8rem;font-weight:700;line-height:1;z-index:2}
+.edit-group-close{appearance:none;-webkit-appearance:none;outline:none;position:absolute;top:-6px;right:8px;width:auto;height:18px;min-height:18px;padding:0 7px;border:0!important;background:transparent!important;background-color:transparent!important;border-radius:0;box-shadow:none!important;font-size:.8rem;font-weight:900;line-height:1;z-index:2}
 @media (max-width:760px){.edit-group{position:fixed}}
+
+@media (pointer:coarse) and (max-height:500px){
+ .tempo-panel,.sub{display:none!important}
+}
+
+#tempo,#sub-edit,#help-panel{position:relative}
+.panel-close{appearance:none;-webkit-appearance:none;outline:none;position:absolute;top:2px;right:8px;width:auto;height:18px;min-height:18px;padding:0 7px;border:0!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;font-size:.8rem;font-weight:900;line-height:1;z-index:5;color:var(--ink)}
+@media (max-width:760px){#tempo{position:fixed}}
 @media print{.menu{display:none}}
 
 </style></head><body class="hide-sub mode-play">
@@ -331,7 +339,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 6.5</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 7.1</span></h2>
 <p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴에서는 악보 저장·기본 리듬·악보 목록 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 메뉴가 화면 오른쪽에 표시되고 악보는 왼쪽에 크게 보입니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
@@ -1344,6 +1352,14 @@ function showMenu(k){
  else if(k==="help"){stopPlaybackOnly();enterPlayMode("도움말: 재생·편집 메뉴에서 기능을 선택하면 한 줄 설명이 항상 표시됩니다.")}
 }
 document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.onclick=()=>showMenu(b.dataset.menu)});
+["tempo","sub-edit","help-panel"].forEach(id=>{
+ const panel=$(id);if(!panel)return;
+ const close=document.createElement("button");
+ close.type="button";close.className="panel-close";close.textContent="닫기";close.setAttribute("aria-label","메뉴 닫기");
+ close.onclick=()=>{panel.hidden=true;CURMENU="";document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed","false")})};
+ panel.appendChild(close);
+});
+
 document.addEventListener("click",e=>{
  const item=e.target.closest("[data-help]");if(!item)return;
  addHelpDescription(item.dataset.help);
@@ -1442,7 +1458,7 @@ presetRender();
 
 document.querySelectorAll("[data-edit-panel]").forEach(panel=>{
  const close=document.createElement("button");
- close.type="button";close.className="edit-group-close";close.textContent="X";close.setAttribute("aria-label","메뉴 닫기");
+ close.type="button";close.className="edit-group-close";close.textContent="닫기";close.setAttribute("aria-label","메뉴 닫기");
  close.onclick=()=>{
   document.querySelectorAll("[data-edit-group]").forEach(x=>x.classList.remove("active"));
   document.querySelectorAll("[data-edit-panel]").forEach(p=>p.hidden=true);
