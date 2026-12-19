@@ -324,6 +324,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 #tuplet-popup .tuplet-cells button{min-height:44px}
 #tuplet-popup .tuplet-cells button.on{background:var(--ink);color:var(--panel)}
 .cnt span{cursor:pointer}
+#sub-edit .panel-close{top:-6px}
 @media print{.menu{display:none}}
 
 </style></head><body class="hide-sub mode-play">
@@ -392,7 +393,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 12.7</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 13.1</span></h2>
 <p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴에서는 악보 저장·기본 리듬·악보 목록 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생은 세로모드에서 재생을 선택하고 시작 버튼을 누른 뒤 가로로 돌려 사용하세요. 하부 메뉴는 우측 상단의 닫기를 눌러 닫을 수 있습니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
@@ -419,10 +420,11 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <li><b>박자 쪼갬</b>: 4비트·8비트·16비트 단위로 입력합니다.</li>
 <li><b>연음 사용법</b>:
  <ol>
-  <li><b>격자 방식</b>: 연음을 넣을 마디에서 박자 숫자 <b>1·2·3·4</b> 중 하나를 누르면 연음 창이 뜹니다. 창에서 <b>3·5·6·7연음</b>과 악기를 고르고, 아래 숫자 칸을 눌러 음표를 넣습니다. 검게 된 칸이 음표 자리이고, 다시 누르면 지워집니다. 다 넣으면 우측 상단 <b>닫기</b>를 누릅니다.</li>
-  <li><b>악보 방식</b>: 편집 메뉴에서 연음 수와 연음 악기를 고른 뒤, 악보에서 원하는 박과 악기 줄을 누릅니다. 다시 누르면 지워지고, 오래 눌러도 삭제됩니다. 다 넣으면 연음을 <b>없음</b>으로 돌려놓습니다.</li>
+  <li><b>격자 방식</b>: 넣을 악기의 한 박을 누른 채 오른쪽으로 드래그하면 연음 창이 뜹니다. 박자 숫자 <b>1·2·3·4</b>를 눌러도 창이 열립니다.</li>
+  <li><b>악보 방식</b>: 원하는 악기·박 자리에서 오른쪽으로 한 박 길이만큼 드래그하면 연음 창이 뜹니다. 악기는 드래그를 시작한 자리로 자동 선택됩니다.</li>
+  <li>창이 열리면 기본으로 <b>3연음</b>이 선택되고 전체 비트가 표시됩니다. <b>3·5·6·7연음</b> 중 다른 수를 고르면 그 수만큼 전체 비트가 표시되니, 필요 없는 칸만 눌러 지우세요. 검게 된 칸이 음표 자리이고, 다시 누르면 지워집니다. 다 넣으면 우측 상단 <b>닫기</b>를 누릅니다.</li>
   <li>한 박에는 악기 하나만 연음이 됩니다. 다른 악기 연음을 넣으면 기존 연음이 지워집니다. 연음 악기 순서는 크래시, 라이드, 하이햇, 스몰탐, 미들탐, 스네어, 플로어, 베이스입니다.</li>
-  <li>연음을 넣으면 같은 악기·같은 박의 일반 음표는 지워지고, 반대로 연음 자리에 일반 음표를 넣으면 연음이 삭제됩니다. 연음에서 비운 자리는 쉼표로 표시됩니다.</li>
+  <li>연음을 넣으면 그 박에 있던 기존 음표는 악기와 상관없이 모두 지워지고, 반대로 연음 자리에 일반 음표를 넣으면 연음이 삭제됩니다. 연음에서 비운 자리는 쉼표로 표시됩니다.</li>
   <li>연음 창 아래 <b>이 박 연음 삭제</b>를 누르면 그 박 연음이 한 번에 지워집니다. 연음은 마디를 복사·붙여넣기·추가·삭제하면 함께 따라갑니다.</li>
  </ol>
 </li>
