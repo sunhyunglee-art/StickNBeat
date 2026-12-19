@@ -348,7 +348,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <button id="htmlb" hidden="">HTML 저장</button><button id="pdfb" hidden="">PDF 저장</button>
 </section>
 <section class="edit-group edit-only" data-edit-panel="preset" hidden="">
-<label>선택<select id="preset-select" aria-label="기본 리듬 선택"><option value="rock">기본 록 비트</option><option value="funk">펑크 그루브</option><option value="ballad">느린 발라드</option><option value="shuffle">셔플 비트</option></select></label>
+<label>선택<select id="preset-select" aria-label="기본 리듬 선택"><option value="" selected="">선택하세요</option><option value="rock">기본 록 비트</option><option value="funk">펑크 그루브</option><option value="ballad">느린 발라드</option><option value="shuffle">셔플 비트</option></select></label>
 </section>
 <section class="edit-group edit-only" data-edit-panel="library" hidden="">
 <label>검색<input type="search" id="library-search" placeholder="악보 제목 검색" aria-label="악보 제목 검색"></label>
@@ -363,7 +363,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 8.7</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 9.1</span></h2>
 <p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴에서는 악보 저장·기본 리듬·악보 목록 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 아래 메뉴바만 표시되고 화면에는 악보만 크게 보입니다. 가로에서는 재생을 누르면 연주가 시작되고, 재생을 다시 누르면 정지합니다. 하부 메뉴는 우측 상단의 닫기를 눌러 닫을 수 있습니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
@@ -704,6 +704,7 @@ function render(){
   box.appendChild(d)}
  if($("title"))$("title").value=S.title;
  if($("bpm"))$("bpm").value=S.bpm;
+ if($("edit-bpm"))$("edit-bpm").value=S.bpm;
  if($("meas"))$("meas").value=String(S.m);
  if($("res"))$("res").value=String(S.res);
  score();applyEditState();
@@ -863,7 +864,7 @@ $("playview").onchange=()=>{
 };
 window.addEventListener("resize",()=>{clearTimeout(PLAY_RESIZE_TIMER);PLAY_RESIZE_TIMER=setTimeout(()=>{if(playMode&&measuresPerRow()!==PLAY_COLS)score()},120)});
 function sync(){S.title=($("title")&&$("title").value.trim())||"제목 없음";S.bpm=Math.min(240,Math.max(40,+($("bpm")&&$("bpm").value)||100))}
-$("bpm").oninput=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();score()};$("title").oninput=()=>{if(!canEdit)return;sync();score()};
+$("bpm").oninput=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();if($("edit-bpm"))$("edit-bpm").value=S.bpm;score()};$("title").oninput=()=>{if(!canEdit)return;sync();score()};
 $("bpm").onchange=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();$("bpm").value=S.bpm;score()};$("title").onchange=()=>{if(!canEdit)return;sync();score()};
 $("play").onclick=()=>{sync();toggle()};
 document.addEventListener("keydown",e=>{
@@ -1493,17 +1494,23 @@ function presetRead(){try{const a=JSON.parse(localStorage.getItem(PRESET_KEY)||"
 function presetWrite(a){try{localStorage.setItem(PRESET_KEY,JSON.stringify(a));return true}catch(e){msg("프리셋을 저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.");return false}}
 function presetRender(){
  const sel=$("preset-select");if(!sel)return;const cur=sel.value;
- sel.innerHTML='<option value="rock">기본 록 비트</option><option value="funk">펑크 그루브</option><option value="ballad">느린 발라드</option><option value="shuffle">셔플 비트</option>';
+ sel.innerHTML='<option value="">선택하세요</option><option value="rock">기본 록 비트</option><option value="funk">펑크 그루브</option><option value="ballad">느린 발라드</option><option value="shuffle">셔플 비트</option>';
  if([...sel.options].some(o=>o.value===cur))sel.value=cur;
 }
 if($("preset-select"))$("preset-select").addEventListener("change",()=>{
  const v=$("preset-select").value;
- const d=presetData(v);loadSavedHtmlScore(d);msg("기본 리듬 ‘"+d.title+"’을 불러왔습니다. 고친 뒤 악보 목록에 저장할 수 있습니다.");
+ if(!v)return;
+ const d=presetData(v);loadSavedHtmlScore(d);$("preset-select").value="";msg("기본 리듬 ‘"+d.title+"’을 불러왔습니다. 고친 뒤 악보 목록에 저장할 수 있습니다.");
 });
 presetRender();
 
 
 
+
+function setBpm(v){S.bpm=Math.min(240,Math.max(40,parseInt(v,10)||100));if($("bpm"))$("bpm").value=S.bpm;if($("edit-bpm"))$("edit-bpm").value=S.bpm;score()}
+if($("edit-bpm")){$("edit-bpm").oninput=e=>setBpm(e.target.value);$("edit-bpm").onchange=e=>setBpm(e.target.value)}
+if($("edit-bpm-down"))$("edit-bpm-down").onclick=()=>setBpm(S.bpm-1);
+if($("edit-bpm-up"))$("edit-bpm-up").onclick=()=>setBpm(S.bpm+1);
 document.querySelectorAll("[data-edit-panel]").forEach(panel=>{
  const close=document.createElement("button");
  close.type="button";close.className="edit-group-close";close.textContent="닫기";close.setAttribute("aria-label","메뉴 닫기");
