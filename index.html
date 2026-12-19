@@ -213,7 +213,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 .library-tools{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:8px}
 .library-list{display:grid;gap:8px;max-height:320px;overflow:auto}
 .library-item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
-.library-title{font-weight:700;word-break:break-all}.library-meta{font-size:.78rem;color:var(--mute);margin-top:2px}
+.library-title{font-weight:700;word-break:break-all;font-size:1.15rem;line-height:1.5}.library-meta{font-size:.78rem;color:var(--mute);margin-top:2px}
 .library-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.library-actions button{min-height:40px;padding:7px 10px}
 .library-empty{color:var(--mute);font-size:.88rem;padding:10px 0}
 .library-backup{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.library-backup button{min-height:40px}
@@ -273,6 +273,18 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 #tempo,#sub-edit,#help-panel{position:relative}
 .panel-close{appearance:none;-webkit-appearance:none;outline:none;position:absolute;top:2px;right:8px;width:auto;height:18px;min-height:18px;padding:0 7px;border:0!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;font-size:.8rem;font-weight:900;line-height:1;z-index:5;color:var(--ink)}
 @media (max-width:760px){#tempo{position:fixed}}
+
+.library-item>div:first-child{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.library-meta{margin-top:0}
+
+.library-list{padding-bottom:14px;scrollbar-width:thin}
+.library-list::-webkit-scrollbar{height:6px}
+.library-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px}
+.library-item{align-items:start;min-height:76px}
+.library-actions{flex-wrap:wrap}
+
+.library-list{display:grid;grid-template-columns:1fr;gap:8px;overflow-x:hidden;overflow-y:auto;max-height:184px;scroll-snap-type:none;padding-bottom:6px}
+.library-item{flex:none;width:auto;min-height:0}
 @media print{.menu{display:none}}
 
 </style></head><body class="hide-sub mode-play">
@@ -339,7 +351,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 7.4</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 7.9</span></h2>
 <p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴에서는 악보 저장·기본 리듬·악보 목록 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 아래 메뉴바만 표시되고 화면에는 악보만 크게 보입니다. 가로에서는 재생을 누르면 연주가 시작되고, 재생을 다시 누르면 정지합니다. 하부 메뉴는 우측 상단의 닫기를 눌러 닫을 수 있습니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
