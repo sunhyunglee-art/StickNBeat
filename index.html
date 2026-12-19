@@ -339,7 +339,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 7.1</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 7.2</span></h2>
 <p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴에서는 악보 저장·기본 리듬·악보 목록 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 메뉴가 화면 오른쪽에 표시되고 악보는 왼쪽에 크게 보입니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
@@ -1347,7 +1347,7 @@ function markMenu(k){
 function showMenu(k){
  if(k===CURMENU)return;
  markMenu(k);
- if(k==="practice"){stopPlaybackOnly();enterPlayMode("재생 메뉴입니다. 템포와 표시방식을 정하고 ▶ 시작을 누르세요.")}
+ if(k==="practice"){enterPlayMode("연주를 시작했습니다. 정지하려면 ■ 정지를 누르세요.");if(!playing)toggle()}
  else if(k==="edit"){setEditMode(true,"편집 메뉴입니다. 모든 악보 제작 기능과 저장을 사용할 수 있습니다.")}
  else if(k==="help"){stopPlaybackOnly();enterPlayMode("도움말: 재생·편집 메뉴에서 기능을 선택하면 한 줄 설명이 항상 표시됩니다.")}
 }
