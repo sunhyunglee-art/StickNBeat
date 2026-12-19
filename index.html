@@ -285,7 +285,18 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 
 .library-list{display:grid;grid-template-columns:1fr;gap:8px;overflow-x:hidden;overflow-y:auto;max-height:184px;scroll-snap-type:none;padding-bottom:6px}
 .library-item{flex:none;width:auto;min-height:0}
+.library-list::-webkit-scrollbar{width:6px}
 @media (pointer:coarse) and (max-height:500px){.msg{display:none!important}}
+
+.library-list{grid-auto-rows:min-content;align-content:start}
+.library-item{height:auto}
+@media (max-width:760px){
+ .library-item{grid-template-columns:1fr}
+ .library-actions{justify-content:flex-start}
+}
+.library-actions button{min-height:32px!important;padding:4px 10px}
+.library-item{align-items:center}.library-item>div:first-child{align-items:center}
+@media (max-width:760px){.library-meta{display:none}}
 @media print{.menu{display:none}}
 
 </style></head><body class="hide-sub mode-play">
@@ -342,7 +353,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <section class="edit-group edit-only" data-edit-panel="library" hidden="">
 <label>검색<input type="search" id="library-search" placeholder="악보 제목 검색" aria-label="악보 제목 검색"></label>
 <label>백업 이름<input type="text" id="library-backup-name" placeholder="예: 내 악보목록" aria-label="백업 이름"></label>
-<div class="group-row3"><button type="button" id="library-save">추가</button><button type="button" id="library-export">백업</button><button type="button" id="library-import-btn">불러오기</button></div>
+<div class="group-row3"><button type="button" id="library-save">추가</button><button type="button" id="library-export">저장</button><button type="button" id="library-import-btn">불러오기</button></div>
 <input type="file" id="library-import-file" accept=".json,application/json" hidden="">
 <div class="library-list" id="library-list"></div>
 </section>
@@ -352,7 +363,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 8.0</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 8.7</span></h2>
 <p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴에서는 악보 저장·기본 리듬·악보 목록 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 아래 메뉴바만 표시되고 화면에는 악보만 크게 보입니다. 가로에서는 재생을 누르면 연주가 시작되고, 재생을 다시 누르면 정지합니다. 하부 메뉴는 우측 상단의 닫기를 눌러 닫을 수 있습니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
@@ -384,8 +395,25 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
  </ol>
 </li>
 <li><b>불러오기</b>: 저장한 HTML 악보(.html, .htm)를 불러와 이어서 편집합니다. PDF 파일은 불러올 수 없습니다.</li>
-<li><b>기본 리듬</b>: 미리 저장된 기본 리듬을 선택하면 바로 불러옵니다. 고친 악보는 악보 목록에 <b>추가</b>하세요.</li>
-<li><b>악보 목록</b>: <b>추가</b>를 누르면 현재 악보가 목록에 들어가고, 검색·열기·즐겨찾기·복제·삭제할 수 있습니다. 목록은 각 사용자의 브라우저 안에 저장되므로, 가끔 <b>백업 이름</b>을 정해 <b>백업</b> 파일로 저장해 두고 기기나 브라우저를 바꿀 때 <b>불러오기</b>로 되돌리세요. 맥 사파리에서는 백업할 때 폴더 선택 화면이 뜨지 않고 다운로드 폴더에 저장됩니다. 폴더를 고르려면 사파리 설정에서 파일 다운로드 위치를 <b>매번 묻기</b>로 바꾸거나 크롬에서 여세요.</li>
+<li><b>기본 리듬 사용법</b>:
+ <ol>
+  <li>편집 메뉴에서 <b>기본 리듬</b> 버튼을 누릅니다.</li>
+  <li>선택 상자에서 기본 록 비트·펑크 그루브·느린 발라드·셔플 비트 중 하나를 고르면 바로 불러옵니다.</li>
+  <li>불러온 리듬은 자유롭게 고칠 수 있습니다. 기본 리듬 원본은 바뀌지 않습니다.</li>
+  <li>고친 악보를 보관하려면 악보 이름을 정하고 <b>악보 목록</b>에서 <b>추가</b>를 누르세요.</li>
+ </ol>
+</li>
+<li><b>악보 목록 사용법</b>:
+ <ol>
+  <li>편집 메뉴에서 <b>악보 목록</b> 버튼을 누릅니다.</li>
+  <li><b>추가</b>: 지금 악보를 목록에 넣습니다. 같은 이름이 있으면 덮어쓸지 묻습니다.</li>
+  <li><b>검색</b>: 악보 이름으로 찾습니다. 목록은 한 번에 2개까지 보이고 나머지는 스크롤합니다.</li>
+  <li><b>열기</b>: 목록의 악보를 불러와 편집·재생합니다. <b>★</b>는 즐겨찾기, <b>복제</b>는 복사본 만들기, <b>삭제</b>는 삭제 확인을 한 번 더 눌러 지웁니다.</li>
+  <li>목록은 각 사용자의 브라우저 안에 저장됩니다. 브라우저를 꺼도 남아 있지만, 기기나 브라우저를 바꾸면 보이지 않습니다.</li>
+  <li><b>저장</b>: 백업 이름을 정하고 누르면 목록 전체가 파일로 저장됩니다. <b>불러오기</b>로 그 파일을 다시 넣으면 목록이 되살아납니다.</li>
+  <li>맥 사파리에서는 저장할 때 폴더 선택 화면이 뜨지 않고 다운로드 폴더에 저장됩니다. 폴더를 고르려면 사파리 설정에서 파일 다운로드 위치를 <b>매번 묻기</b>로 바꾸거나 크롬에서 여세요. 아이폰에서는 공유 화면에서 <b>파일에 저장</b>을 눌러 폴더를 고릅니다.</li>
+ </ol>
+</li>
 <li><b>마디 편집</b>: 각 마디 위 버튼으로 R/L 표시, 복사, 붙여넣기, +마디, 삭제, 반복을 지정합니다. 복사·붙여넣기·+마디 버튼을 선택하면 선택 표시가 나타납니다.
  <ol>
   <li><b>R/L</b>: 기본 운지는 1e&amp;a 순서의 RLRL입니다. 음표가 생략된 칸에는 운지를 표시하지 않습니다. 하이햇은 R, 하이햇과 스네어를 함께 치면 하이햇 R·스네어 L, 스몰탐·미들탐·플로어탐은 각각 R·L·R로 표시합니다. 운지 편집은 음표가 있는 자리에서만 가능하며 클릭할 때 R → L → 삭제 순서로 바뀝니다.</li>
@@ -1491,22 +1519,25 @@ document.querySelectorAll("[data-edit-group]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("[data-edit-panel]").forEach(p=>p.hidden=wasActive||p.dataset.editPanel!==b.dataset.editGroup);
  if(!wasActive&&b.dataset.editGroup==="save")msg($("savem").value==="pdf"?"PDF로 저장하면 인쇄·공유용이라 불러오기로 편집할 수 없습니다.":"HTML로 저장하면 불러오기로 가져와서 편집할 수 있습니다.");
  if(!wasActive&&b.dataset.editGroup==="preset")msg("다양한 기본 리듬을 선택할 수 있습니다.");
- if(!wasActive&&b.dataset.editGroup==="library")msg("나만의 악보 목록을 만들 수 있습니다.");
+ if(!wasActive&&b.dataset.editGroup==="library"){msg("나만의 악보 목록을 만들 수 있습니다.");libraryFit()}
 });
 const LIBRARY_KEY="drumScoreLibraryV1";
 function libraryRead(){try{const a=JSON.parse(localStorage.getItem(LIBRARY_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function libraryWrite(a){try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(a));return true}catch(e){msg("악보 목록을 저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.");return false}}
 function scoreSnapshot(){sync();rebuildStickings();const rg=rng();return{title:S.title,bpm:TR.run?TR.base:S.bpm,tr:{on:TR.on,from:TR.from,to:TR.to,step:TR.step,reps:TR.reps,end:TR.end,click:TR.click,cin:TR.cin},m:S.m,res:S.res,g:JSON.parse(JSON.stringify(S.g)),ls:rg[0],le:LE?rg[1]:0,rep:REP.slice(),playView:4,displayLines:playView,stickMeasures:STICK_MEASURES.slice(),stickHands:JSON.parse(JSON.stringify(STICK_HANDS)),lastSelected:LAST_SELECTED.slice()}}
+function libraryFit(){const box=$("library-list");if(!box)return;const rows=box.querySelectorAll(".library-item");if(rows.length<3){box.style.maxHeight="";return}if(!rows[0].offsetHeight||!rows[1].offsetHeight)return;box.style.maxHeight=(rows[0].offsetHeight+rows[1].offsetHeight+14)+"px"}
+window.addEventListener("resize",libraryFit);
 function libraryRender(){
  const box=$("library-list");if(!box)return;
  const q=($("library-search")&&$("library-search").value.trim().toLowerCase())||"";
  const items=libraryRead().filter(x=>!q||String(x.data&&x.data.title||"").toLowerCase().includes(q)).sort((a,b)=>(b.favorite-a.favorite)||(b.updatedAt-a.updatedAt));
- if(!items.length){box.innerHTML='<div class="library-empty">저장된 악보가 없습니다.</div>';return}
+ if(!items.length){box.innerHTML='<div class="library-empty">저장된 악보가 없습니다.</div>';box.style.maxHeight="";return}
  box.innerHTML=items.map(x=>{const d=x.data||{};return '<div class="library-item"><div><div class="library-title">'+esc(d.title||"제목 없음")+'</div><div class="library-meta">'+(d.bpm||100)+' BPM · '+(d.m||1)+'마디</div></div><div class="library-actions"><button type="button" data-library-open="'+x.id+'">열기</button><button type="button" data-library-fav="'+x.id+'">'+(x.favorite?"★":"☆")+'</button><button type="button" data-library-copy="'+x.id+'">복제</button><button type="button" data-library-del="'+x.id+'">삭제</button></div></div>'}).join("");
  box.querySelectorAll("[data-library-open]").forEach(b=>b.onclick=()=>{const x=libraryRead().find(v=>v.id===b.dataset.libraryOpen);if(x){loadSavedHtmlScore(JSON.parse(JSON.stringify(x.data)));msg("악보 목록에서 ‘"+(x.data.title||"제목 없음")+"’을 열었습니다.")}});
  box.querySelectorAll("[data-library-fav]").forEach(b=>b.onclick=()=>{const a=libraryRead(),x=a.find(v=>v.id===b.dataset.libraryFav);if(x){x.favorite=!x.favorite;if(libraryWrite(a))libraryRender()}});
  box.querySelectorAll("[data-library-copy]").forEach(b=>b.onclick=()=>{const a=libraryRead(),x=a.find(v=>v.id===b.dataset.libraryCopy);if(x){const c=JSON.parse(JSON.stringify(x));c.id=Date.now()+"-"+Math.random().toString(36).slice(2,8);c.updatedAt=Date.now();c.data.title=(c.data.title||"제목 없음")+" 복사본";a.unshift(c);if(libraryWrite(a)){libraryRender();msg("악보를 복제했습니다.")}}});
  box.querySelectorAll("[data-library-del]").forEach(b=>b.onclick=()=>{const a=libraryRead(),x=a.find(v=>v.id===b.dataset.libraryDel);if(!x)return;if(b.dataset.confirm!=="1"){b.dataset.confirm="1";b.textContent="삭제 확인";b.style.background="#c0392b";b.style.color="#fff";msg("삭제하려면 ‘삭제 확인’을 한 번 더 누르세요.");setTimeout(()=>{if(b.isConnected){b.dataset.confirm="";b.textContent="삭제";b.style.background="";b.style.color=""}},4000);return}if(libraryWrite(a.filter(v=>v.id!==x.id))){libraryRender();msg("‘"+(x.data.title||"제목 없음")+"’ 악보를 삭제했습니다.")}});
+ libraryFit();
 }
 if($("library-save"))$("library-save").onclick=()=>{const data=scoreSnapshot(),a=libraryRead(),same=a.find(x=>x.data&&x.data.title===data.title);if(same&&!confirm("같은 제목의 악보가 있습니다. 덮어쓸까요?"))return;if(same){same.data=data;same.updatedAt=Date.now()}else a.unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,8),favorite:false,updatedAt:Date.now(),data});if(libraryWrite(a)){libraryRender();msg("악보목록에 추가되었습니다.")}};
 if($("library-search"))$("library-search").addEventListener("input",libraryRender);
