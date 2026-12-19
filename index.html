@@ -339,8 +339,8 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 7.2</span></h2>
-<p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴에서는 악보 저장·기본 리듬·악보 목록 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 메뉴가 화면 오른쪽에 표시되고 악보는 왼쪽에 크게 보입니다.</p>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 7.4</span></h2>
+<p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴에서는 악보 저장·기본 리듬·악보 목록 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 아래 메뉴바만 표시되고 화면에는 악보만 크게 보입니다. 가로에서는 재생을 누르면 연주가 시작되고, 재생을 다시 누르면 정지합니다. 하부 메뉴는 우측 상단의 닫기를 눌러 닫을 수 있습니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
 <li><b>시작</b>: 연주를 시작하거나 멈춥니다.</li>
@@ -1345,7 +1345,14 @@ function markMenu(k){
  document.body.classList.toggle("mode-help",k==="help");
 }
 function showMenu(k){
- if(k===CURMENU)return;
+ if(k===CURMENU){
+  if(k==="practice"){
+   const landscape=window.matchMedia("(pointer:coarse) and (max-height:500px)").matches;
+   if(playing&&landscape){stopPlaybackOnly();msg("연주를 정지했습니다. 다시 들으려면 재생을 누르세요.")}
+   else if(!playing){enterPlayMode("연주를 시작했습니다. 정지하려면 ■ 정지를 누르세요.");toggle()}
+  }
+  return;
+ }
  markMenu(k);
  if(k==="practice"){enterPlayMode("연주를 시작했습니다. 정지하려면 ■ 정지를 누르세요.");if(!playing)toggle()}
  else if(k==="edit"){setEditMode(true,"편집 메뉴입니다. 모든 악보 제작 기능과 저장을 사용할 수 있습니다.")}
@@ -1356,7 +1363,7 @@ document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.onclick=()=>showMenu(
  const panel=$(id);if(!panel)return;
  const close=document.createElement("button");
  close.type="button";close.className="panel-close";close.textContent="닫기";close.setAttribute("aria-label","메뉴 닫기");
- close.onclick=()=>{panel.hidden=true;CURMENU="";document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed","false")})};
+ close.onclick=()=>{panel.hidden=true;CURMENU="";if(id==="help-panel")document.body.classList.remove("mode-help");document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed","false")})};
  panel.appendChild(close);
 });
 
@@ -1482,7 +1489,7 @@ function libraryRender(){
  const q=($("library-search")&&$("library-search").value.trim().toLowerCase())||"";
  const items=libraryRead().filter(x=>!q||String(x.data&&x.data.title||"").toLowerCase().includes(q)).sort((a,b)=>(b.favorite-a.favorite)||(b.updatedAt-a.updatedAt));
  if(!items.length){box.innerHTML='<div class="library-empty">저장된 악보가 없습니다.</div>';return}
- box.innerHTML=items.map(x=>{const d=x.data||{},date=new Date(x.updatedAt||Date.now()).toLocaleDateString("ko-KR");return '<div class="library-item"><div><div class="library-title">'+esc(d.title||"제목 없음")+'</div><div class="library-meta">'+date+' · '+(d.bpm||100)+' BPM · '+(d.m||1)+'마디</div></div><div class="library-actions"><button type="button" data-library-open="'+x.id+'">열기</button><button type="button" data-library-fav="'+x.id+'">'+(x.favorite?"★":"☆")+'</button><button type="button" data-library-copy="'+x.id+'">복제</button><button type="button" data-library-del="'+x.id+'">삭제</button></div></div>'}).join("");
+ box.innerHTML=items.map(x=>{const d=x.data||{};return '<div class="library-item"><div><div class="library-title">'+esc(d.title||"제목 없음")+'</div><div class="library-meta">'+(d.bpm||100)+' BPM · '+(d.m||1)+'마디</div></div><div class="library-actions"><button type="button" data-library-open="'+x.id+'">열기</button><button type="button" data-library-fav="'+x.id+'">'+(x.favorite?"★":"☆")+'</button><button type="button" data-library-copy="'+x.id+'">복제</button><button type="button" data-library-del="'+x.id+'">삭제</button></div></div>'}).join("");
  box.querySelectorAll("[data-library-open]").forEach(b=>b.onclick=()=>{const x=libraryRead().find(v=>v.id===b.dataset.libraryOpen);if(x){loadSavedHtmlScore(JSON.parse(JSON.stringify(x.data)));msg("악보 목록에서 ‘"+(x.data.title||"제목 없음")+"’을 열었습니다.")}});
  box.querySelectorAll("[data-library-fav]").forEach(b=>b.onclick=()=>{const a=libraryRead(),x=a.find(v=>v.id===b.dataset.libraryFav);if(x){x.favorite=!x.favorite;if(libraryWrite(a))libraryRender()}});
  box.querySelectorAll("[data-library-copy]").forEach(b=>b.onclick=()=>{const a=libraryRead(),x=a.find(v=>v.id===b.dataset.libraryCopy);if(x){const c=JSON.parse(JSON.stringify(x));c.id=Date.now()+"-"+Math.random().toString(36).slice(2,8);c.updatedAt=Date.now();c.data.title=(c.data.title||"제목 없음")+" 복사본";a.unshift(c);if(libraryWrite(a)){libraryRender();msg("악보를 복제했습니다.")}}});
