@@ -285,6 +285,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 
 .library-list{display:grid;grid-template-columns:1fr;gap:8px;overflow-x:hidden;overflow-y:auto;max-height:184px;scroll-snap-type:none;padding-bottom:6px}
 .library-item{flex:none;width:auto;min-height:0}
+@media (pointer:coarse) and (max-height:500px){.msg{display:none!important}}
 @media print{.menu{display:none}}
 
 </style></head><body class="hide-sub mode-play">
@@ -351,7 +352,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 7.9</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 8.0</span></h2>
 <p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴에서는 악보 저장·기본 리듬·악보 목록 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 아래 메뉴바만 표시되고 화면에는 악보만 크게 보입니다. 가로에서는 재생을 누르면 연주가 시작되고, 재생을 다시 누르면 정지합니다. 하부 메뉴는 우측 상단의 닫기를 눌러 닫을 수 있습니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
