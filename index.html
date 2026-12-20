@@ -621,11 +621,11 @@ body.mode-help .title-bar{display:none!important}
 <label class="title-bar" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label>
 <div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.4</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.5</span></h2>
 <p>휴대폰에서는 메뉴(재생·편집·악보·목록·학습·도움말)가 화면 맨 아래에 있고, 각 하부메뉴도 하단 메뉴 바로 위에 표시됩니다.</p>
 <p>하부메뉴는 우측 상단의 닫기를 눌러 닫습니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
 <p>휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 모드에서 가로로 눕히면 화면을 터치해 재생을 시작하고, 다시 터치하면 정지됩니다.</p>
-<p>재생 중에는 악보가 1줄씩 자동으로 스크롤되어 재생 중인 마디가 화면에 보입니다. 다른 메뉴에서는 터치해도 재생이 시작되지 않습니다.</p>
+<p>재생 중에는 악보가 1줄씩 자동으로 스크롤되어 재생 중인 마디가 화면에 보입니다. 다른 메뉴에서는 악보를 눌러 음표를 편집할 수 있습니다.</p>
 <h3>1. 재생</h3>
 <p>만든 악보를 드럼 소리로 재생하며 속도를 조절하는 메뉴입니다.</p>
 <ol>
@@ -1888,8 +1888,11 @@ function showMenu(k){
 document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.onclick=()=>showMenu(b.dataset.menu)});
 let landscapeTap=null;
 function isLandscapePhone(){try{return window.matchMedia("(pointer:coarse) and (max-height:500px)").matches}catch(e){return false}}
+function ensureLandscapeEditable(){if(CURMENU==="help"&&!canEdit){playMode=false;canEdit=true;applyEditState();score()}}
+window.addEventListener("resize",()=>{if(!isLandscapePhone()&&CURMENU==="help"&&canEdit&&!playing)enterPlayMode()});
 document.addEventListener("pointerdown",e=>{
  if(!isLandscapePhone()||e.pointerType==="mouse"||e.button!==0)return;
+ if(CURMENU!=="practice"){ensureLandscapeEditable();return}
  if(landscapeTap)landscapeTap.invalid=true;
  else landscapeTap={id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now(),invalid:false};
  e.stopPropagation();
@@ -1908,10 +1911,12 @@ document.addEventListener("pointerup",e=>{
 document.addEventListener("pointercancel",e=>{if(landscapeTap&&e.pointerId===landscapeTap.id)landscapeTap=null},true);
 document.addEventListener("click",e=>{
  if(!isLandscapePhone())return;
+ if(CURMENU!=="practice"){ensureLandscapeEditable();return}
  e.preventDefault();e.stopPropagation();
 },true);
 document.addEventListener("contextmenu",e=>{
  if(!isLandscapePhone())return;
+ if(CURMENU!=="practice"){ensureLandscapeEditable();return}
  e.preventDefault();e.stopPropagation();
 },true);
 ["tempo","sub-edit","sub-score","sub-list","sub-rhythm"].forEach(id=>{
