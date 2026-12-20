@@ -549,7 +549,7 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
 <section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.0</span></h2>
 <p>1. <b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생·편집 하부메뉴도 하단 메뉴 바로 위에 표시됩니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
 <p>2. 편집 메뉴에서는 악보 저장·악보 목록·리듬 연습 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있고, 하부 메뉴는 우측 상단의 닫기를 눌러 닫습니다.</p>
-<p>3. 휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 가로모드에서는 화면을 터치하면 재생이 시작되고, 다시 터치하면 정지됩니다.</p>
+<p>3. 휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 가로모드에서는 화면을 터치하면 재생이 시작되고, 다시 터치하면 정지됩니다. 재생 중에는 악보가 1줄씩 자동으로 스크롤되어 재생 중인 줄이 화면에 보입니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
 <li><b>시작</b>: 연주를 시작하거나 멈춥니다.</li>
@@ -750,10 +750,26 @@ function getActiveMeasureNum(pool){
  return pool[0]||1;
 }
 function measuresPerRow(){const box=$("score"),width=box&&box.clientWidth||window.innerWidth;return Math.max(1,Math.min(4,Math.floor((width+10)/360)))}
+function isLandscapePhone(){return window.matchMedia("(pointer:coarse) and (max-height:500px)").matches}
+let LAST_SCROLL_ROW=null,USER_SCROLL_AT=0;
+window.addEventListener("touchmove",()=>{USER_SCROLL_AT=Date.now()},{passive:true});
+window.addEventListener("wheel",()=>{USER_SCROLL_AT=Date.now()},{passive:true});
+function autoScrollToMeasure(mNum){
+ if(!playing||!isLandscapePhone())return;
+ if(Date.now()-USER_SCROLL_AT<4000)return;
+ const rows=document.querySelectorAll("#score .msheet[data-measures]");
+ for(const row of rows){
+  if(row.dataset.measures.split(",").map(Number).includes(mNum)){
+   if(LAST_SCROLL_ROW!==row.dataset.measures){LAST_SCROLL_ROW=row.dataset.measures;row.scrollIntoView({behavior:"smooth",block:"start"})}
+   return;
+  }
+ }
+}
 function getVisibleMeasures(){
  const m=normMeasures();
  if(playMode){
   const pool=getPlayCandidateMeasures();
+  if(isLandscapePhone())return pool;
   const pv=Math.min(playView*measuresPerRow(),pool.length);
   const focus=getActiveMeasureNum(pool);
   const pos=Math.max(0,pool.indexOf(focus));
@@ -1084,6 +1100,7 @@ function mark(i){
  if(playing)document.querySelectorAll('#score [data-i="'+i+'"]').forEach(e=>e.classList.add("np"));
  document.querySelectorAll(".cell.now").forEach(e=>e.classList.remove("now"));
  if(playing)document.querySelectorAll('.cell[data-i="'+i+'"]').forEach(e=>e.classList.add("now"));
+ if(playing&&i>=0)autoScrollToMeasure(Math.floor(i/STEPS)+1);
 }
 function applyEditState(){
  document.body.classList.toggle("is-playing",playing);
@@ -1105,7 +1122,7 @@ function applyEditState(){
  else $("score").classList.toggle("ro",MODE!="score");
 }
 function stopPlaybackOnly(){
- if(playing){playing=false;clearInterval(timer);timer=null;mark(-1);$("play").textContent="▶ 시작";trStatus();if(TR.run){TR.run=false;TR.halt=false;S.bpm=TR.base;$("bpm").value=S.bpm;trStatus();score()}}
+ if(playing){playing=false;clearInterval(timer);timer=null;LAST_SCROLL_ROW=null;mark(-1);$("play").textContent="▶ 시작";trStatus();if(TR.run){TR.run=false;TR.halt=false;S.bpm=TR.base;$("bpm").value=S.bpm;trStatus();score()}}
 }
 function enterPlayMode(mText){
  playMode=true;canEdit=false;
@@ -1140,7 +1157,7 @@ $("playview").onchange=()=>{
  score();
  msg("표시방식을 "+playView+"줄보기로 설정했습니다.");
 };
-window.addEventListener("resize",()=>{clearTimeout(PLAY_RESIZE_TIMER);PLAY_RESIZE_TIMER=setTimeout(()=>{if(playMode&&measuresPerRow()!==PLAY_COLS)score()},120)});
+let WAS_LANDSCAPE=isLandscapePhone();window.addEventListener("resize",()=>{clearTimeout(PLAY_RESIZE_TIMER);PLAY_RESIZE_TIMER=setTimeout(()=>{const land=isLandscapePhone();if(playMode&&(measuresPerRow()!==PLAY_COLS||land!==WAS_LANDSCAPE)){LAST_SCROLL_ROW=null;score()}WAS_LANDSCAPE=land},120)});
 function sync(){S.title=($("title")&&$("title").value.trim())||"제목 없음";S.bpm=Math.min(240,Math.max(40,+($("bpm")&&$("bpm").value)||100))}
 $("bpm").oninput=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();if($("edit-bpm"))$("edit-bpm").value=S.bpm;score()};$("title").oninput=()=>{if(!canEdit)return;sync();score()};
 $("bpm").onchange=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();$("bpm").value=S.bpm;score()};$("title").onchange=()=>{if(!canEdit)return;sync();score()};
@@ -1450,7 +1467,7 @@ function score(){
    const measureWidth=Math.max(120,(box.clientWidth-48)/cols);
    for(let start=0;start<vis.length;start+=cols){
     const row=vis.slice(start,start+cols).map(n=>n-1),wrap=document.createElement("div"),svgBox=document.createElement("div");
-    wrap.className="msheet playback-row";svgBox.innerHTML=scoreSVG({per:cols,mw:measureWidth,systemRows:[row],playbackRow:true,showBpm:start===0});
+    wrap.className="msheet playback-row";wrap.dataset.measures=row.map(n=>n+1).join(",");svgBox.innerHTML=scoreSVG({per:cols,mw:measureWidth,systemRows:[row],playbackRow:true,showBpm:start===0});
     wrap.append(svgBox);box.append(wrap);
    }
    return;
@@ -1458,7 +1475,7 @@ function score(){
   vis.forEach((mNum,idx)=>{
    const m=mNum-1;
    const wrap=document.createElement("div");
-   wrap.className="msheet"+(isMeasureLoop(mNum)?" loop":"");
+   wrap.className="msheet"+(isMeasureLoop(mNum)?" loop":"");wrap.dataset.measures=String(mNum);
    const mh=document.createElement("div");mh.className="mhead";
    const b=document.createElement("b");b.textContent=mNum+"마디"+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");
    mh.append(b,measureEndIcons(m));
