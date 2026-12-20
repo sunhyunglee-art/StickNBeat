@@ -94,7 +94,8 @@ body:not(.mode-edit) #score .beat-count{display:none}
 .paper{background:transparent;border:0;border-radius:0;overflow:visible;position:relative;min-height:180px}
 #score-tools{display:none}
 .help p{margin:0 0 8px;font-size:.88rem;color:var(--mute);line-height:1.6}.help ol{margin:4px 0 12px;padding-left:24px;font-size:.88rem;color:var(--mute);line-height:1.6}.help ol ol{margin:4px 0 0;padding-left:22px}.help li{margin:0 0 5px}.help b,.help h3{color:var(--ink)}
-.help h3{font-size:.95rem;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}.help h3:first-of-type{margin-top:4px}
+.help h3{font-size:.95rem;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line);scroll-margin-top:12px}.help h3:first-of-type{margin-top:4px}
+.help-toc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 6px}.help-toc button{white-space:nowrap;padding:0 4px!important}.help-toc button.on,.help-all.on{background:var(--ink);color:var(--panel)}.help-all{width:100%;margin:0 0 14px}.help-top{width:100%;margin-top:8px}@media(min-width:761px){.help-toc{grid-template-columns:repeat(6,1fr)}}
 .title-bar{display:flex;flex-direction:row;align-items:center;gap:8px;white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0 0;font-size:.85rem;font-weight:700;color:var(--ink)}
 .title-bar input{flex:1;min-width:0;font-weight:700}
 .title-bar .mode-pick{display:flex;flex-direction:row;align-items:center;gap:6px;flex:none;white-space:nowrap}
@@ -311,8 +312,6 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 .library-item{align-items:center}.library-item>div:first-child{align-items:center}
 @media (max-width:760px){.library-meta{display:none}}
 
-#tuplet-editor{display:grid;gap:8px;margin:0 0 12px}
-#tuplet-editor:empty{display:none}
 .tuplet-box{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel)}
 .tuplet-close{position:absolute;top:2px;right:8px;border:0!important;background:transparent!important;box-shadow:none!important;font-weight:900;min-height:18px!important;padding:0 7px}
 .tuplet-box b{display:block;margin-bottom:8px}
@@ -334,8 +333,18 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 .tuplet-popup-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tuplet-popup-row button.on{background:var(--ink);color:var(--panel)}
 #tuplet-popup .tuplet-cells{display:grid;gap:6px}
-#tuplet-popup .tuplet-cells button{min-height:44px}
+#tuplet-popup .tuplet-cells button{min-height:48px;white-space:pre-line;line-height:1.25;font-size:.82rem;padding:4px 2px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #tuplet-popup .tuplet-cells button.on{background:var(--ink);color:var(--panel)}
+#tuplet-popup-beat[hidden],#tuplet-popup-n[hidden],#tuplet-popup-cells[hidden],#tuplet-popup-delete[hidden]{display:none!important}
+#tuplet-popup-beat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#tuplet-popup-beat button{min-height:54px;padding:4px 2px;font-size:.85rem;white-space:normal;line-height:1.25}
+#tuplet-popup-beat button small{display:block;font-size:.68rem;font-weight:600;opacity:.75}
+#tuplet-popup-beat button.blocked{opacity:.55;border-style:dashed}
+#tuplet-popup-beat button.on{background:var(--ink);color:var(--panel)}
+#tuplet-popup-beat,#tuplet-popup-n,#tuplet-popup-cells{border-top:3px solid var(--line);padding-top:10px}
+.tuplet-sep{border:0;border-top:3px solid var(--line);margin:0;width:100%}
+#tuplet-popup:has(#tuplet-popup-delete[hidden]) .tuplet-sep{display:none}
+.mhead button.mico.tup.active{border-color:var(--acc);color:var(--acc);font-weight:700}
 .cnt span{cursor:pointer}
 #sub-edit .panel-close{top:-6px}
 #stroke-popup{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navtot,64px) + 10px);width:min(520px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.3);padding:14px;z-index:1200;display:grid;gap:10px}#stroke-popup[hidden]{display:none}.stroke-popup-group{display:grid;gap:6px}.stroke-popup-group>span{font-weight:800;font-size:.85rem}.stroke-popup-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stroke-popup-btns button{min-height:44px}
@@ -350,8 +359,8 @@ label:has(>#title){white-space:nowrap}#title{min-width:0;flex:1}
 .group-row3{display:flex!important;flex-wrap:nowrap!important;width:100%}.group-row3 button{flex:1;min-width:0}
 @media (max-width:760px){.cell{width:min(var(--cw,30px),calc((100vw - 96px)/16))!important}.cnt span{width:min(var(--cw,30px),calc((100vw - 96px)/16))!important}}
 @media (max-width:760px){#sub-edit{display:flex!important;flex-wrap:wrap;gap:8px}#sub-edit>label{flex:1 1 30%;min-width:0;white-space:nowrap}#sub-edit>label:nth-of-type(4),#sub-edit>label:nth-of-type(5){flex-basis:45%}#sub-edit>label:has(>#title){flex-basis:100%}#sub-edit select,#sub-edit input{min-width:0;width:100%}}
-body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
-@media (max-width:760px){.sub-more-body:not(:has(.edit-group:not([hidden]))){border:0;padding:0;background:transparent}#tuplet-editor:empty{display:none!important}}
+body.mode-play #sub-more{display:none!important}
+@media (max-width:760px){.sub-more-body:not(:has(.edit-group:not([hidden]))){border:0;padding:0;background:transparent}}
 @media (max-width:760px){body.mode-play #sub-edit{display:none!important}}
 @media (max-width:760px){#sub-edit .panel-close{top:2px!important;z-index:999!important;pointer-events:auto!important;padding:6px 10px!important;height:auto!important}}
 [hidden]{display:none!important}
@@ -474,10 +483,9 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
 .stroke-popup-sub{display:grid;gap:4px}.stroke-popup-sub>span{font-size:.75rem;font-weight:700;color:var(--muted,#64748b)}
 /* 휴대폰 세로: 재생·편집 하부메뉴를 하단 메뉴 바로 위에 고정 */
 @media (max-width:760px) and (min-height:501px){
- #tempo,#sub-edit,#sub-score,#sub-list,#sub-rhythm,#tuplet-editor:not(:empty){position:fixed!important;left:0!important;right:0!important;bottom:var(--navtot,58px)!important;top:auto!important;z-index:900;margin:0!important;max-height:62dvh;overflow-y:auto!important;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line)!important;border-bottom:0!important;border-radius:14px 14px 0 0!important;box-shadow:0 -6px 16px rgba(0,0,0,.18)}
+ #tempo,#sub-edit,#sub-score,#sub-list,#sub-rhythm{position:fixed!important;left:0!important;right:0!important;bottom:var(--navtot,58px)!important;top:auto!important;z-index:900;margin:0!important;max-height:62dvh;overflow-y:auto!important;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line)!important;border-bottom:0!important;border-radius:14px 14px 0 0!important;box-shadow:0 -6px 16px rgba(0,0,0,.18)}
  #tempo{padding:28px 12px 12px!important}
  #sub-edit,#sub-score,#sub-list,#sub-rhythm{padding:28px 12px 12px!important}
- #tuplet-editor:not(:empty){z-index:910;padding:10px 12px}
  #tempo[hidden],#sub-edit[hidden],#sub-score[hidden],#sub-list[hidden],#sub-rhythm[hidden]{display:none!important}
  #tempo .panel-close,#sub-edit .panel-close,#sub-score .panel-close,#sub-list .panel-close,#sub-rhythm .panel-close{position:absolute!important;top:4px!important;right:8px!important;z-index:9999!important;pointer-events:auto!important;background:var(--panel)!important;padding:6px 10px!important;height:auto!important}
  main,body.mode-play main{padding-bottom:calc(var(--navtot,58px) + 66dvh)!important}
@@ -540,6 +548,8 @@ body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 @media(max-width:760px) and (min-height:501px){body.mode-edit .mtitle{color:#1d6fb8;text-decoration:underline;text-underline-offset:4px}body.focus-open .cnt span.b{color:#1d6fb8;font-weight:900;text-decoration:underline;text-underline-offset:3px}}
 @media(max-width:760px) and (min-height:501px){body.mode-edit .msheet .mtitle{color:#1d6fb8;text-decoration:underline;text-underline-offset:4px;cursor:pointer}body.focus-open .msheet.focus-measure text.beat-count[data-beat]{fill:#1d6fb8;font-weight:900;text-decoration:underline;cursor:pointer}}
 @media(max-width:760px) and (min-height:501px){body.mode-edit .mtitle{font-size:1.35rem!important;padding:10px 6px!important}body.focus-open .cnt span.b{font-size:1.25rem!important;padding:8px 0!important}}
+@media(max-width:760px) and (min-height:501px){body.mode-edit .name{color:#1d6fb8;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:700}}
+@media(min-width:761px) and (min-height:501px){body.mode-edit .name{color:#1d6fb8;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:700}}
 @media print{.menu{display:none}}
 /* 메뉴 5개: 휴대폰 하단 메뉴 글자 축소, 악보·목록 패널 너비 */
 #sub-score .edit-group,#sub-list .edit-group,#sub-rhythm .edit-group{flex:1 1 100%;width:100%;min-width:0}
@@ -583,7 +593,7 @@ body.mode-edit .menu{order:0;flex:none}
 body.mode-edit .title-bar{order:1;flex:none;position:static;transform:none;width:100%!important;margin:8px 0 0!important;box-shadow:none}
 body.mode-edit #msg{order:2;flex:none;position:static;transform:none;width:100%!important;margin:8px 0 0!important;box-shadow:none}
 body.mode-edit #msg:empty{display:block}
-body.mode-edit #tempo,body.mode-edit .sub,body.mode-edit #tuplet-editor{order:3;flex:0 1 auto;min-height:0;max-height:40dvh;overflow-y:auto;margin-top:8px}
+body.mode-edit #tempo,body.mode-edit .sub{order:3;flex:0 1 auto;min-height:0;max-height:40dvh;overflow-y:auto;margin-top:8px}
 body.mode-edit #sheet,body.mode-edit .score-panel{order:4;flex:1 1 auto;min-height:0;overflow-y:auto;max-height:none;margin-top:8px;margin-bottom:0!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 @media (max-width:760px){body.mode-edit{padding-bottom:0!important}}
 @media (max-width:760px) and (min-height:501px){body.mode-edit main{padding-bottom:calc(var(--navtot,58px) + 8px)!important}}
@@ -640,7 +650,7 @@ body.beat-open .sheet.focus-measure .cnt span{display:none!important}
 body.beat-open .sheet.focus-measure .cnt span.beat-cur{display:block!important;width:calc((100vw - 104px)/var(--beat-cols,4))!important;font-size:1rem}
 body.beat-open .msheet.focus-measure{overflow-x:hidden}
 body.beat-open .msheet.focus-measure svg{width:100%!important;max-width:none;height:auto}
-body.focus-open .cnt span.beat-num,body.focus-open .beat-hit{cursor:pointer}
+body.focus-open:not(.beat-open) .cnt span.beat-num,body.focus-open:not(.beat-open) .beat-hit{cursor:pointer}
 /* V4.9: 집중 편집 악보 2박자만 표시, 위쪽 바·마디 버튼 줄이 화면 너비에 들어가게 */
 #focus-bar{box-sizing:border-box;max-width:calc(100vw - 16px)}
 #focus-bar button{flex:1 1 0;min-width:0;padding:6px 4px;font-size:.9rem;white-space:nowrap;overflow:hidden}
@@ -667,7 +677,21 @@ body.focus-open .sheet.focus-measure .cnt span{border-left:0;line-height:1.2;tex
 /* V5.4: 1박도 2박과 같은 파란 굵은 밑줄 큰 글자 (격자·악보) */
 body.focus-open .sheet.focus-measure .cnt span.beat-num{color:#1d6fb8;font-weight:900;text-decoration:underline;text-underline-offset:3px;font-size:1.25rem!important;padding:8px 0!important}
 body.focus-open .msheet.focus-measure text.beat-count[data-beat]{fill:#1d6fb8;font-weight:900;text-decoration:underline;cursor:pointer}
-@media print{#focus-bar{display:none!important}}
+/* V5.5: 집중창 격자 8개 악기가 한 화면에 들어오게 행 높이를 화면 높이로 계산 */
+body.focus-open:not(.beat-open) .sheet.focus-measure .cell.page-cur{height:clamp(34px,calc((100dvh - 340px)/8),64px)!important}
+body.beat-open .sheet.focus-measure .cell.beat-cur{height:clamp(34px,calc((100dvh - 230px)/8),72px)!important}
+/* V5.6: 마디 집중창에서도 상태창 표시 — 상부 제어 메뉴 아래 고정, 마디 영역은 그 아래에서 시작 */
+body.focus-open #msg{position:fixed!important;top:calc(72px + env(safe-area-inset-top,0px));left:8px;right:8px;z-index:1150;display:block!important;width:auto!important;margin:0!important;padding:5px 10px!important;max-height:36px;overflow-y:auto;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+body.focus-open #sheet,body.focus-open .score-panel{padding-top:calc(116px + env(safe-area-inset-top,0px))!important}
+/* V5.7: 집중창 상태창 2줄 표시, 그만큼 격자 행 높이 조정 */
+body.focus-open #msg{min-height:52px;max-height:52px;box-sizing:border-box;line-height:1.35;display:flex!important;align-items:center;justify-content:center;text-align:center;overflow-y:auto}
+body.focus-open #sheet,body.focus-open .score-panel{padding-top:calc(132px + env(safe-area-inset-top,0px))!important}
+body.focus-open:not(.beat-open) .sheet.focus-measure .cell.page-cur{height:clamp(34px,calc((100dvh - 380px)/8),64px)!important}
+body.beat-open .sheet.focus-measure .cell.beat-cur{height:clamp(34px,calc((100dvh - 270px)/8),72px)!important}
+/* V5.8: 집중창 격자 높이는 화면 여유에 따라 조절 — 길면 키워 채우고 짧으면 줄임 */
+body.focus-open:not(.beat-open) .sheet.focus-measure .cell.page-cur{height:clamp(34px,calc((100vh - 380px)/8),120px)!important;height:clamp(34px,calc((100dvh - 380px)/8),120px)!important}
+body.beat-open .sheet.focus-measure .cell.beat-cur{height:clamp(34px,calc((100vh - 270px)/8),120px)!important;height:clamp(34px,calc((100dvh - 270px)/8),120px)!important}
+@media print{#focus-bar{display:none!important}body.focus-open #msg{display:none!important}}
 </style><body class="hide-sub mode-play">
 <main>
 
@@ -710,8 +734,7 @@ body.focus-open .msheet.focus-measure text.beat-count[data-beat]{fill:#1d6fb8;fo
 <label class="edit-only" data-help="박자 쪼갬 단위입니다. 32비트까지 고를 수 있습니다.">박자 쪼갬<select id="res"><option value="4">4비트</option><option value="8">8비트</option><option value="16" selected="">16비트</option><option value="32">32비트</option></select></label>
 <label class="edit-only" data-help="박자표를 선택합니다.">박자표<select id="sig"><option value="2/4">2/4</option><option value="3/4">3/4</option><option value="4/4" selected>4/4</option><option value="6/8">6/8</option></select></label>
 <label class="edit-only" data-help="긴 음표 길이를 고른 뒤 음표를 찍거나 기존 음표를 누르면 길이가 정해집니다. 자동은 지금까지처럼 다음 음표까지입니다.">음표 길이<select id="note-len"><option value="0">자동</option><option value="8">4분음표</option><option value="12">점4분음표</option><option value="16">2분음표</option><option value="24">점2분음표</option><option value="32">온음표</option></select></label>
-<label class="edit-only" data-help="한 박을 3·5·6·7개로 쪼개 연음을 넣습니다.">연음<select id="tuplet-n"><option value="0">없음</option><option value="3">3연음</option><option value="5">5연음</option><option value="6">6연음</option><option value="7">7연음</option></select></label>
-<label class="edit-only" data-help="연음을 넣을 악기를 선택합니다.">연음 악기<select id="tuplet-lane"><option value="cr">크래시</option><option value="rd">라이드</option><option value="hh">하이햇</option><option value="t1">스몰탐</option><option value="t2">미들탐</option><option value="sn" selected="">스네어</option><option value="ft">플로어</option><option value="kd">베이스</option></select></label>
+<div class="edit-only" style="flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" id="undo-btn" data-help="직전 편집 상태로 되돌립니다. PC에서는 Ctrl+Z를 눌러도 됩니다." disabled>↩ 되돌리기</button><button type="button" id="redo-btn" data-help="되돌린 편집을 다시 적용합니다. PC에서는 Ctrl+Y를 눌러도 됩니다." disabled>↪ 다시하기</button></div>
 </div>
 <div class="sub" id="sub-score" hidden=""><button type="button" class="panel-close" aria-label="메뉴 닫기">닫기</button><section class="edit-group edit-only">
 
@@ -735,43 +758,57 @@ body.focus-open .msheet.focus-measure text.beat-count[data-beat]{fill:#1d6fb8;fo
 </section></div>
 <p class="msg" id="msg"></p>
 <div class="title-bar"><label style="display:contents" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label><label class="mode-pick" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다. 어느 메뉴에서든 바꿀 수 있습니다.">편집 방식<select id="mode"><option value="score">악보</option><option value="grid" selected="">격자</option></select></label></div>
-<div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
+<div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 5.4</span></h2>
-<p>휴대폰에서는 메뉴(재생·편집·악보·목록·학습·도움말)가 화면 맨 아래에 있고, 각 하부메뉴도 하단 메뉴 바로 위에 표시됩니다.</p>
-<p>하부메뉴는 우측 상단의 닫기를 눌러 닫습니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
-<p>휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 모드에서 가로로 눕히면 화면을 터치해 재생을 시작하고, 다시 터치하면 정지됩니다.</p>
-<p>재생 중에는 악보가 1줄씩 자동으로 스크롤되어 재생 중인 마디가 화면에 보입니다. 다른 메뉴에서는 악보를 눌러 음표를 편집할 수 있습니다.</p>
-<h3>1. 재생</h3>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V1.0</span></h2>
+<nav class="help-toc" aria-label="도움말 목차"><button type="button" onclick="showHelpSection('help-notation',this)">표시 기능</button><button type="button" onclick="showHelpSection('help-play',this)">재생</button><button type="button" onclick="showHelpSection('help-edit',this)">편집</button><button type="button" onclick="showHelpSection('help-score',this)">악보</button><button type="button" onclick="showHelpSection('help-list',this)">목록</button><button type="button" onclick="showHelpSection('help-learn',this)">학습</button></nav><button type="button" class="help-all" onclick="showHelpSection('all',this)">전체</button>
+<h3 id="help-notation">이 앱으로 표시할 수 있는 드럼 악보</h3>
+<p>격자 방식과 표준 악보 방식으로 같은 악보를 표시하고 편집할 수 있습니다.</p>
+<ol>
+<li><b>악기</b>: 크래시, 라이드·라이드 벨, 닫힌 하이햇·오픈 하이햇·하이햇 풋, 스네어·사이드스틱, 스몰탐·미들탐·플로어탐, 베이스를 표시합니다.</li>
+<li><b>박자표·비트</b>: 박자표는 2/4·3/4·4/4·6/8, 입력 단위는 4비트·8비트·16비트·32비트까지 표시합니다. 박자 숫자와 1·e·&amp;·a 위치, 박자 구분선도 함께 표시됩니다.</li>
+<li><b>스트로크</b>: 일반·고스트·액센트(&gt;)·플램·드래그·러프·버즈 롤·플램/드래그/러프 액센트를 표시합니다. 스네어는 정박과 사이드스틱도 구분합니다. 베이스와 하이햇 풋은 일반·고스트·액센트까지 표시합니다.</li>
+<li><b>연음</b>: 한 박을 3·5·6·7연음으로 나누어 표시합니다. 같은 박자에 베이스를 제외한 악기 최대 2개, 베이스 포함 최대 3개까지 겹쳐 표시할 수 있고, 연음 칸마다 해당 악기의 스트로크를 따로 표시할 수 있습니다.</li>
+<li><b>긴 음표·쉼표</b>: 자동 길이와 4분음표·점4분음표·2분음표·점2분음표·온음표를 표시합니다. 빈 박이 이어지면 긴 쉼표로 합쳐 표시하고, 연음의 빈 칸도 쉼표로 표시합니다.</li>
+<li><b>운지·디들</b>: R/L 운지를 표시합니다. 같은 손이 이어지는 RR·LL은 디들로 표시하고, 플램·드래그·러프 꾸밈음에는 반대 손 소문자 r/l을 표시합니다.</li>
+<li><b>마디 표시</b>: 최대 32마디까지 만들고, 마디 번호와 메모를 제목 옆에 표시합니다. 반복 재생할 마디 구간도 선택해 표시할 수 있습니다.</li>
+</ol>
+<p>메뉴 순서는 재생·편집·악보·목록·학습·도움말입니다. 휴대폰에서는 메뉴가 화면 맨 아래에 있고, 재생·편집·악보·목록·학습 하부메뉴는 하단 메뉴 바로 위에 표시됩니다. 하부메뉴 우측 상단의 닫기를 누르면 하부메뉴만 닫힙니다.</p>
+<p>상태창에는 지금 누른 기능의 설명과 작업 결과가 표시됩니다. 휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 메뉴에서는 화면을 짧게 터치해 재생을 시작하거나 멈추고, 재생 중에는 1줄씩 자동으로 스크롤됩니다. 재생 이외의 메뉴에서는 가로보기에서도 악보를 눌러 음표를 편집할 수 있습니다.</p>
+<h3 id="help-play">1. 재생</h3>
 <p>만든 악보를 드럼 소리로 재생하며 속도를 조절하는 메뉴입니다.</p>
 <ol>
-<li><b>시작</b>: 연주를 시작하거나 멈춥니다.</li>
+<li><b>시작</b>: 연주를 시작하거나 멈춥니다. 재생 메뉴를 고르는 것만으로는 시작되지 않습니다.</li>
 <li><b>BPM</b>: 재생 속도를 정합니다. 숫자를 직접 입력하거나 − / ＋ 버튼으로 1씩 조절하며, 버튼을 누르고 있으면 계속 바뀝니다.</li>
-<li><b>표시방식</b>: 1줄보기 또는 2줄보기를 고릅니다. 한 줄에 표시되는 마디 수는 화면 너비에 따라 최대 4마디까지 자동 조절됩니다.</li>
-<li><b>BPM 자동 상승</b>: 시작 템포에서 목표 템포까지 반복할 때마다 조금씩 빨라집니다. 상승 폭과 간격, 메트로놈 소리, 시작 전 카운트를 정할 수 있습니다. 카운트는 박자표만큼 셉니다.</li>
+<li><b>표시방식</b>: 1줄보기 또는 2줄보기를 고릅니다. 한 줄에 표시되는 마디 수는 화면 너비에 따라 자동으로 조절됩니다.</li>
+<li><b>BPM 자동 상승</b>: 켜면 자동 상승 설정값이 나타납니다. 시작 BPM에서 목표 BPM까지, 정한 반복 횟수마다 정한 폭만큼 빨라집니다. 목표 도달 후 계속 재생할지 자동으로 멈출지 고를 수 있고, 메트로놈 소리와 시작 전 카운트도 켜거나 끌 수 있습니다. 카운트는 박자표만큼 셉니다.</li>
+<li>편집에서 마디의 <b>반복</b>을 선택하면 선택한 첫 마디부터 마지막 마디까지 반복 재생합니다. 반복 선택이 없으면 전체 악보를 반복합니다.</li>
 </ol>
-<h3>2. 편집</h3>
+<h3 id="help-edit">2. 편집</h3>
 <p>악보에 음표를 찍고 마디를 다듬어 곡을 만드는 메뉴입니다.</p>
 <ol>
-<li><b>악보 이름</b>: 마디 편집창 위에 항상 표시되는 이름 칸입니다. 악보 메뉴의 저장과 목록 메뉴의 추가에 함께 쓰는 이름입니다. 도움말에서는 보이지 않습니다. 기본 이름은 “새악보”이며, 저장 파일명에는 날짜와 시간이 붙습니다.</li>
-<li><b>편집 방식</b>: 악보 이름 칸 옆에서 격자 또는 악보를 고릅니다. 어느 메뉴에서든 바꿀 수 있습니다. 칸이나 악보 위치를 눌러 음표를 입력하고, 누를 때마다 스트로크가 바뀝니다.
+<li><b>악보 이름·편집 방식</b>: 마디 편집창 위에 나란히 표시됩니다. 편집·악보·목록·학습 메뉴에서 바꿀 수 있고, 재생·도움말 메뉴와 휴대폰 가로보기에서는 숨겨집니다. 악보 이름은 악보 메뉴의 저장과 목록 메뉴의 추가에 함께 쓰입니다. 편집 방식은 격자 또는 악보 중에서 고릅니다.</li>
+<li><b>박자 쪼갬</b>: 4비트·8비트·16비트·32비트 단위로 입력합니다. 32비트는 칸이 좁아 휴대폰에서는 격자를 옆으로 밀어 보세요. 더 굵은 단위로 바꾸면 칸에 맞지 않는 음표는 지워집니다.</li>
+<li><b>박자표</b>: 2/4·3/4·4/4·6/8 중에서 고릅니다. 기본은 4/4이며, 격자·악보 표시·시작 전 카운트·재생이 고른 박자표만큼만 됩니다.</li>
+<li><b>음표 길이</b>: 자동·4분음표·점4분음표·2분음표·점2분음표·온음표 중에서 고릅니다. 길이를 고른 뒤 음표를 찍으면 그 길이로 저장되고, 이미 있는 음표를 누르면 스트로크와 함께 길이도 바뀝니다. 길이를 없애려면 자동으로 두고 음표를 지웠다 다시 찍으세요. 비어 있는 박이 이어지면 긴 쉼표 하나로 합쳐 표시됩니다. 버즈 롤에 긴 길이를 주면 그 길이만큼 반복 재생됩니다. 일반 비트에서는 자동이면 충분합니다.</li>
+<li><b>되돌리기·다시하기</b>: 실수로 음표를 지웠거나 박자 쪼갬을 바꿔 음표가 날아갔을 때, 편집 하부메뉴의 되돌리기를 누르면 직전 상태로 돌아갑니다. 다시하기를 누르면 되돌린 편집을 다시 적용합니다. 음표 입력·삭제, 박자 쪼갬·박자표 변경, 연음 편집, 마디 추가·삭제·붙여넣기, 악보 불러오기가 대상이며, 최근 50단계까지 기억합니다. PC에서는 Ctrl+Z(되돌리기)·Ctrl+Y(다시하기) 단축키도 됩니다.</li>
+<li><b>음표 입력</b>: 격자 칸이나 악보의 음표 자리를 누를 때마다 스트로크가 바뀝니다.
 <ol>
-<li>손으로 치는 악기: 일반 → 고스트 → 액센트(&gt;) → 플램 → 드래그 → 러프 → 버즈 롤 → 플램 액센트 → 드래그 액센트 → 러프 액센트 → 지움. 베이스와 하이햇 풋은 일반·고스트·액센트만 됩니다.</li>
+<li>손으로 치는 악기: 일반 → 고스트 → 액센트(&gt;) → 플램 → 드래그 → 러프 → 버즈 롤 → 플램 액센트 → 드래그 액센트 → 러프 액센트 → 지움.</li>
 <li>스네어: 정박 → 사이드스틱 → 고스트 → 액센트 → 플램 → 드래그 → 러프 → 버즈 롤 → 플램 액센트 → 드래그 액센트 → 러프 액센트 → 지움.</li>
-<li>하이햇 행은 닫힌 하이햇 → 오픈 하이햇 → 하이햇 풋 순서로, 라이드 행은 라이드 → 라이드 벨 순서로 종류가 바뀝니다.</li>
+<li>하이햇 행은 닫힌 하이햇 → 오픈 하이햇 → 하이햇 풋 순서로, 라이드 행은 라이드 → 라이드 벨 순서로 종류가 바뀝니다. 베이스와 하이햇 풋은 일반·고스트·액센트만 됩니다.</li>
 <li>고스트는 작게, 액센트는 크게 재생됩니다. 악보 방식에서는 음표가 없는 곳에 쉼표가 자동으로 표시됩니다.</li>
 <li>음표를 길게 누르면 지워집니다. 격자에서 빈 칸을 길게 누르면 스트로크 선택 창이 열려 원하는 스트로크를 바로 고를 수 있습니다.</li>
 </ol>
 </li>
-<li><b>박자 쪼갬</b>: 4비트·8비트·16비트·32비트 단위로 입력합니다. 32비트는 칸이 좁아 휴대폰에서는 격자를 옆으로 밀어 보세요. 더 굵은 단위로 바꾸면 칸에 맞지 않는 음표는 지워집니다.</li>
-<li><b>박자표</b>: 2/4·3/4·4/4·6/8 중에서 고릅니다. 기본은 4/4이며, 악보 표시·시작 전 카운트·재생이 고른 박자표만큼만 됩니다.</li>
-<li><b>음표 길이</b>: 4분·점4분·2분·점2분·온음표 중 고른 뒤 음표를 찍으면 그 길이로 저장됩니다. 이미 있는 음표를 누르면 길이와 함께 스트로크 종류도 바뀝니다. 길이를 지우려면 자동으로 두고 음표를 지웠다 다시 찍으세요. 비어 있는 박이 이어지면 긴 쉼표 하나로 합쳐 표시됩니다. 버즈 롤에 긴 길이를 주면 그 길이만큼 반복 재생됩니다. 일반 비트에서는 자동이면 충분합니다.</li>
 <li><b>연음</b>: 한 박을 3·5·6·7개로 쪼개 넣습니다.
 <ol>
-<li>격자에서는 넣을 악기의 한 박을 누른 채 오른쪽으로 드래그하거나 박자 숫자 1·2·3·4를 누르면 연음 창이 열립니다. 악보 방식에서는 원하는 악기·박 자리에서 오른쪽으로 드래그합니다.</li>
-<li>창이 열리면 기본으로 3연음이 전체 표시됩니다. 3·5·6·7연음 중 고르고, 필요 없는 칸만 눌러 지우세요. 다 넣으면 우측 상단 닫기를 누릅니다.</li>
-<li>한 박에는 악기 하나만 연음이 됩니다. 연음을 넣으면 그 박의 기존 음표는 모두 지워지고, 연음 자리에 일반 음표를 넣으면 연음이 삭제됩니다. 비운 자리는 쉼표로 표시됩니다.</li>
-<li>이 박 연음 삭제를 누르면 그 박 연음이 한 번에 지워집니다.</li>
+<li>연음 창은 격자에서 이미 있는 연음 표시를 누르거나, 휴대폰 세로보기와 PC 격자에서 악기 이름(크래시·스네어 등)을 누르거나, 마디 집중 편집창 위쪽의 연음 버튼을 눌러 엽니다. 집중 편집창의 연음 버튼은 스네어로 열립니다. 어느 방법으로 열든 창이 열릴 때는 박자가 선택되어 있지 않습니다. 연음 창에서는 악기를 바꿀 수 없고, 창을 열 때 정해진 악기가 제목에 표시됩니다. 다른 악기 연음은 그 악기로 연음 창을 다시 열어 넣습니다.</li>
+<li>박자를 선택하면 기본으로 3연음 전체 칸이 표시됩니다(기존 연음 표시를 눌러 열었다면 그 연음 수와 칸 선택이 기준이 됩니다). 박자는 전체를 동시에 선택할 수 있고, 선택한 박자 모두에 열 때 정해진 악기의 같은 연음 수와 칸 선택이 적용됩니다. 박자를 선택하면 격자에 연음이 표시되고, 선택을 해제하면 격자에서 그 박자의 해당 악기 연음이 삭제됩니다.</li>
+<li>악기 선택 자체는 제한이 없습니다. 제한은 박자를 선택할 때 같은 박자 안에서만 적용됩니다. 같은 박자에는 베이스를 제외한 악기 최대 2개까지, 베이스를 포함하면 최대 3개 악기까지 연음을 넣을 수 있습니다. 제한에 걸리는 박자는 선택되지 않고 상태창에 알려줍니다. 다른 박자에서는 이 제한 없이 악기를 바꿔 연음을 넣을 수 있습니다. 연음 창 박자 버튼에는 “0/2선택, 베이스 가능”처럼 베이스를 제외한 선택 악기 수와 베이스 가능 여부가 표시되고, 베이스가 이미 있으면 “베이스 있음”으로 표시됩니다.</li>
+<li>3·5·6·7연음 중 고르면 전체 칸이 기본 선택됩니다. 칸을 누르면 그 칸 스트로크가 해당 악기의 모든 스트로크를 차례로 바꿉니다. 스네어는 정박·사이드스틱·고스트·액센트·플램·드래그·러프·버즈 롤·꾸밈음 액센트, 하이햇은 닫힌 하이햇의 모든 스트로크 뒤 오픈 하이햇의 모든 스트로크와 하이햇 풋(일반·고스트·액센트), 라이드는 라이드의 모든 스트로크 뒤 라이드 벨의 모든 스트로크까지 이어집니다. 베이스와 하이햇 풋은 일반·고스트·액센트만 됩니다. 필요 없는 칸은 길게 눌러 지우세요.</li>
+<li>연음을 넣으면 그 악기의 기존 음표만 지워지고 다른 악기 연음은 남습니다. 악보 방식에서 연음 자리에 일반 음표를 넣으면 그 악기 연음이 삭제됩니다. 비운 자리는 쉼표로 표시됩니다.</li>
+<li><b>선택한 연음 삭제</b>를 누르면 선택한 박자의 해당 악기 연음이 지워지고 박자 선택이 해제되며, 연음 창은 닫히지 않습니다. 연음 창은 우측 상단 닫기를 눌러야만 닫히고, 상태창에 연음 편집창을 닫았다고 표시됩니다.</li>
 </ol>
 </li>
 <li><b>마디 편집</b>: 각 마디 위 버튼으로 메모, R/L, 복사, 붙여넣기, +마디, 삭제, 반복을 지정합니다.
@@ -780,14 +817,14 @@ body.focus-open .msheet.focus-measure text.beat-count[data-beat]{fill:#1d6fb8;fo
 <li>R/L: 운지를 표시합니다. 음표 자리에서 누를 때마다 R → L → 삭제 순서로 바뀝니다. 같은 손이 이어지는 RR·LL은 디들로 표시됩니다(격자는 밑줄, 악보는 기둥 빗금 1개).</li>
 <li>복사 / 붙여넣기: 마디를 복사해 원하는 마디 뒤에 붙여넣습니다. 붙여넣기는 한 번만 됩니다.</li>
 <li>+마디: 선택한 마디 뒤에 빈 마디를 추가합니다. 최대 32마디까지 만들 수 있습니다.</li>
-<li>삭제: 한 번 더 눌러 해당 마디를 삭제합니다. 마디가 하나뿐이면 음표만 지워집니다.</li>
+<li>삭제: 한 번 더 눌러 해당 마디를 삭제합니다. 마디가 하나뿐이면 음표만 지워집니다. 마디를 삭제하면 열려 있던 연음 편집창도 초기화되어 닫힙니다.</li>
 <li>반복: 누르면 해당 마디가 반복 선택되고, 다시 누르면 취소됩니다.</li>
 <li>루디먼트 표기: 러프는 꾸밈음 3개, 버즈 롤은 음표 기둥의 빗금 3개(///)로 표시됩니다. 플램·드래그·러프 액센트는 꾸밈음과 &gt;를 함께 표시합니다. R/L 운지를 켜면 꾸밈음 아래에 반대 손 소문자 r/l이 작게 표시됩니다.</li>
 </ol>
 </li>
-<li><b>집중 편집</b>: 휴대폰 세로보기에서 마디 제목(예: 1마디)을 누르면 그 마디가 2박자 단위로 화면 가득 크게 열립니다(1·2박자 먼저, 다음 버튼으로 3·4박자). 격자·악보 방식 모두 되며, 칸이 커서 손가락으로 정확히 찍을 수 있습니다. 음표 입력·삭제·스트로크 변경은 그대로 되고, 위쪽 이전·다음 버튼으로 2박자씩 넘기고, 격자로/악보로 버튼으로 방식을 바꾸고, 닫기를 누르면 전체 악보로 돌아갑니다. 마디 집중 창에서 박자 숫자(1·2·3·4)를 누르면 그 박자만 화면 가득 크게 열리는 <b>박자 집중 편집</b>이 됩니다. 격자·악보 방식 모두 되며, 이전·다음 버튼으로 박자를 넘기고 닫기를 누르면 마디 집중 편집으로 돌아갑니다. 일반 화면에서 박자 숫자를 누르면 기존처럼 연음 창이 열립니다.</li>
+<li><b>집중 편집</b>: 휴대폰 세로보기에서 마디 제목(예: 1마디)을 누르면 그 마디가 2박자 단위로 화면 가득 크게 열립니다. 격자·악보 방식 모두 되며, 음표 입력·삭제·스트로크 변경이 그대로 됩니다. 위쪽 이전·다음 버튼으로 2박자씩 넘기며 마디를 건너 이동할 수 있고, 격자로/악보로 버튼으로 방식을 바꾸고, 연음 버튼으로 스네어 연음 창을 열고, 닫기를 누르면 전체 악보로 돌아갑니다. 마디 집중 창에서 박자 숫자(1·2·3·4)를 누르면 그 박자만 크게 열리는 <b>박자 집중 편집</b>이 됩니다. 이전·다음 버튼으로 박자를 넘기며 마디를 건너 이동할 수 있고, 닫기를 누르면 그 박자가 속한 2박자 화면으로 돌아갑니다. 집중 편집에서는 상태창도 함께 표시됩니다.</li>
 </ol>
-<h3>3. 악보</h3>
+<h3 id="help-score">3. 악보</h3>
 <p>악보를 파일로 저장하거나 저장한 파일을 불러오는 메뉴입니다.</p>
 <ol>
 <li><b>저장 방식</b>: HTML 또는 PDF를 고릅니다.</li>
@@ -795,34 +832,44 @@ body.focus-open .msheet.focus-measure text.beat-count[data-beat]{fill:#1d6fb8;fo
 <li><b>읽기</b>: 저장한 HTML 악보(.html, .htm)를 불러와 이어서 편집합니다.</li>
 <li><b>공유</b>: 지금 열린 악보 하나를 링크로 만들어 복사합니다. 복사할 때 악보 이름이 한 줄, 링크가 다음 줄로 함께 복사됩니다. 카톡 등으로 보내면 받은 사람이 링크를 열어 바로 보고 재생·편집할 수 있습니다. 악보 목록은 포함되지 않으며, 받은 사람이 보관하려면 자기 목록에 추가해야 합니다. 30마디를 넘으면 링크가 길어 잘릴 수 있어 경고창이 뜹니다. 미리보기나 파일로 연 상태에서는 공유 링크가 되지 않으니, 웹에 올린 주소에서 공유를 누르세요.</li>
 </ol>
-<h3>4. 목록</h3>
-<p>내 악보들을 악보이름으로 목록에 모아 두고,백업으로 핸드폰 또는 PC에 백업이름으로 저장, 읽기로 불러오는 메뉴입니다.</p>
+<h3 id="help-list">4. 목록</h3>
+<p>내 악보를 목록에 모아 두고, 파일로 백업하거나 다시 불러오는 메뉴입니다.</p>
 <ol>
-<li>악보목록 창에서 악보를 고르면 바로 불러오고, 선택한 악보 이름이 창에 계속 표시됩니다. 목록이 비어 있으면 “저장된 악보가 없습니다.”가 표시됩니다.</li>
+<li><b>악보목록</b>: 창에서 악보를 고르면 바로 불러오고, 선택한 악보 이름이 창에 계속 표시됩니다. 목록이 비어 있으면 “저장된 악보가 없습니다.”가 표시됩니다.</li>
 <li><b>추가</b>: 마디 편집창 위의 악보 이름으로 지금 악보를 목록에 넣습니다. 같은 이름이 있으면 덮어쓸지 묻습니다.</li>
 <li><b>삭제</b>: 고른 악보를 지웁니다. 누르면 상태창에 악보 이름이 표시되고, 삭제 확인을 한 번 더 눌러야 지워집니다.</li>
-<li><b>백업 / 읽기</b>: 백업 이름을 정하고 백업을 누르면 목록 전체가 파일로 저장됩니다. 읽기로 그 파일을 다시 넣으면 목록이 되살아납니다.</li>
+<li><b>읽기</b>: 백업 파일(JSON)을 불러와 목록에 합칩니다. 이미 있는 악보와 형식이 다른 항목은 건너뜁니다.</li>
+<li><b>백업</b>: 목록 전체를 파일로 저장합니다. 백업 이름을 정하면 그 이름으로 파일이 저장되고, 비워 두면 악보목록으로 저장됩니다.</li>
 <li><b>공유</b>: 목록 전체를 링크로 만들어 복사합니다. 복사할 때 백업 이름(없으면 악보목록)이 한 줄, 링크가 다음 줄로 함께 복사됩니다. 카톡 등으로 보내면 받은 사람이 링크를 열 때 자기 목록에 합쳐집니다. 같은 이름의 악보는 덮어쓰지 않고 번호를 붙여 넣으며, 이미 있는 악보는 건너뜁니다. 전체 30마디를 넘으면 링크가 길어 잘릴 수 있어 경고창이 뜨니, 악보가 많으면 백업 파일을 권합니다. 미리보기나 파일로 연 상태에서는 공유 링크가 되지 않으니, 웹에 올린 주소에서 공유를 누르세요.</li>
-<li>목록은 각 사용자의 브라우저 안에 저장됩니다. 브라우저를 꺼도 남아 있지만, 기기나 브라우저를 바꾸면 보이지 않습니다. 맥 사파리에서는 백업이 다운로드 폴더에 저장되고, 아이폰에서는 공유 화면에서 파일에 저장을 눌러 폴더를 고릅니다.</li>
+<li><b>백업 이름</b>: 백업 파일 이름과 목록 공유 첫 줄에 함께 쓰이는 이름입니다.</li>
+<li>목록은 각 사용자의 브라우저 안에 저장됩니다. 브라우저를 꺼도 남아 있지만, 기기나 브라우저나 웹주소를 바꾸면 보이지 않습니다. 맥 사파리에서는 백업이 다운로드 폴더에 저장되고, 아이폰에서는 공유 화면에서 파일에 저장을 눌러 폴더를 고릅니다.</li>
 </ol>
-<h3>5. 학습</h3>
+<h3 id="help-learn">5. 학습</h3>
 <p>준비된 연습 리듬을 골라 불러와 따라 치며 익히는 메뉴입니다.</p>
 <ol>
-<li>구분은 단계, 장르, 루디먼트 세 가지이며 단계가 먼저 표시됩니다.</li>
-<li>단계는 대표리듬 21개(1~4단계), 장르는 기본·그루브·스윙·라틴·헤비, 루디먼트는 기본·파라디들 변형·플램 계열·드래그 계열·러프·버즈 롤로 나뉩니다.</li>
-<li>선택 창에서 리듬을 고르면 바로 불러옵니다. 모두 구분 안에서 1번부터 번호가 붙어 있습니다. 상태창에 리듬 특징이, 마디 메모에 리듬 이름이 표시됩니다.</li>
+<li><b>구분</b>: 단계, 장르, 루디먼트 세 가지이며 단계가 먼저 표시됩니다.</li>
+<li><b>선택</b>: 단계는 대표리듬 21개(1~4단계), 장르는 11개(기본·그루브·스윙·라틴·헤비), 루디먼트는 15개(기본·파라디들 변형·플램 계열·드래그 계열·러프·버즈 롤)로 나뉩니다. 모두 구분 안에서 1번부터 번호가 붙어 있습니다.</li>
+<li>선택 창에서 리듬을 고르면 바로 불러옵니다. 상태창에 리듬 특징이, 마디 메모에 리듬 이름이 표시됩니다.</li>
 <li>불러온 뒤 선택 창은 ‘선택하세요’로 돌아가 같은 리듬을 다시 고를 수 있습니다. 마지막으로 불러온 리듬은 번호 앞에 ★가 붙고, 브라우저를 다시 열어도 남아 있습니다.</li>
 <li>불러온 리듬은 자유롭게 고칠 수 있고 원본은 바뀌지 않습니다. 고친 악보는 악보 이름을 정해 목록 메뉴에서 추가하세요.</li>
 </ol>
+<h3 id="help-help">6. 도움말</h3>
+<p>각 메뉴의 기능과 사용 순서를 확인하는 메뉴입니다.</p>
+<ol>
+<li>도움말은 재생·편집·악보·목록·학습·도움말 순서로 정리되어 있습니다. 처음에는 목차 버튼과 전체 버튼만 보입니다. 목차 버튼을 누르면 그 목차 정보만 보이고, 전체를 누르면 전체 도움말이 보입니다.</li>
+<li>각 메뉴의 기능을 누르면 상태창에 한 줄 설명이 표시됩니다.</li>
+<li>다른 메뉴를 고르면 도움말이 닫히고 그 메뉴로 이동합니다.</li>
+</ol>
+<button type="button" class="help-top" onclick="document.getElementById('help-panel').scrollIntoView({behavior:'smooth',block:'start'})">맨 위로</button>
 </section>
 
 <div id="tuplet-popup" hidden="" role="dialog" aria-label="연음 편집">
 <button type="button" class="tuplet-close" id="tuplet-popup-close">닫기</button>
 <b id="tuplet-popup-title">연음 편집</b>
+<div id="tuplet-popup-beat" hidden=""></div>
 <div class="tuplet-popup-row" id="tuplet-popup-n"></div>
-<label>악기<select id="tuplet-popup-lane"><option value="cr">크래시</option><option value="rd">라이드</option><option value="hh">하이햇</option><option value="t1">스몰탐</option><option value="t2">미들탐</option><option value="sn">스네어</option><option value="ft">플로어</option><option value="kd">베이스</option></select></label>
 <div class="tuplet-cells" id="tuplet-popup-cells"></div>
-<button type="button" id="tuplet-popup-delete">이 박 연음 삭제</button>
+<hr class="tuplet-sep"><button type="button" id="tuplet-popup-delete">선택한 연음 삭제</button>
 </div>
 <div id="memo-popup" hidden="" role="dialog" aria-label="마디 메모">
 <button type="button" class="tuplet-close" id="memo-popup-close">닫기</button>
@@ -839,11 +886,15 @@ body.focus-open .msheet.focus-measure text.beat-count[data-beat]{fill:#1d6fb8;fo
 <button type="button" id="focus-prev">◀ 이전</button>
 <span id="focus-title">1마디</span>
 <button type="button" id="focus-mode">악보로</button>
+<button type="button" id="focus-tuplet">연음</button>
 <button type="button" id="focus-next">다음 ▶</button>
 <button type="button" id="focus-close">닫기</button>
 </div>
 </main>
 <script>window.INIT={"title":"새악보","bpm":100,"tr":{"on":false,"from":60,"to":100,"step":5,"reps":4,"end":"keep","click":true,"cin":true},"m":1,"res":16,"g":{"cr":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rd":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rb":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"hh":[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],"oh":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"hf":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],"ft":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"kd":[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]},"ls":1,"le":0,"rep":[],"playView":4,"displayLines":2,"stickMeasures":[],"stickHands":{"cr":["","","","","","","","","","","","","","","",""],"rd":["","","","","","","","","","","","","","","",""],"rb":["","","","","","","","","","","","","","","",""],"hh":["","","","","","","","","","","","","","","",""],"oh":["","","","","","","","","","","","","","","",""],"hf":["","","","","","","","","","","","","","","",""],"t1":["","","","","","","","","","","","","","","",""],"t2":["","","","","","","","","","","","","","","",""],"sn":["","","","","","","","","","","","","","","",""],"ft":["","","","","","","","","","","","","","","",""],"kd":["","","","","","","","","","","","","","","",""]},"lastSelected":["","","","","","","","","","","","","","","",""]}</script><script id="app">
+function showHelpSection(id,btn){var panel=document.getElementById('help-panel');if(!panel)return;var cur='';Array.prototype.forEach.call(panel.children,function(el){if(el.classList.contains('help-toc')||el.classList.contains('help-all')){el.style.display='';return}if(id==='none'){el.style.display='none';return}if(el.tagName==='H2'||el.classList.contains('help-top')){el.style.display='';return}if(el.tagName==='H3')cur=el.id||'';el.style.display=(id==='all'||cur===id)?'':'none'});Array.prototype.forEach.call(panel.querySelectorAll('.help-toc button,.help-all'),function(b){b.classList.toggle('on',b===btn)});if(id!=='none')panel.scrollIntoView({behavior:'smooth',block:'start'})}
+showHelpSection('none');
+
 const APP_SNAP="<!DOCTYPE html>"+document.documentElement.outerHTML;
 const BODY0=(()=>{let h="";for(const n of document.body.childNodes){if(n.id==="app")break;if(n.nodeType==1&&n.tagName!=="SCRIPT")h+=n.outerHTML;else if(n.nodeType==3)h+=n.textContent}return h})();
 const LANES=[
@@ -856,6 +907,7 @@ let playing=false,playMode=true,timer=null,cur=0,ctx=null,nb=null,LS=1,LE=0,REP=
 let HELP_LINE="";
 let FOCUS_M=-1,FOCUS_B=-1,FOCUS_P=0;
 function isPortraitPhone(){try{return window.matchMedia("(max-width:760px) and (min-height:501px)").matches}catch(e){return false}}
+function canOpenTupletByName(){try{return isPortraitPhone()||window.matchMedia("(min-width:761px) and (min-height:501px)").matches}catch(e){return false}}
 function focusBeats(){return S.sig==="2/4"?2:(S.sig==="3/4"||S.sig==="6/8")?3:4}
 function focusPages(){return Math.ceil(focusBeats()/2)}
 function focusPageBeats(){return Math.min(2,focusBeats()-FOCUS_P*2)}
@@ -869,6 +921,72 @@ const $=id=>document.getElementById(id);
 const msg=t=>{const el=$("msg");if(el)el.textContent=t||HELP_LINE||""};
 function addHelpDescription(t){if(!t)return;HELP_LINE=t;const el=$("msg");if(el)el.textContent=t}
 function measureCountStatus(t){addHelpDescription(t+" 전체 악보 "+S.m+"마디")}
+/* 되돌리기·다시하기: 편집 상태가 바뀔 때마다 직전 상태를 기록 */
+let UNDO_STACK=[],REDO_STACK=[],HISTORY_COMMITTED=null,HISTORY_RESTORING=false;
+const HISTORY_MAX=50;
+function historySnapshot(){
+ if(!S||!S.g||!LANES.every(l=>Array.isArray(S.g[l.id])))return null;
+ return JSON.parse(JSON.stringify({S,stickMeasures:STICK_MEASURES,stickHands:STICK_HANDS,lastSelected:LAST_SELECTED,rep:REP,ls:LS,le:LE,playView}));
+}
+function historyKey(snap){
+ if(!snap)return "";
+ const core=JSON.parse(JSON.stringify(snap));
+ if(core.S){delete core.S.title;delete core.S.bpm}
+ return JSON.stringify(core);
+}
+function updateHistoryButtons(){
+ const u=$("undo-btn"),r=$("redo-btn");
+ if(u)u.disabled=!canEdit||!UNDO_STACK.length;
+ if(r)r.disabled=!canEdit||!REDO_STACK.length;
+}
+function checkHistory(){
+ if(HISTORY_RESTORING)return;
+ const snap=historySnapshot();
+ if(!snap)return;
+ if(!HISTORY_COMMITTED){HISTORY_COMMITTED=snap;updateHistoryButtons();return}
+ if(historyKey(snap)===historyKey(HISTORY_COMMITTED)){
+  /* 악보 이름·BPM만 바뀐 경우는 기록하지 않고 기준 상태만 갱신 */
+  HISTORY_COMMITTED.S.title=snap.S.title;HISTORY_COMMITTED.S.bpm=snap.S.bpm;
+  updateHistoryButtons();return;
+ }
+ UNDO_STACK.push(HISTORY_COMMITTED);
+ if(UNDO_STACK.length>HISTORY_MAX)UNDO_STACK.shift();
+ REDO_STACK=[];
+ HISTORY_COMMITTED=snap;
+ updateHistoryButtons();
+}
+function restoreHistory(snap,text){
+ if(!snap)return;
+ stopPlaybackOnly();
+ HISTORY_RESTORING=true;
+ const c=JSON.parse(JSON.stringify(snap));
+ S=c.S;STICK_MEASURES=c.stickMeasures||[];STICK_HANDS=c.stickHands||blankStickingHands(S.m);
+ LAST_SELECTED=c.lastSelected||Array(S.m*STEPS).fill("");REP=c.rep||[];LS=c.ls||1;LE=c.le||0;playView=c.playView||2;
+ DELK=-1;clearTimeout(DELT);
+ if(typeof resetTupletPopup==="function")resetTupletPopup();
+ if(typeof closeStrokePopup==="function")closeStrokePopup();
+ if(typeof closeMemoPopup==="function")closeMemoPopup();
+ render();fillRange();
+ HISTORY_RESTORING=false;
+ HISTORY_COMMITTED=historySnapshot();
+ updateHistoryButtons();
+ msg(text);
+}
+function undoEdit(){
+ if(!canEdit||!UNDO_STACK.length){msg("되돌릴 편집이 없습니다.");return}
+ const cur=historySnapshot();
+ const prev=UNDO_STACK.pop();
+ if(cur)REDO_STACK.push(cur);
+ restoreHistory(prev,"직전 상태로 되돌렸습니다.");
+}
+function redoEdit(){
+ if(!canEdit||!REDO_STACK.length){msg("다시 적용할 편집이 없습니다.");return}
+ const cur=historySnapshot();
+ const next=REDO_STACK.pop();
+ if(cur)UNDO_STACK.push(cur);
+ restoreHistory(next,"되돌린 편집을 다시 적용했습니다.");
+}
+
 function nextSnareVal(v){const o=[1,2,5,6,3,4,7,8,9,10,11];const i=o.indexOf(v);return i<0?1:(o[i+1]||0)}
 function isGhostNote(id,v){return id==="sn"?v===5:v===2}
 function isAccentNote(id,v){return id==="sn"?(v===6||v>=9):(v===3||v>=8)}
@@ -879,6 +997,14 @@ function isRuffNote(id,v){return id==="sn"?(v===7||v===11):(v===6||v===10)}
 function isBuzzNote(id,v){return id==="sn"?v===8:v===7}
 function graceCount(id,v){return isFlamNote(id,v)?1:isDragNote(id,v)?2:isRuffNote(id,v)?3:0}
 function noteKindLabel(id,v){if(!v)return"음표 없음";if(id==="sn")return({1:"정박",2:"사이드스틱",3:"플램",4:"드래그",5:"고스트",6:"액센트",7:"러프",8:"버즈 롤",9:"플램 액센트",10:"드래그 액센트",11:"러프 액센트"}[v]||"음표 없음");return({1:"일반",2:"고스트",3:"액센트",4:"플램",5:"드래그",6:"러프",7:"버즈 롤",8:"플램 액센트",9:"드래그 액센트",10:"러프 액센트"}[v]||"일반")}
+function tupletStrokeOrder(id){if(id==="kd"||id==="hf")return[1,2,3];if(id==="sn")return[1,2,5,6,3,4,7,8,9,10,11];if(id==="hh")return[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23];if(id==="rd")return[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];return[1,2,3,4,5,6,7,8,9,10]}
+function tupletStrokeValue(id,v){v=+v||0;if(!v)return 0;return tupletStrokeOrder(id).includes(v)?v:1}
+function tupletStrokeParts(id,v){v=tupletStrokeValue(id,v);if(id==="hh"&&v>20)return{lane:"hf",value:v-20};if(id==="hh"&&v>10)return{lane:"oh",value:v-10};if(id==="rd"&&v>10)return{lane:"rb",value:v-10};return{lane:id,value:v}}
+function tupletStrokeLabel(id,v){if(!v)return"쉼";const p=tupletStrokeParts(id,v),pre=p.lane==="oh"?"오픈햇 ":p.lane==="hf"?"하이햇 풋 ":p.lane==="rb"?"라이드 벨 ":"";return pre+noteKindLabel(p.lane,p.value)}
+function nextTupletStroke(id,v){const o=tupletStrokeOrder(id);if(!v)return 1;const i=o.indexOf(v);return i<0?1:o[(i+1)%o.length]}
+function convertTupletStroke(fromId,toId,v){if(!v)return 0;const i=tupletStrokeOrder(fromId).indexOf(v);const o=tupletStrokeOrder(toId);return o[Math.min(i<0?0:i,o.length-1)]}
+function tupletStrokeSymbol(id,v){if(!v)return"·";const p=tupletStrokeParts(id,v),pre=p.lane==="oh"?"오":p.lane==="hf"?"풋":p.lane==="rb"?"벨":"";if(p.lane==="sn"&&p.value===2)return"사";if(isGhostNote(p.lane,p.value))return pre+"()";if(isBuzzNote(p.lane,p.value))return pre+"≋";const g=graceCount(p.lane,p.value);const base=g===1?"플":g===2?"드":g===3?"러":"";if(base)return pre+base+(isAccentNote(p.lane,p.value)?">":"");return pre+(isAccentNote(p.lane,p.value)?">":"○")}
+function normalizeTuplets(list){if(!Array.isArray(list))return[];const out=[];list.forEach(t=>{if(!t||!LANES.some(l=>l.id===t.lane))return;const n=[3,5,6,7].includes(+t.n)?+t.n:3;const steps=Array.from({length:n},(_,k)=>tupletStrokeValue(t.lane,Array.isArray(t.steps)?t.steps[k]:0));if(steps.some(Boolean))out.push({m:Math.max(0,+t.m||0),beat:Math.max(0,Math.min(3,+t.beat||0)),n,lane:t.lane,steps})});return out}
 function snareLabel(v){return v?"스네어 "+noteKindLabel("sn",v):"스네어 음표 끔"}
 function cycleHihatAt(idx){
  const g=S.g;
@@ -1110,12 +1236,13 @@ function render(){
   mh.append(mTitle,measureEndIcons(m));
   d.appendChild(mh);
   const c=document.createElement("div");c.className="cnt";
-  for(let i=0;i<Rlim;i++){const s=document.createElement("span");const q=i%pb,bt=Math.floor(i/pb);s.textContent=q==0?(bt+1):(q===pb/2?"&":(R>=16&&q===pb/4?"e":R>=16&&q===pb*3/4?"a":""));if(q==0)s.classList.add("b");else if(i>0)s.classList.add("q");if(m===FOCUS_M&&bt===FOCUS_B)s.classList.add("beat-cur");if(m===FOCUS_M&&bt>=FOCUS_P*2&&bt<FOCUS_P*2+2)s.classList.add("page-cur");if(q==0){s.classList.add("beat-num");s.title=m===FOCUS_M&&FOCUS_B<0?"눌러서 박자 집중 편집":"눌러서 연음 편집";s.onclick=()=>{if(!canEdit)return;if(m===FOCUS_M&&FOCUS_B<0)openBeat(bt);else openTupletPopup(m,bt)}}c.appendChild(s)}
+  for(let i=0;i<Rlim;i++){const s=document.createElement("span");const q=i%pb,bt=Math.floor(i/pb);s.textContent=q==0?(bt+1):(q===pb/2?"&":(R>=16&&q===pb/4?"e":R>=16&&q===pb*3/4?"a":""));if(q==0)s.classList.add("b");else if(i>0)s.classList.add("q");if(m===FOCUS_M&&bt===FOCUS_B)s.classList.add("beat-cur");if(m===FOCUS_M&&bt>=FOCUS_P*2&&bt<FOCUS_P*2+2)s.classList.add("page-cur");if(q==0){s.classList.add("beat-num");if(m===FOCUS_M&&FOCUS_B<0){s.title="눌러서 박자 집중 편집";s.onclick=()=>{if(canEdit)openBeat(bt)}}}c.appendChild(s)}
   d.appendChild(c);
   GRID_LANES.forEach(l=>{
    const diddles=diddlePairs(l.id);
    const r=document.createElement("div");r.className="row";
-   r.innerHTML='<div class="name">'+l.n+'</div>';
+   r.innerHTML='<div class="name" title="눌러서 연음 편집">'+l.n+'</div>';
+   const nameEl=r.querySelector(".name");nameEl.title=canOpenTupletByName()?"눌러서 연음 편집":"";nameEl.onclick=()=>{if(!canEdit||!canOpenTupletByName())return;const beat=(FOCUS_M>=0&&m===FOCUS_M)?(FOCUS_B>=0?FOCUS_B:FOCUS_P*2):0;if(openTupletPopup(m,beat,l.id))msg("연음 창이 열렸습니다. 박자를 먼저 선택하세요.")};
    const cs=document.createElement("div");cs.className="cells";
    for(let i=0;i<Rlim;i++){
     const idx=m*STEPS+i*(STEPS/R),b=document.createElement("button");
@@ -1125,7 +1252,7 @@ function render(){
     syncGhostBrackets(b,isGhostNote(state,v));
     b.dataset.l=l.id;b.dataset.i=idx;
     const tup=(S.tuplets||[]).find(t=>t.m===m&&t.lane===l.id&&Math.floor((idx%STEPS)/BPB)===t.beat);
-    if(tup){b.classList.add("tuplet-cell");if(idx%BPB===0)b.classList.add("tuplet-first");if(idx%BPB===BPB-1)b.classList.add("tuplet-last");if(idx%BPB===0){const tm=document.createElement("span");tm.className="tuplet-mark";tm.textContent=tup.n+"연음";b.appendChild(tm)}}
+    if(tup){b.title="눌러서 연음 편집 · "+tup.steps.map((v,k)=>(k+1)+" "+tupletStrokeLabel(tup.lane,v)).join(", ");b.classList.add("tuplet-cell");if(idx%BPB===0)b.classList.add("tuplet-first");if(idx%BPB===BPB-1)b.classList.add("tuplet-last");if(idx%BPB===0){const tm=document.createElement("span");tm.className="tuplet-mark";const syms=tup.steps.map(v=>tupletStrokeSymbol(tup.lane,v));tm.textContent=tup.n+"연음"+(tup.steps.some(v=>v&&v!==1)?" "+syms.join(" "):"");b.appendChild(tm)}}
     const stickLane=state||l.id,hand=!playMode&&isStickingMeasure(m+1)?stickingHandAt(stickLane,idx):"";
     const noteExists=Boolean(v);
     b.dataset.help=isStickingMeasure(m+1)?!noteExists?"운지 편집 중에는 빈 칸에 음표를 입력할 수 없습니다.":l.id==="kd"?"베이스 음표는 R/L 운지 편집 대상이 아닙니다.":"클릭은 R/L 운지 변경, 길게 누르기는 음표 삭제입니다. 음표 종류를 바꾸려면 R/L 표시를 끄세요.":l.id==="sn"?"정박·사이드스틱·플램·드래그·고스트·액센트·러프·버즈 롤·플램/드래그/러프 액센트를 순환합니다.":l.id==="hh"?"닫힌 하이햇·오픈 하이햇·하이햇 풋을 고릅니다. 하이햇은 일반·고스트·액센트·플램·드래그·러프·버즈 롤·꾸밈음 액센트를 순환합니다.":l.id==="rd"?"라이드·라이드 벨을 고르고 각각 일반·고스트·액센트·플램·드래그·러프·버즈 롤·꾸밈음 액센트를 순환합니다.":"일반·고스트·액센트·플램·드래그·러프·버즈 롤·꾸밈음 액센트를 순환하고 음표를 지웁니다.";
@@ -1138,13 +1265,14 @@ function render(){
     const nd=v?noteDur(state,idx):0;
     if(nd){const ll=document.createElement("span");ll.className="long-line";ll.setAttribute("aria-hidden","true");ll.style.width="calc(100% * "+(nd/(STEPS/R)-0.5)+")";b.appendChild(ll);b.setAttribute("aria-label",b.getAttribute("aria-label")+" "+durLabel(nd))}
     let holdTimer=null,swallowHoldClick=false;
-    b.onpointerdown=e=>{if(!canEdit||e.button!==0)return;clearTimeout(holdTimer);swallowHoldClick=false;holdTimer=setTimeout(()=>{holdTimer=null;swallowHoldClick=true;if(typeof gridDrag!=="undefined"&&gridDrag&&gridDrag.done)return;const active=l.id==="hh"?(S.g.hh[idx]?"hh":S.g.oh[idx]?"oh":S.g.hf[idx]?"hf":""):l.id==="rd"?(S.g.rd[idx]?"rd":S.g.rb[idx]?"rb":""):l.id;if(!active||!S.g[active][idx]){if(!isStickingMeasure(m+1))openStrokePopup(l.id,idx,m);return}S.g[active][idx]=0;clearNoteDur(active,idx);if(STICK_HANDS[active])STICK_HANDS[active][idx]="";forgetLastSelected(idx,active);render();score();msg("음표를 삭제했습니다.")},600)};
+    b.onpointerdown=e=>{if(!canEdit||e.button!==0)return;clearTimeout(holdTimer);swallowHoldClick=false;holdTimer=setTimeout(()=>{holdTimer=null;swallowHoldClick=true;if(tup){if(openTupletPopup(m,tup.beat,tup.lane))msg("연음 창이 열렸습니다. 박자를 먼저 선택하세요.");return}const active=l.id==="hh"?(S.g.hh[idx]?"hh":S.g.oh[idx]?"oh":S.g.hf[idx]?"hf":""):l.id==="rd"?(S.g.rd[idx]?"rd":S.g.rb[idx]?"rb":""):l.id;if(!active||!S.g[active][idx]){if(!isStickingMeasure(m+1))openStrokePopup(l.id,idx,m);return}S.g[active][idx]=0;clearNoteDur(active,idx);if(STICK_HANDS[active])STICK_HANDS[active][idx]="";forgetLastSelected(idx,active);render();score();msg("음표를 삭제했습니다.")},600)};
     b.onpointerup=()=>{clearTimeout(holdTimer);holdTimer=null;if(swallowHoldClick)setTimeout(()=>{swallowHoldClick=false},700)};
     b.onpointerleave=()=>{clearTimeout(holdTimer);holdTimer=null};
     b.onpointercancel=()=>{clearTimeout(holdTimer);holdTimer=null;swallowHoldClick=false};
     b.onclick=()=>{
      if(!canEdit)return;
      if(swallowHoldClick){swallowHoldClick=false;return}
+     if(tup){if(openTupletPopup(m,tup.beat,tup.lane))msg("연음 창이 열렸습니다. 박자를 먼저 선택하세요.");return}
      const selected=l.id==="hh"?(S.g.hh[idx]?"hh":S.g.oh[idx]?"oh":S.g.hf[idx]?"hf":""):l.id==="rd"?(S.g.rd[idx]?"rd":S.g.rb[idx]?"rb":""):l.id;
      const handLane=selected||l.id,hasNote=l.id==="hh"?Boolean(S.g.hh[idx]||S.g.oh[idx]||S.g.hf[idx]):l.id==="rd"?Boolean(S.g.rd[idx]||S.g.rb[idx]):Boolean(S.g[l.id][idx]);
      if(isStickingMeasure(m+1)){if(hasNote&&l.id!=="kd")cycleStickingHand(handLane,idx);return}
@@ -1203,7 +1331,7 @@ function render(){
  if($("meas"))$("meas").value=String(S.m);
  if($("res"))$("res").value=String(S.res);
  if($("sig"))$("sig").value=S.sig||"4/4";
- score();applyEditState();syncFocusUI();if(typeof renderTupletEditor==="function")renderTupletEditor();
+ score();applyEditState();syncFocusUI();
 }
 function ac(){if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}ctx=new (window.AudioContext||window.webkitAudioContext)()}if(ctx.state!=="running")ctx.resume();return ctx}
 ["pointerdown","touchend","click"].forEach(ev=>document.addEventListener(ev,()=>{try{const c=ac();const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}},{passive:true}));
@@ -1289,7 +1417,7 @@ function tick(){
  while(nb<c.currentTime+.15){
   const i=steps[idxPos],at=nb;
   LANES.forEach(l=>{const v=S.g[l.id][i];if(v)hit(l.id,at,v,noteDur(l.id,i)?noteDur(l.id,i)*60/S.bpm/BPB:0)});
-  if(i%BPB===0)(S.tuplets||[]).filter(t=>t.m===Math.floor(i/STEPS)&&t.beat===(i%STEPS)/BPB).forEach(t=>{t.steps.forEach((on,k)=>{if(on)hit(t.lane,at+k/t.n*60/S.bpm,1)})});
+  if(i%BPB===0)(S.tuplets||[]).filter(t=>t.m===Math.floor(i/STEPS)&&t.beat===(i%STEPS)/BPB).forEach(t=>{t.steps.forEach((on,k)=>{if(on){const p=tupletStrokeParts(t.lane,on);hit(p.lane,at+k/t.n*60/S.bpm,p.value)}})});
   if(TR.on&&TR.click&&i%BPB===0)clickSnd(c,at,i%STEPS===0);
   setTimeout(()=>mark(i),Math.max(0,(at-c.currentTime)*1000));
   idxPos=(idxPos+1)%steps.length;
@@ -1319,6 +1447,7 @@ function applyEditState(){
   const keep=playMode&&el.closest(".play-keep");
   el.disabled=keep?false:!canEdit;
  });
+ updateHistoryButtons();
  document.querySelectorAll(".mico").forEach(b=>{
   const k=b.dataset.a;
   if(!canEdit||(k==="pst"&&(!CLIP||S.m>=MAXM))||(k==="add"&&S.m>=MAXM))b.disabled=true;
@@ -1375,6 +1504,21 @@ document.addEventListener("keydown",e=>{
  if(target instanceof HTMLInputElement||target instanceof HTMLSelectElement||target instanceof HTMLTextAreaElement)return;
  e.preventDefault();addHelpDescription("스페이스바로 재생을 시작하거나 멈춥니다.");
  sync();toggle();
+});
+if($("undo-btn"))$("undo-btn").onclick=undoEdit;
+if($("redo-btn"))$("redo-btn").onclick=redoEdit;
+document.addEventListener("keydown",e=>{
+ if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
+ const k=(e.key||"").toLowerCase();
+ const isUndo=k==="z"&&!e.shiftKey;
+ const isRedo=k==="y"||(k==="z"&&e.shiftKey);
+ if(!isUndo&&!isRedo)return;
+ const target=e.target;
+ if(target instanceof HTMLElement&&target.isContentEditable)return;
+ if(target instanceof HTMLInputElement||target instanceof HTMLSelectElement||target instanceof HTMLTextAreaElement)return;
+ if(!canEdit)return;
+ e.preventDefault();
+ if(isUndo)undoEdit();else redoEdit();
 });
 $("res").onchange=()=>{if(!canEdit)return;const r=+$("res").value,k=STEPS/r;let lost=0;LANES.forEach(l=>S.g[l.id].forEach((v,i)=>{if(v&&i%k){S.g[l.id][i]=0;lost++}}));S.res=r;render();msg(lost?r+"비트 칸에 맞지 않는 음표 "+lost+"개를 지웠습니다.":"")};
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -1448,17 +1592,19 @@ function voiceRestSvg(events,steps,X,sw,y,bass,blocked){
 }
 function tupletSvg(m,X,y0,sw){
  let o="";
- (S.tuplets||[]).filter(t=>t.m===m).forEach(t=>{
-  const lane=LANES.find(l=>l.id===t.lane)||LANES[8],y=y0+POS[t.lane]*4;
+ const _bt={};(S.tuplets||[]).filter(t=>t.m===m).forEach(t=>{
+  const lane=LANES.find(l=>l.id===t.lane)||LANES[8],y=y0+POS[t.lane]*4,_bi=_bt[t.beat]=(_bt[t.beat]||0)+1,_bo=(_bi-1)*13;
   const x1=X(t.beat*BPB),x2=X(t.beat*BPB+BPB)-sw;
-  o+='<path d="M'+x1+' '+(y0-44)+' L'+x1+' '+(y0-50)+' L'+x2+' '+(y0-50)+' L'+x2+' '+(y0-44)+'" fill="none" stroke="#c0432b" stroke-width="1.4"/>';
-  const special3=t.n===6&&t.steps[0]&&t.steps[1]&&t.steps[2]&&!t.steps[3]&&t.steps[4]&&!t.steps[5];o+='<text x="'+((x1+x2)/2)+'" y="'+(y0-54)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#c0432b" stroke="none">'+(special3?3:t.n)+'</text>';
-  const pts=[];t.steps.forEach((on,k)=>{const x=X(t.beat*BPB)-sw/2+(k+.5)/t.n*BPB*sw;if(on){pts.push(x);o+=svgNoteGlyph(lane,1,x,y,'')}else if(!(t.n===6&&t.steps[0]&&t.steps[1]&&t.steps[2]&&!t.steps[3]&&t.steps[4]&&!t.steps[5]&&k===3||k===5)){o+='<path d="M'+(x-2)+' '+(y-6)+' Q'+(x+1)+' '+(y-6)+' '+(x+3)+' '+(y-10)+' L'+(x-3)+' '+(y+5)+'" fill="none" stroke-width="1.3"/><circle cx="'+(x-2)+'" cy="'+(y-6)+'" r="2" stroke="none"/>'}});
+  o+='<path d="M'+x1+' '+(y0-44-_bo)+' L'+x1+' '+(y0-50-_bo)+' L'+x2+' '+(y0-50-_bo)+' L'+x2+' '+(y0-44-_bo)+'" fill="none" stroke="#c0432b" stroke-width="1.4"/>';
+  const special3=t.n===6&&t.steps[0]&&t.steps[1]&&t.steps[2]&&!t.steps[3]&&t.steps[4]&&!t.steps[5];o+='<text x="'+((x1+x2)/2)+'" y="'+(y0-54-_bo)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#c0432b" stroke="none">'+(special3?3:t.n)+'</text>';
+  const pts=[];t.steps.forEach((on,k)=>{const x=X(t.beat*BPB)-sw/2+(k+.5)/t.n*BPB*sw;if(on){const p=tupletStrokeParts(t.lane,on),vl=LANES.find(l=>l.id===p.lane)||lane,yv=y0+POS[p.lane]*4;pts.push({x,v:p.value,lane:p.lane,y:yv});o+=svgNoteGlyph(vl,p.value,x,yv,'')}else if(!(t.n===6&&t.steps[0]&&t.steps[1]&&t.steps[2]&&!t.steps[3]&&t.steps[4]&&!t.steps[5]&&k===3||k===5)){o+='<path d="M'+(x-2)+' '+(y-6)+' Q'+(x+1)+' '+(y-6)+' '+(x+3)+' '+(y-10)+' L'+(x-3)+' '+(y+5)+'" fill="none" stroke-width="1.3"/><circle cx="'+(x-2)+'" cy="'+(y-6)+'" r="2" stroke="none"/>'}});
   const dir=t.lane==="kd"?1:-1,sx=x=>x-dir*5,by=y+dir*26;
-  pts.forEach(x=>{o+='<line x1="'+sx(x)+'" y1="'+y+'" x2="'+sx(x)+'" y2="'+by+'" stroke-width="1.2"/>'});
-  if(pts.length>1)o+='<rect x="'+sx(pts[0])+'" y="'+(dir<0?by:by-3)+'" width="'+(sx(pts[pts.length-1])-sx(pts[0]))+'" height="3" stroke="none"/>';
-  if(t.n===6&&t.steps[0]&&t.steps[1]&&t.steps[2]&&!t.steps[3]&&t.steps[4]&&!t.steps[5]&&pts.length===4)o+='<rect x="'+sx(pts[0])+'" y="'+(dir<0?by+5:by-8)+'" width="'+(sx(pts[2])-sx(pts[0]))+'" height="3" stroke="none"/>';
-  else if(pts.length===1)o+='<path d="M'+sx(pts[0])+' '+by+' q8 '+(dir*6)+' 5 '+(dir*14)+'" fill="none" stroke-width="1.6"/>';
+  pts.forEach(pt=>{o+='<line x1="'+sx(pt.x)+'" y1="'+pt.y+'" x2="'+sx(pt.x)+'" y2="'+by+'" stroke-width="1.2"/>';
+   if(isAccentNote(pt.lane,pt.v))o+='<text x="'+pt.x+'" y="'+(dir<0?by-6:by+15)+'" text-anchor="middle" font-size="15" font-weight="700" stroke="none">&gt;</text>';
+   if(isBuzzNote(pt.lane,pt.v)){const my=pt.y+dir*13;for(let k2=0;k2<3;k2++)o+='<line x1="'+(sx(pt.x)-4)+'" y1="'+(my+k2*5+3)+'" x2="'+(sx(pt.x)+5)+'" y2="'+(my+k2*5-3)+'" stroke-width="1.7"/>'}});
+  if(pts.length>1)o+='<rect x="'+sx(pts[0].x)+'" y="'+(dir<0?by:by-3)+'" width="'+(sx(pts[pts.length-1].x)-sx(pts[0].x))+'" height="3" stroke="none"/>';
+  if(t.n===6&&t.steps[0]&&t.steps[1]&&t.steps[2]&&!t.steps[3]&&t.steps[4]&&!t.steps[5]&&pts.length===4)o+='<rect x="'+sx(pts[0].x)+'" y="'+(dir<0?by+5:by-8)+'" width="'+(sx(pts[2].x)-sx(pts[0].x))+'" height="3" stroke="none"/>';
+  else if(pts.length===1)o+='<path d="M'+sx(pts[0].x)+' '+by+' q8 '+(dir*6)+' 5 '+(dir*14)+'" fill="none" stroke-width="1.6"/>';
  });
  return o;
 }
@@ -1667,6 +1813,7 @@ async function makePDF(){
   pages.push({jpg,w:pc.width,h:pc.height,pw:W*sc,ph:h*sc});s0=s1}
  return buildPDF(pages,PW,PH)}
 function score(){
+ checkHistory();
  PDFB=null;const pb=$("pdfb");if(pb)pb.textContent="PDF 저장";updSave();rebuildStickings();
  const box=$("score");if(!box)return;
  try{
@@ -1720,21 +1867,6 @@ function hitScoreAt(e){
  sv.querySelectorAll("rect.cl").forEach(r=>{const x=+r.getAttribute("x"),y=+r.getAttribute("y"),w=+r.getAttribute("width"),h=+r.getAttribute("height");if(q.x>=x&&q.x<x+w&&q.y>=y&&q.y<y+h)hr=r});
  if(!hr)return;
  const i=+hr.dataset.i,k=STEPS/S.res,stickingEdit=isStickingMeasure(Math.floor(i/STEPS)+1);
- const tupN=+$("tuplet-n").value;
- if(tupN){
-  const m=Math.floor(i/STEPS),beat=Math.floor((i%STEPS)/BPB),sw=+hr.getAttribute("width")/k,beatX=+hr.getAttribute("x")-(i%BPB)*sw;
-  const sub=Math.min(tupN-1,Math.max(0,Math.floor((q.x-beatX)/(BPB*sw)*tupN)));
-  const pos2=(q.y-(+hr.getAttribute("y")+38))/4;let lane=null,bd2=99;
-  LANES.forEach(l=>{if(l.id=="oh"||l.id=="rb"||l.id=="hf")return;const d=Math.abs(POS[l.id]-pos2);if(d<bd2){bd2=d;lane=l.id}});
-  if(!Array.isArray(S.tuplets))S.tuplets=[];
-  let t=S.tuplets.find(x=>x.m===m&&x.beat===beat&&x.n===tupN&&x.lane===lane);
-  if(!t){t={m,beat,n:tupN,lane,steps:Array(tupN).fill(0)};S.tuplets.push(t)}
-  if(LONG_PRESS_DELETE){if(!t.steps[sub]){msg("삭제할 연음 음표가 없습니다.");return}t.steps[sub]=0}else{t.steps[sub]=t.steps[sub]?0:1;if(t.steps[sub]){clearBeatNotes(m,beat,lane);S.tuplets=S.tuplets.filter(x=>x===t||!(x.m===m&&x.beat===beat))}}
-  if(!t.steps.some(Boolean))S.tuplets=S.tuplets.filter(x=>x!==t);
-  render();score();if(t.steps[sub])hit(lane,ac().currentTime,1);
-  msg((m+1)+"마디 "+(beat+1)+"박 "+tupN+"연음 "+(sub+1)+"번째를 "+(t.steps[sub]?"넣었습니다.":"지웠습니다."));
-  return;
- }
  if(i%k&&!stickingEdit){msg("현재 "+S.res+"비트 단위에서는 그 자리에 음표를 넣을 수 없습니다. 박자 쪼갬을 더 잘게 바꿔 주세요.");return}
  const pos=(q.y-(+hr.getAttribute("y")+38))/4;let best=null,bd=99;
  LANES.forEach(l=>{if(l.id=="oh")return;const d=Math.abs(POS[l.id]-pos);if(d<bd){bd=d;best=l.id}});
@@ -1830,34 +1962,8 @@ $("score").addEventListener("click",e=>{
 $("focus-prev").onclick=()=>focusStep(-1);
 $("focus-next").onclick=()=>focusStep(1);
 $("focus-close").onclick=()=>{if(FOCUS_B>=0)closeBeat();else{closeFocus();msg("집중 편집을 닫았습니다.")}};
+$("focus-tuplet").onclick=()=>{if(FOCUS_M<0||!canEdit)return;const beat=FOCUS_B>=0?FOCUS_B:FOCUS_P*2;if(openTupletPopup(FOCUS_M,beat,"sn"))msg("연음 창이 열렸습니다. 박자를 먼저 선택하세요.")};
 $("focus-mode").onclick=()=>{MODE=MODE==="grid"?"score":"grid";applyMode();render();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}};
-function scoreHitInfo(e){
- const msheet=e.target.closest(".msheet");const sv=msheet?msheet.querySelector("svg"):null;if(!sv)return null;
- const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
- const q=p.matrixTransform(sv.getScreenCTM().inverse());
- let hr=null;
- sv.querySelectorAll("rect.cl").forEach(r=>{const x=+r.getAttribute("x"),y=+r.getAttribute("y"),w=+r.getAttribute("width"),h=+r.getAttribute("height");if(q.x>=x&&q.x<x+w&&q.y>=y&&q.y<y+h)hr=r});
- if(!hr)return null;
- const i=+hr.dataset.i,pos=(q.y-(+hr.getAttribute("y")+38))/4;let lane=null,bd=99;
- LANES.forEach(l=>{if(l.id=="oh"||l.id=="rb"||l.id=="hf")return;const d=Math.abs(POS[l.id]-pos);if(d<bd){bd=d;lane=l.id}});
- return {m:Math.floor(i/STEPS),beat:Math.floor((i%STEPS)/BPB),lane};
-}
-let scoreDrag=null;
-$("score").addEventListener("pointerdown",e=>{
- if(!canEdit||MODE!=="score"||e.button!==0)return;
- const info=scoreHitInfo(e);if(!info)return;
- scoreDrag={x:e.clientX,y:e.clientY,info,done:false};
-},true);
-document.addEventListener("pointermove",e=>{
- if(!scoreDrag||scoreDrag.done)return;
- const dx=e.clientX-scoreDrag.x,dy=Math.abs(e.clientY-scoreDrag.y);
- if(dx>40&&dy<50){
-  scoreDrag.done=true;suppressScoreClick=true;clearTimeout(scoreHoldTimer);
-  openTupletPopup(scoreDrag.info.m,scoreDrag.info.beat,scoreDrag.info.lane);
-  msg("연음 창이 열렸습니다. 연음 수를 고르고 칸을 눌러 음표를 넣으세요.");
- }
-},true);
-document.addEventListener("pointerup",()=>{scoreDrag=null},true);
 $("score").addEventListener("contextmenu",e=>{if(e.target.closest(".msheet svg"))e.preventDefault()});
 function shiftRepForInsert(atMeasure1Based){
  if(Array.isArray(S.memos))S.memos.splice(atMeasure1Based-1,0,"");
@@ -1894,8 +2000,8 @@ function handleMeasureClick(e){if(!canEdit)return;const t=e.target.closest("butt
  if(t.dataset.a=="add"){const at=(k+1)*STEPS;ensureDur();LANES.forEach(l=>{S.g[l.id].splice(at,0,...Array(STEPS).fill(0));S.dur[l.id].splice(at,0,...Array(STEPS).fill(0))});S.m++;shiftRepForInsert(k+2);render();measureCountStatus((k+2)+"마디 자리에 빈 마디를 추가했습니다.");return}
  if(DELK!==k){DELK=k;clearTimeout(DELT);DELT=setTimeout(()=>{DELK=-1;render()},4000);render();msg((k+1)+"마디를 삭제하려면 4초 안에 '삭제 확인'을 한 번 더 누르세요. 음표도 함께 삭제됩니다.");return}
  clearTimeout(DELT);DELK=-1;
- if(S.m<=1){S.dur=blankDur(1);LANES.forEach(l=>{S.g[l.id]=Array(STEPS).fill(0);if(STICK_HANDS[l.id])STICK_HANDS[l.id]=Array(STEPS).fill("")});LAST_SELECTED=Array(STEPS).fill("");REP=[];STICK_MEASURES=[];S.tuplets=[];syncRangeFromRep();render();msg("음표를 모두 지우고 빈 1마디를 만들었습니다.");return}
- ensureDur();LANES.forEach(l=>{S.g[l.id].splice(k*STEPS,STEPS);S.dur[l.id].splice(k*STEPS,STEPS)});S.m--;const n=k+1;shiftRepForDelete(n);render();msg(n+"마디를 삭제했습니다.")}
+ if(S.m<=1){S.dur=blankDur(1);LANES.forEach(l=>{S.g[l.id]=Array(STEPS).fill(0);if(STICK_HANDS[l.id])STICK_HANDS[l.id]=Array(STEPS).fill("")});LAST_SELECTED=Array(STEPS).fill("");REP=[];STICK_MEASURES=[];S.tuplets=[];syncRangeFromRep();resetTupletPopup();render();msg("음표를 모두 지우고 빈 1마디를 만들었습니다.");return}
+ ensureDur();LANES.forEach(l=>{S.g[l.id].splice(k*STEPS,STEPS);S.dur[l.id].splice(k*STEPS,STEPS)});S.m--;const n=k+1;shiftRepForDelete(n);resetTupletPopup();render();msg(n+"마디를 삭제했습니다.")}
 $("sheet").addEventListener("click",e=>{
  const mbtn=e.target.closest(".mhead button");
  if(!mbtn||!canEdit||mbtn.disabled)return;
@@ -1964,7 +2070,7 @@ function loadSavedHtmlScore(data){
   }
  });
  stopPlaybackOnly();
- S={sig:["4/4","2/4","3/4","6/8"].includes(data.sig)?data.sig:"4/4",memos:Array.isArray(data.memos)?data.memos:[],tuplets:Array.isArray(data.tuplets)?data.tuplets:[],feel:[0,1,2,3].includes(+data.feel)?+data.feel:0,title:String(data.title||"새악보").slice(0,200),bpm:Math.min(240,Math.max(40,parseInt(data.bpm,10)||100)),m,res,g,dur:normalizedDur(m,data.dur,old,g)};
+ S={sig:["4/4","2/4","3/4","6/8"].includes(data.sig)?data.sig:"4/4",memos:Array.isArray(data.memos)?data.memos:[],tuplets:normalizeTuplets(data.tuplets),feel:[0,1,2,3].includes(+data.feel)?+data.feel:0,title:String(data.title||"새악보").slice(0,200),bpm:Math.min(240,Math.max(40,parseInt(data.bpm,10)||100)),m,res,g,dur:normalizedDur(m,data.dur,old,g)};
  STICK_MEASURES=Array.isArray(data.stickMeasures)?data.stickMeasures.map(x=>parseInt(x,10)).filter(x=>x>=1&&x<=m):data.stickings?Array.from({length:m},(_,i)=>i+1):[];
  STICK_HANDS=normalizedStickingHands(m,data.stickHands,old);
  LAST_SELECTED=normalizedLastSelected(m,data.lastSelected,old);
@@ -2031,7 +2137,7 @@ function showMenu(k){
  else if(k==="score"){setEditMode(true,"악보 메뉴입니다. 악보를 파일로 저장하거나 저장한 악보를 불러옵니다.")}
  else if(k==="list"){setEditMode(true,"목록 메뉴입니다. 나만의 악보 목록을 관리할 수 있습니다.");libraryFit()}
  else if(k==="rhythm"){setEditMode(true,"학습 메뉴입니다. 다양한 기본 리듬을 선택할 수 있습니다.")}
- else if(k==="help"){stopPlaybackOnly();enterPlayMode("도움말: 재생·편집·악보·목록·학습 메뉴에서 기능을 선택하면 한 줄 설명이 항상 표시됩니다.")}
+ else if(k==="help"){showHelpSection('none');stopPlaybackOnly();enterPlayMode("도움말: 재생·편집·악보·목록·학습 메뉴에서 기능을 선택하면 한 줄 설명이 항상 표시됩니다.")}
 }
 document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.onclick=()=>showMenu(b.dataset.menu)});
 let landscapeTap=null;
@@ -2253,108 +2359,91 @@ if($("edit-bpm-up"))$("edit-bpm-up").onclick=()=>setBpm(S.bpm+1);
 
 
 function clearTupletAt(m,beat,lane){if(Array.isArray(S.tuplets))S.tuplets=S.tuplets.filter(t=>!(t.m===m&&t.beat===beat&&t.lane===lane))}
-function clearBeatNotes(m,beat,lane){const lanes=LANES.map(l=>l.id);lanes.forEach(L=>{for(let k=0;k<BPB;k++){const i=m*STEPS+beat*BPB+k;if(S.g[L])S.g[L][i]=0;clearNoteDur(L,i);if(STICK_HANDS[L])STICK_HANDS[L][i]=""}})}
-function renderTupletEditor(){
- const box=$("tuplet-editor");if(!box)return;
- const n=+$("tuplet-n").value,lane=$("tuplet-lane").value;
- if(!n){box.innerHTML="";return}
- const laneName=(LANES.find(l=>l.id===lane)||{}).n||lane;
- let h="";
- for(let m=0;m<S.m;m++){
-  h+='<div class="tuplet-box"><button type="button" class="tuplet-close" data-tuplet-close>닫기</button><b>'+(m+1)+'마디 '+n+'연음 · '+laneName+'</b><div class="tuplet-beats">';
-  for(let beat=0;beat<4;beat++){
-   const t=(S.tuplets||[]).find(x=>x.m===m&&x.beat===beat&&x.n===n&&x.lane===lane);
-   h+='<div class="tuplet-row"><span>'+(beat+1)+'박</span><div class="tuplet-cells" style="grid-template-columns:repeat('+n+',1fr)">';
-   for(let k=0;k<n;k++)h+='<button type="button" class="'+(t&&t.steps[k]?"on":"")+'" data-tuplet="'+m+':'+beat+':'+k+'">'+(k+1)+'</button>';
-   h+='</div></div>';
-  }
-  h+='</div></div>';
- }
- box.innerHTML=h;
- box.querySelectorAll("[data-tuplet-close]").forEach(b=>b.onclick=()=>{$("tuplet-n").value="0";renderTupletEditor();msg("연음 창을 닫았습니다. 넣은 연음은 그대로 재생됩니다.")});
- box.querySelectorAll("[data-tuplet]").forEach(b=>{
-  let lp=null,longPressed=false;
-  b.onpointerdown=()=>{longPressed=false;lp=setTimeout(()=>{longPressed=true;const [m,beat,k]=b.dataset.tuplet.split(":").map(Number);const t=(S.tuplets||[]).find(x=>x.m===m&&x.beat===beat&&x.n===n&&x.lane===lane);if(t&&t.steps[k]){t.steps[k]=0;if(!t.steps.some(Boolean))S.tuplets=S.tuplets.filter(x=>x!==t);renderTupletEditor();score();msg("연음 음표를 삭제했습니다.")}},600)};
-  b.onpointerup=b.onpointerleave=()=>clearTimeout(lp);
-  b.onclick=()=>{if(longPressed)return;
-  const [m,beat,k]=b.dataset.tuplet.split(":").map(Number);
-  if(!Array.isArray(S.tuplets))S.tuplets=[];
-  let t=S.tuplets.find(x=>x.m===m&&x.beat===beat&&x.n===n&&x.lane===lane);
-  if(!t){t={m,beat,n,lane,steps:Array(n).fill(0)};S.tuplets.push(t)}
-  t.steps[k]=t.steps[k]?0:1;
-  if(t.steps[k]){clearBeatNotes(m,beat,lane);S.tuplets=S.tuplets.filter(x=>x===t||!(x.m===m&&x.beat===beat))}
-  if(!t.steps.some(Boolean))S.tuplets=S.tuplets.filter(x=>x!==t);
-  render();score();
-  msg((m+1)+"마디 "+(beat+1)+"박 "+n+"연음 "+(k+1)+"번째를 "+(t.steps[k]?"넣었습니다.":"지웠습니다."));
-  };
- });
-}
-if($("tuplet-n"))$("tuplet-n").onchange=()=>{renderTupletEditor();msg(+$("tuplet-n").value?$("tuplet-n").value+"연음: 악보 방식에서는 원하는 박과 악기 줄을, 격자 방식에서는 박자 숫자 1·2·3·4를 눌러 연음 창에서 넣으세요.":"연음 편집을 껐습니다. 넣은 연음은 그대로 재생됩니다.")};
-if($("tuplet-lane"))$("tuplet-lane").onchange=renderTupletEditor;
-
+function clearBeatNotes(m,beat,lane){const lanes=lane==="hh"||lane==="oh"||lane==="hf"?["hh","oh","hf"]:lane==="rd"||lane==="rb"?["rd","rb"]:[lane];lanes.forEach(L=>{for(let k=0;k<BPB;k++){const i=m*STEPS+beat*BPB+k;if(S.g[L])S.g[L][i]=0;clearNoteDur(L,i);if(STICK_HANDS[L])STICK_HANDS[L][i]=""}})}
 let TUP_EDIT=null;
+function resetTupletPopup(){TUP_EDIT=null;const el=$("tuplet-popup");if(el)el.hidden=true}
+const MAX_TUPLET_NON_BASS=2;
+function tupletLaneSet(m,beat){return new Set((S.tuplets||[]).filter(t=>t.m===m&&t.beat===beat).map(t=>t.lane))}
+function tupletLanesOk(lanes){return [...new Set(lanes)].filter(id=>id!=="kd").length<=MAX_TUPLET_NON_BASS}
+function nextTupletLanes(lanes,id){if(lanes.includes(id))return{lanes:lanes.slice(),removed:null};if(id==="kd"||tupletLanesOk([...lanes,id]))return{lanes:[...lanes,id],removed:null};const removed=lanes.find(x=>x!=="kd");return{lanes:[...lanes.filter(x=>x!==removed),id],removed}}
+function canAddTupletLane(m,beat,lane){const set=tupletLaneSet(m,beat);if(set.has(lane))return true;set.add(lane);return tupletLanesOk([...set])}
+function tupletBeatInfo(m,beat,lane){const set=tupletLaneSet(m,beat),names=[...set].map(id=>(LANES.find(l=>l.id===id)||{}).n||id);const has=set.has(lane),can=canAddTupletLane(m,beat,lane);const nonBass=[...set].filter(id=>id!=="kd").length,hasBass=set.has("kd");const full=nonBass>=MAX_TUPLET_NON_BASS&&hasBass;const label=nonBass+"/"+MAX_TUPLET_NON_BASS+"선택, "+(hasBass?"베이스 있음":"베이스 가능");return{count:set.size,nonBass,hasBass,names,has,can,label}}
+function applyTupletSelection(){
+ if(!TUP_EDIT||!TUP_EDIT.lanes.length)return true;
+ const {m,beats,lanes,n,steps}=TUP_EDIT;let blocked=false;const blockedBeats=[];
+ if(!Array.isArray(S.tuplets))S.tuplets=[];
+ beats.forEach(beat=>{lanes.forEach(lane=>{
+  const existing=S.tuplets.some(t=>t.m===m&&t.beat===beat&&t.lane===lane);
+  if(!existing&&!canAddTupletLane(m,beat,lane)){blocked=true;if(!blockedBeats.includes(beat))blockedBeats.push(beat);return}
+  S.tuplets=S.tuplets.filter(x=>!(x.m===m&&x.beat===beat&&x.lane===lane));
+  if(steps.some(Boolean)){S.tuplets.push({m,beat,n,lane,steps:steps.map(v=>convertTupletStroke(lanes[0],lane,v))});clearBeatNotes(m,beat,lane)}
+ })});
+ if(blocked)msg(blockedBeats.map(b=>b+1).join("·")+"박은 같은 박자 제한(베이스 제외 최대 2개, 베이스 포함 최대 3개)에 걸려 적용되지 않았습니다. 다른 박자는 제한이 없습니다.");
+ return !blocked;
+}
 function openTupletPopup(m,beat,presetLane){
- const existing=(S.tuplets||[]).find(t=>t.m===m&&t.beat===beat);
- TUP_EDIT={m,beat,n:existing?existing.n:3,lane:presetLane||(existing?existing.lane:"sn")};
- if(!existing){
-  if(!Array.isArray(S.tuplets))S.tuplets=[];
-  S.tuplets.push({m,beat,n:3,lane:TUP_EDIT.lane,steps:[1,1,1]});
-  clearBeatNotes(m,beat,TUP_EDIT.lane);
-  render();score();
- }
+ const lane=presetLane||"sn";
+ const existing=(S.tuplets||[]).find(t=>t.m===m&&t.beat===beat&&t.lane===lane);
+ TUP_EDIT={m,beats:[],lanes:[lane],n:existing?existing.n:3,steps:existing?Array.from({length:existing.n},(_,k)=>tupletStrokeValue(lane,existing.steps[k])):[1,1,1]};
  $("tuplet-popup").hidden=false;
  renderTupletPopup();
+ return true;
 }
 function renderTupletPopup(){
  if(!TUP_EDIT)return;
- const {m,beat,n,lane}=TUP_EDIT;
- $("tuplet-popup-title").textContent=(m+1)+"마디 "+(beat+1)+"박 연음";
- $("tuplet-popup-lane").value=lane;
+ const {m,beats,lanes,n,steps}=TUP_EDIT;
+ const beatRow=$("tuplet-popup-beat");
+ beatRow.hidden=false;
+ const lane0info=lanes[0]||"sn";
+ beatRow.innerHTML=Array.from({length:focusBeats()},(_,b)=>{const info=tupletBeatInfo(m,b,lane0info);const title=info.names.length?(b+1)+"박 연음 악기: "+info.names.join(", "):(b+1)+"박 연음 없음";return '<button type="button" data-tup-beat="'+b+'" title="'+title+'" class="'+(beats.includes(b)?"on":"")+(!info.can&&!beats.includes(b)?" blocked":"")+'">'+(b+1)+'박<small>'+info.label+'</small></button>'}).join("");
+ beatRow.querySelectorAll("[data-tup-beat]").forEach(btn=>btn.onclick=()=>{
+  const b=+btn.dataset.tupBeat;
+  if(TUP_EDIT.beats.includes(b)){
+   TUP_EDIT.beats=TUP_EDIT.beats.filter(x=>x!==b);
+   S.tuplets=(S.tuplets||[]).filter(t=>!(t.m===TUP_EDIT.m&&t.beat===b&&TUP_EDIT.lanes.includes(t.lane)));
+   render();score();
+  }else{
+   TUP_EDIT.beats=[...TUP_EDIT.beats,b].sort((a,c)=>a-c);
+   if(!applyTupletSelection())TUP_EDIT.beats=TUP_EDIT.beats.filter(x=>x!==b);
+   render();score();
+  }
+  renderTupletPopup();
+ });
+ const has=lanes.length>0&&beats.length>0;
+ $("tuplet-popup-n").hidden=!has;$("tuplet-popup-cells").hidden=!has;$("tuplet-popup-delete").hidden=!has;
+ if(!has){$("tuplet-popup-title").textContent=(m+1)+"마디 "+lanes.map(id=>((LANES.find(l=>l.id===id)||{}).n||"")).join("·")+" 연음";return}
+ $("tuplet-popup-title").textContent=(m+1)+"마디 "+beats.map(b=>b+1).join("·")+"박 "+lanes.map(id=>((LANES.find(l=>l.id===id)||{}).n||"")).join("·")+" 연음";
  $("tuplet-popup-n").innerHTML=[3,5,6,7].map(v=>'<button type="button" data-tup-n="'+v+'" class="'+(v===n?"on":"")+'">'+v+'연음</button>').join("");
  $("tuplet-popup-n").querySelectorAll("[data-tup-n]").forEach(b=>b.onclick=()=>{
   TUP_EDIT.n=+b.dataset.tupN;
-  if(!Array.isArray(S.tuplets))S.tuplets=[];
-  S.tuplets=S.tuplets.filter(x=>!(x.m===m&&x.beat===beat));
-  S.tuplets.push({m,beat,n:TUP_EDIT.n,lane,steps:Array(TUP_EDIT.n).fill(1)});
-  clearBeatNotes(m,beat,lane);
+  TUP_EDIT.steps=Array(TUP_EDIT.n).fill(1);
+  applyTupletSelection();
   render();score();renderTupletPopup();
  });
- const t=(S.tuplets||[]).find(x=>x.m===m&&x.beat===beat&&x.n===n&&x.lane===lane);
  const cells=$("tuplet-popup-cells");
  cells.style.gridTemplateColumns="repeat("+n+",1fr)";
- cells.innerHTML=Array.from({length:n},(_,k)=>'<button type="button" data-tup-k="'+k+'" class="'+(t&&t.steps[k]?"on":"")+'">'+(k+1)+'</button>').join("");
- cells.querySelectorAll("[data-tup-k]").forEach(b=>b.onclick=()=>{
-  const k=+b.dataset.tupK;
-  if(!Array.isArray(S.tuplets))S.tuplets=[];
-  let tt=S.tuplets.find(x=>x.m===m&&x.beat===beat&&x.n===n&&x.lane===lane);
-  if(!tt){tt={m,beat,n,lane,steps:Array(n).fill(0)};S.tuplets.push(tt)}
-  tt.steps[k]=tt.steps[k]?0:1;
-  if(tt.steps[k]){clearBeatNotes(m,beat,lane);S.tuplets=S.tuplets.filter(x=>x===tt||!(x.m===m&&x.beat===beat))}
-  if(!tt.steps.some(Boolean))S.tuplets=S.tuplets.filter(x=>x!==tt);
-  render();score();renderTupletPopup();
-  if(tt.steps[k])hit(lane,ac().currentTime,1);
+ const lane0=lanes[0];
+ cells.innerHTML=Array.from({length:n},(_,k)=>'<button type="button" data-tup-k="'+k+'" class="'+(steps[k]?"on":"")+'" title="눌러서 스트로크 변경, 길게 눌러서 삭제">'+(k+1)+"\n"+tupletStrokeLabel(lane0,steps[k])+'</button>').join("");
+ cells.querySelectorAll("[data-tup-k]").forEach(b=>{
+  let hold=null,swallow=false;
+  b.onpointerdown=e=>{if(e.button!==undefined&&e.button!==0)return;swallow=false;clearTimeout(hold);hold=setTimeout(()=>{hold=null;swallow=true;const k=+b.dataset.tupK;if(TUP_EDIT.steps[k]){TUP_EDIT.steps[k]=0;applyTupletSelection();render();score();renderTupletPopup();msg((k+1)+"번 연음 칸을 삭제했습니다.")}},600)};
+  const cancel=()=>{clearTimeout(hold);hold=null};
+  b.onpointerup=cancel;b.onpointerleave=cancel;b.onpointercancel=cancel;
+  b.oncontextmenu=e=>e.preventDefault();
+  b.onclick=()=>{
+   if(swallow){swallow=false;return}
+   const k=+b.dataset.tupK;
+   TUP_EDIT.steps[k]=nextTupletStroke(lane0,TUP_EDIT.steps[k]);
+   applyTupletSelection();
+   render();score();renderTupletPopup();
+   {const p=tupletStrokeParts(lane0,TUP_EDIT.steps[k]);hit(p.lane,ac().currentTime,p.value)}
+   msg((k+1)+"번 연음 칸: "+tupletStrokeLabel(lane0,TUP_EDIT.steps[k])+" (길게 누르면 삭제)");
+  };
  });
 }
-if($("tuplet-popup-close"))$("tuplet-popup-close").onclick=()=>{$("tuplet-popup").hidden=true;TUP_EDIT=null};
-if($("tuplet-popup-lane"))$("tuplet-popup-lane").onchange=e=>{if(TUP_EDIT){TUP_EDIT.lane=e.target.value;renderTupletPopup()}};
-if($("tuplet-popup-delete"))$("tuplet-popup-delete").onclick=()=>{if(!TUP_EDIT)return;S.tuplets=(S.tuplets||[]).filter(t=>!(t.m===TUP_EDIT.m&&t.beat===TUP_EDIT.beat));render();score();renderTupletPopup();msg("이 박의 연음을 삭제했습니다.")};
+if($("tuplet-popup-close"))$("tuplet-popup-close").onclick=()=>{$("tuplet-popup").hidden=true;TUP_EDIT=null;msg("연음 편집창을 닫았습니다.")};
+if($("tuplet-popup-delete"))$("tuplet-popup-delete").onclick=()=>{if(!TUP_EDIT)return;const {m,beats,lanes}=TUP_EDIT;S.tuplets=(S.tuplets||[]).filter(t=>!(t.m===m&&beats.includes(t.beat)&&lanes.includes(t.lane)));TUP_EDIT.beats=[];render();score();renderTupletPopup();msg("선택한 연음을 삭제했습니다. 창은 닫기로 닫으세요.")};
 
-let gridDrag=null;
-document.addEventListener("pointerdown",e=>{
- const cell=e.target.closest&&e.target.closest("#sheet .cell");
- if(!cell||!canEdit)return;
- const idx=+cell.dataset.i;
- gridDrag={x:e.clientX,y:e.clientY,m:Math.floor(idx/STEPS),beat:Math.floor((idx%STEPS)/BPB),lane:cell.dataset.l,done:false};
-},true);
-document.addEventListener("pointermove",e=>{
- if(!gridDrag||gridDrag.done)return;
- if(e.clientX-gridDrag.x>40&&Math.abs(e.clientY-gridDrag.y)<50){
-  gridDrag.done=true;
-  openTupletPopup(gridDrag.m,gridDrag.beat,gridDrag.lane);
-  msg("연음 창이 열렸습니다. 연음 수를 고르면 전체 비트가 표시됩니다.");
- }
-},true);
-document.addEventListener("pointerup",()=>{gridDrag=null},true);
 
 let STROKE_EDIT=null;
 function strokeGroups(family){
@@ -2441,7 +2530,6 @@ if($("memo-popup-input"))$("memo-popup-input").addEventListener("keydown",e=>{if
 
 
 
-(function(){const te=$("tuplet-editor"),msgEl=$("msg");if(te&&msgEl&&msgEl.parentNode)msgEl.parentNode.insertBefore(te,msgEl)})();
 
 
 
@@ -2663,7 +2751,7 @@ libraryRender();
    const I=window.INIT,m=Math.min(MAXM,Math.max(1,parseInt(I.m,10)||1)),base=blank(m);
    const oldInit=isOldStepData(m,I);
    LANES.forEach(l=>{if(I.g&&Array.isArray(I.g[l.id]))I.g[l.id].forEach((v,i)=>{const j=oldInit?i*2:i;if(j<m*STEPS)base[l.id][j]=v||0})});
-   S={title:I.title||"새악보",bpm:Math.min(240,Math.max(40,parseInt(I.bpm,10)||100)),m,res:[4,8,16,32].includes(+I.res)?+I.res:16,sig:["4/4","2/4","3/4","6/8"].includes(I.sig)?I.sig:"4/4",tuplets:Array.isArray(I.tuplets)?I.tuplets:[],memos:Array.isArray(I.memos)?I.memos:[],feel:I.feel||0,g:base,dur:normalizedDur(m,I.dur,oldInit,base)};
+   S={title:I.title||"새악보",bpm:Math.min(240,Math.max(40,parseInt(I.bpm,10)||100)),m,res:[4,8,16,32].includes(+I.res)?+I.res:16,sig:["4/4","2/4","3/4","6/8"].includes(I.sig)?I.sig:"4/4",tuplets:normalizeTuplets(I.tuplets),memos:Array.isArray(I.memos)?I.memos:[],feel:I.feel||0,g:base,dur:normalizedDur(m,I.dur,oldInit,base)};
    LS=parseInt(I.ls,10)||1;LE=parseInt(I.le,10)||0;
    REP=Array.isArray(I.rep)?I.rep.map(x=>parseInt(x,10)).filter(x=>x>=1&&x<=m):[];
    playView=readDisplayLines(I);
