@@ -477,6 +477,7 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
  #tempo .panel-close,#sub-edit .panel-close{position:absolute!important;top:4px!important;right:8px!important;z-index:9999!important;pointer-events:auto!important;background:var(--panel)!important;padding:6px 10px!important;height:auto!important}
  main,body.mode-play main{padding-bottom:calc(var(--navtot,58px) + 66dvh)!important}
 }
+@media(max-width:760px){button{white-space:nowrap}}
 @media print{.menu{display:none}}
 
 </style></head><body class="hide-sub mode-play">
@@ -546,10 +547,10 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.0</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.2</span></h2>
 <p>1. <b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생·편집 하부메뉴도 하단 메뉴 바로 위에 표시됩니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
 <p>2. 편집 메뉴에서는 악보 저장·악보 목록·리듬 연습 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있고, 하부 메뉴는 우측 상단의 닫기를 눌러 닫습니다.</p>
-<p>3. 휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 가로모드에서는 화면을 터치하면 재생이 시작되고, 다시 터치하면 정지됩니다. 재생 중에는 악보가 1줄씩 자동으로 스크롤되어 재생 중인 줄이 화면에 보입니다.</p>
+<p>3. 휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 모드에서 가로로 눕히면 화면을 터치해 재생을 시작하고, 다시 터치하면 정지됩니다. 편집·도움말 모드에서는 터치해도 재생이 시작되지 않습니다. 재생 중에는 악보가 1줄씩 자동으로 스크롤되어 재생 중인 줄이 화면에 보입니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
 <li><b>시작</b>: 연주를 시작하거나 멈춥니다.</li>
@@ -1827,8 +1828,8 @@ document.addEventListener("pointerup",e=>{
  e.stopPropagation();
  if(tap.invalid||performance.now()-tap.time>500||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>12)return;
  e.preventDefault();
+ if(CURMENU!=="practice")return;
  ["tuplet-popup","memo-popup","stroke-popup"].forEach(id=>{const el=$(id);if(el)el.hidden=true});
- if(CURMENU==="edit"||CURMENU==="help")markMenu("practice");
  sync();toggle();
 },true);
 document.addEventListener("pointercancel",e=>{if(landscapeTap&&e.pointerId===landscapeTap.id)landscapeTap=null},true);
