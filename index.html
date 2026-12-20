@@ -95,6 +95,8 @@ body:not(.mode-edit) #score .beat-count{display:none}
 #score-tools{display:none}
 .help p{margin:0 0 8px;font-size:.88rem;color:var(--mute);line-height:1.6}.help ol{margin:4px 0 12px;padding-left:24px;font-size:.88rem;color:var(--mute);line-height:1.6}.help ol ol{margin:4px 0 0;padding-left:22px}.help li{margin:0 0 5px}.help b,.help h3{color:var(--ink)}
 .help h3{font-size:.95rem;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}.help h3:first-of-type{margin-top:4px}
+.title-bar{display:flex;flex-direction:row;align-items:center;gap:8px;white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0 0;font-size:.85rem;font-weight:700;color:var(--ink)}
+.title-bar input{flex:1;min-width:0;font-weight:700}
 .msg{font-size:.85rem;line-height:1.5;color:var(--acc);min-height:1.3em;margin:6px 0 0;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 body.mode-play .edit-only:not(.play-keep){display:none!important}
 body.mode-help .score-panel,body.mode-help #sheet{display:none!important}
@@ -234,7 +236,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 .edit-group label{display:flex;flex-direction:column;gap:4px}
 
 .edit-group[hidden]{display:none!important}
-.edit-group-tabs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.edit-group-tabs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .edit-group-tabs button{min-height:48px;font-weight:700;border-radius:12px}
 .edit-group-tabs button.active{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 
@@ -278,7 +280,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
  .tempo-panel,.sub{display:none!important}
 }
 
-#tempo,#sub-edit,#help-panel{position:relative}
+#tempo,#sub-edit,#sub-score,#sub-list,#sub-rhythm,#help-panel{position:relative}
 .panel-close{appearance:none;-webkit-appearance:none;outline:none;position:absolute;top:2px;right:8px;width:auto;height:18px;min-height:18px;padding:0 7px;border:0!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;font-size:.8rem;font-weight:900;line-height:1;z-index:5;color:var(--ink)}
 @media (max-width:760px){#tempo{position:fixed}}
 
@@ -315,7 +317,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 .tuplet-cells{display:grid;gap:6px}
 .tuplet-cells button{min-height:40px;padding:6px}
 .tuplet-cells button.on{background:var(--ink);color:var(--panel)}
-@media (pointer:coarse) and (max-height:500px){.menu{display:none!important}main,body.mode-play main{padding-bottom:8px}}
+@media (pointer:coarse) and (max-height:500px){.menu,.title-bar{display:none!important}main,body.mode-play main{padding-bottom:8px}}
 
 .tuplet-beats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tuplet-row{display:block;border:1px solid var(--line);border-radius:10px;padding:6px}
@@ -351,7 +353,7 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
 @media (max-width:760px){#sub-edit .panel-close{top:2px!important;z-index:999!important;pointer-events:auto!important;padding:6px 10px!important;height:auto!important}}
 [hidden]{display:none!important}
 @media (max-width:760px){#sub-edit{position:relative;padding-top:28px!important}#sub-edit .panel-close{position:absolute;top:2px;right:8px;z-index:9999!important;pointer-events:auto!important;background:var(--panel)!important}}
-#sub-edit[hidden],#tempo[hidden],#help-panel[hidden]{display:none!important}
+#sub-edit[hidden],#sub-score[hidden],#sub-list[hidden],#sub-rhythm[hidden],#tempo[hidden],#help-panel[hidden]{display:none!important}
 @media (max-width:760px){.sub-more-body{border:0!important;padding:0!important;background:transparent!important}}
 @media (max-width:760px){#tempo{position:relative!important;left:auto;right:auto;bottom:auto;top:auto;max-height:none;box-shadow:none}}
 @media (max-width:760px){#tempo{margin:0 0 8px!important}#msg{position:relative;clear:both}}
@@ -469,12 +471,12 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
 .stroke-popup-sub{display:grid;gap:4px}.stroke-popup-sub>span{font-size:.75rem;font-weight:700;color:var(--muted,#64748b)}
 /* 휴대폰 세로: 재생·편집 하부메뉴를 하단 메뉴 바로 위에 고정 */
 @media (max-width:760px) and (min-height:501px){
- #tempo,#sub-edit,#tuplet-editor:not(:empty){position:fixed!important;left:0!important;right:0!important;bottom:var(--navtot,58px)!important;top:auto!important;z-index:900;margin:0!important;max-height:62dvh;overflow-y:auto!important;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line)!important;border-bottom:0!important;border-radius:14px 14px 0 0!important;box-shadow:0 -6px 16px rgba(0,0,0,.18)}
+ #tempo,#sub-edit,#sub-score,#sub-list,#sub-rhythm,#tuplet-editor:not(:empty){position:fixed!important;left:0!important;right:0!important;bottom:var(--navtot,58px)!important;top:auto!important;z-index:900;margin:0!important;max-height:62dvh;overflow-y:auto!important;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line)!important;border-bottom:0!important;border-radius:14px 14px 0 0!important;box-shadow:0 -6px 16px rgba(0,0,0,.18)}
  #tempo{padding:28px 12px 12px!important}
- #sub-edit{padding:28px 12px 12px!important}
+ #sub-edit,#sub-score,#sub-list,#sub-rhythm{padding:28px 12px 12px!important}
  #tuplet-editor:not(:empty){z-index:910;padding:10px 12px}
- #tempo[hidden],#sub-edit[hidden]{display:none!important}
- #tempo .panel-close,#sub-edit .panel-close{position:absolute!important;top:4px!important;right:8px!important;z-index:9999!important;pointer-events:auto!important;background:var(--panel)!important;padding:6px 10px!important;height:auto!important}
+ #tempo[hidden],#sub-edit[hidden],#sub-score[hidden],#sub-list[hidden],#sub-rhythm[hidden]{display:none!important}
+ #tempo .panel-close,#sub-edit .panel-close,#sub-score .panel-close,#sub-list .panel-close,#sub-rhythm .panel-close{position:absolute!important;top:4px!important;right:8px!important;z-index:9999!important;pointer-events:auto!important;background:var(--panel)!important;padding:6px 10px!important;height:auto!important}
  main,body.mode-play main{padding-bottom:calc(var(--navtot,58px) + 66dvh)!important}
 }
 @media(max-width:760px){button{white-space:nowrap}}
@@ -519,15 +521,49 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
  #sub-edit>label select,#sub-edit>label input{width:100%!important;min-width:0!important;box-sizing:border-box}
  #sub-edit>.edit-group-tabs,#sub-edit>.edit-group{flex:0 0 100%!important;min-width:0}
 }
+.edit-group>*{min-width:0}.edit-group h3.manage-sub{font-size:.9rem;margin:2px 0 0}.edit-group h3.manage-sub:not(:first-child){border-top:1px solid var(--line);padding-top:10px;margin-top:4px}.edit-group label input,.edit-group label select{width:100%;min-width:0;box-sizing:border-box}.library-list select{width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:760px) and (min-height:501px){#sub-score .panel-close,#sub-list .panel-close,#sub-rhythm .panel-close{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;top:4px!important;right:8px!important;z-index:99999!important;pointer-events:auto!important;background:var(--panel)!important;color:var(--ink)!important;font-size:.9rem!important;font-weight:900!important;padding:6px 10px!important;min-height:0!important;height:auto!important;width:auto!important}}
+#sub-score .edit-group,#sub-list .edit-group,#sub-rhythm .edit-group{border:0!important;border-radius:0;padding:0;background:transparent}
+#tempo .panel-close,#sub-edit .panel-close{font-size:.9rem!important;font-weight:900!important}
+#tempo .panel-close,#sub-edit .panel-close,#sub-score .panel-close,#sub-list .panel-close,#sub-rhythm .panel-close{position:absolute!important;top:4px!important;right:8px!important;z-index:99999!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;font-size:.9rem!important;font-weight:900!important;padding:6px 10px!important;height:auto!important;min-height:0!important;width:auto!important;line-height:1!important}
+body.mode-help .title-bar{display:none!important}
+#sub-score,#sub-list,#sub-rhythm{padding-top:36px!important}
 @media print{.menu{display:none}}
-
+/* 메뉴 5개: 휴대폰 하단 메뉴 글자 축소, 악보·목록 패널 너비 */
+#sub-score .edit-group,#sub-list .edit-group,#sub-rhythm .edit-group{flex:1 1 100%;width:100%;min-width:0}
+.edit-group-tabs{grid-template-columns:1fr}
+@media(max-width:760px){body .menu button.menu-btn{font-size:.66rem;padding:6px 1px}.menu-btn .ti{font-size:1rem}}
+/* 모든 메뉴 패널 가로 크기 동일 */
+#tempo,#sub-edit,#sub-score,#sub-list,#sub-rhythm,#help-panel{width:100%!important;max-width:972px!important;box-sizing:border-box!important;margin-left:auto!important;margin-right:auto!important}
+@media (max-width:760px) and (min-height:501px){
+ #tempo,#sub-edit,#sub-score,#sub-list,#sub-rhythm{width:100vw!important;max-width:100vw!important}
+ #help-panel{width:100vw!important;max-width:100vw!important;margin-left:-8px!important;margin-right:0!important}
+}
+/* 재생 패널 포함 모든 메뉴 패널 가로·왼쪽 위치 동일 */
+#tempo,#sub-edit,#sub-score,#sub-list,#sub-rhythm,#help-panel{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+@media (max-width:760px) and (min-height:501px){
+ #tempo,#sub-edit,#sub-score,#sub-list,#sub-rhythm{left:0!important;right:0!important;width:100vw!important;max-width:100vw!important;margin-left:0!important;margin-right:0!important}
+ #help-panel{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+}
+/* V4.5 모든 메뉴 패널·상태창·악보 이름창 좌우 끝 동일 */
+@media (min-width:761px){
+ main,body.mode-play main{max-width:1000px!important}
+ #tempo,#sub-edit,#sub-score,#sub-list,#sub-rhythm,#help-panel,#msg,.title-bar{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+}
+@media (max-width:760px) and (min-height:501px){
+ #tempo,#sub-edit,#sub-score,#sub-list,#sub-rhythm{left:calc(8px + env(safe-area-inset-left,0px))!important;right:calc(8px + env(safe-area-inset-right,0px))!important;width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important;bottom:calc(var(--navtot,58px) + 8px)!important;border:1px solid var(--line)!important;border-radius:14px!important}
+ #help-panel,#msg,.title-bar{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+}
 </style></head><body class="hide-sub mode-play">
 <main>
 
 <nav class="menu" id="menu" aria-label="메인 메뉴">
 <button type="button" class="menu-btn on" data-menu="practice" data-help="재생 모드에서 악보를 듣고 템포 연습을 합니다."><span class="ti" aria-hidden="true">▶</span><span class="tl">재생</span></button>
-<button type="button" class="menu-btn" data-menu="edit" data-help="악보를 만들고 수정하거나 저장합니다."><span class="ti" aria-hidden="true">✎</span><span class="tl">편집</span></button>
-<button type="button" class="menu-btn" data-menu="help" data-help="재생 메뉴와 편집 메뉴의 도움말을 확인합니다."><span class="ti" aria-hidden="true">?</span><span class="tl">도움말</span></button>
+<button type="button" class="menu-btn" data-menu="edit" data-help="악보를 만들고 수정합니다."><span class="ti" aria-hidden="true">✎</span><span class="tl">편집</span></button>
+<button type="button" class="menu-btn" data-menu="score" data-help="악보를 파일로 저장하거나 저장한 악보를 불러옵니다."><span class="ti" aria-hidden="true">♪</span><span class="tl">악보</span></button>
+<button type="button" class="menu-btn" data-menu="list" data-help="내 악보 목록을 추가·삭제·백업합니다."><span class="ti" aria-hidden="true">☰</span><span class="tl">목록</span></button>
+<button type="button" class="menu-btn" data-menu="rhythm" data-help="단계·장르·루디먼트를 골라 불러옵니다."><span class="ti" aria-hidden="true">♫</span><span class="tl">학습</span></button>
+<button type="button" class="menu-btn" data-menu="help" data-help="각 메뉴의 도움말을 확인합니다."><span class="ti" aria-hidden="true">?</span><span class="tl">도움말</span></button>
 </nav>
 <section class="panel tempo-panel" id="tempo">
 <div class="tr-main">
@@ -563,111 +599,101 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
 <label class="edit-only" data-help="긴 음표 길이를 고른 뒤 음표를 찍거나 기존 음표를 누르면 길이가 정해집니다. 자동은 지금까지처럼 다음 음표까지입니다.">음표 길이<select id="note-len"><option value="0">자동</option><option value="8">4분음표</option><option value="12">점4분음표</option><option value="16">2분음표</option><option value="24">점2분음표</option><option value="32">온음표</option></select></label>
 <label class="edit-only" data-help="한 박을 3·5·6·7개로 쪼개 연음을 넣습니다.">연음<select id="tuplet-n"><option value="0">없음</option><option value="3">3연음</option><option value="5">5연음</option><option value="6">6연음</option><option value="7">7연음</option></select></label>
 <label class="edit-only" data-help="연음을 넣을 악기를 선택합니다.">연음 악기<select id="tuplet-lane"><option value="cr">크래시</option><option value="rd">라이드</option><option value="hh">하이햇</option><option value="t1">스몰탐</option><option value="t2">미들탐</option><option value="sn" selected="">스네어</option><option value="ft">플로어</option><option value="kd">베이스</option></select></label>
-<div class="sub-more" id="sub-more">
-<div class="sub-more-body">
-<label class="edit-only" style="grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:8px" data-help="파일 저장과 악보 목록 저장에 함께 쓰는 악보 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label>
-<div class="edit-group-tabs edit-only"><button type="button" data-edit-group="save">악보 저장</button><button type="button" data-edit-group="library">악보 목록</button><button type="button" data-edit-group="preset">리듬 연습</button></div>
-<section class="edit-group edit-only" data-edit-panel="save" hidden="">
+</div>
+<div class="sub" id="sub-score" hidden=""><button type="button" class="panel-close" aria-label="메뉴 닫기">닫기</button><section class="edit-group edit-only">
+
 <label id="savel" data-help="HTML 악보는 다시 불러와 편집할 수 있고, PDF는 인쇄·공유용이라 불러올 수 없습니다.">저장 방식<select id="savem"><option value="html">HTML</option><option value="pdf">PDF</option></select></label>
 <div class="group-row"><button id="saveb" data-help="선택한 형식으로 악보를 저장합니다. 수정할 악보는 HTML 악보로 저장하세요.">저장</button><button type="button" id="import-html-btn" data-help="저장한 HTML 악보(.html, .htm)를 불러와 편집합니다. PDF는 불러올 수 없습니다.">읽기</button></div>
 <input type="file" id="import-html-file" accept=".html,.htm,text/html" hidden="">
 <button id="htmlb" hidden="">HTML 저장</button><button id="pdfb" hidden="">PDF 저장</button>
-</section>
-<section class="edit-group edit-only" data-edit-panel="preset" hidden="">
-<label>구분<select id="preset-cat"><option value="course" selected="">단계별 코스</option><option value="rudiment">루디먼트</option><option value="genre">장르 리듬</option></select></label><label>선택<select id="preset-select" aria-label="기본 리듬 선택"><option value="" selected="">선택하세요</option><option value="rock">기본 록 비트</option><option value="funk">펑크 그루브</option><option value="ballad">느린 발라드</option><option value="shuffle">셔플 비트</option><option value="jazz">재즈 스윙</option><option value="bossa">보사노바</option><option value="reggae">레게 원드롭</option><option value="disco">디스코</option><option value="metal">메탈 더블베이스</option><option value="march">행진곡 (2/4)</option><option value="waltz">왈츠 (3/4)</option></select></label>
-</section>
-<section class="edit-group edit-only" data-edit-panel="library" hidden="">
-<label>백업 이름<input type="text" id="library-backup-name" placeholder="예: 내 악보목록" aria-label="백업 이름"></label>
+</section></div>
+<div class="sub" id="sub-list" hidden=""><button type="button" class="panel-close" aria-label="메뉴 닫기">닫기</button><section class="edit-group edit-only">
+<label>악보목록<div class="library-list" id="library-list"></div></label>
 <div class="group-row3"><button type="button" id="library-save">추가</button><button type="button" id="library-del">삭제</button><button type="button" id="library-import-btn">읽기</button><button type="button" id="library-export">백업</button></div>
+<label>백업 이름<input type="text" id="library-backup-name" placeholder="예: 내 악보목록" aria-label="백업 이름"></label>
 <input type="file" id="library-import-file" accept=".json,application/json" hidden="">
-<div class="library-list" id="library-list"></div>
-</section>
-</div>
-</div>
-</div>
+</section></div>
+<div class="sub" id="sub-rhythm" hidden=""><button type="button" class="panel-close" aria-label="메뉴 닫기">닫기</button><section class="edit-group edit-only">
+
+<label>구분<select id="preset-cat"><option value="course" selected="">단계</option><option value="genre">장르</option><option value="rudiment">루디먼트</option></select></label><label>선택<select id="preset-select" aria-label="기본 리듬 선택"><option value="" selected="">선택하세요</option><option value="rock">기본 록 비트</option><option value="funk">펑크 그루브</option><option value="ballad">느린 발라드</option><option value="shuffle">셔플 비트</option><option value="jazz">재즈 스윙</option><option value="bossa">보사노바</option><option value="reggae">레게 원드롭</option><option value="disco">디스코</option><option value="metal">메탈 더블베이스</option><option value="march">행진곡 (2/4)</option><option value="waltz">왈츠 (3/4)</option></select></label>
+</section></div>
 <p class="msg" id="msg"></p>
+<label class="title-bar" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label>
 <div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.5</span></h2>
-<p>1. <b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생·편집 하부메뉴도 하단 메뉴 바로 위에 표시됩니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
-<p>2. 편집 메뉴에서는 악보 저장·악보 목록·리듬 연습 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있고, 하부 메뉴는 우측 상단의 닫기를 눌러 닫습니다.</p>
-<p>3. 휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 모드에서 가로로 눕히면 화면을 터치해 재생을 시작하고, 다시 터치하면 정지됩니다. 편집·도움말 모드에서는 터치해도 재생이 시작되지 않습니다. 재생 중에는 악보가 1줄씩 자동으로 스크롤되어 재생 중인 줄이 화면에 보입니다.</p>
-<h3>1. 재생 메뉴</h3>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.4</span></h2>
+<p>휴대폰에서는 메뉴(재생·편집·악보·목록·학습·도움말)가 화면 맨 아래에 있고, 각 하부메뉴도 하단 메뉴 바로 위에 표시됩니다.</p>
+<p>하부메뉴는 우측 상단의 닫기를 눌러 닫습니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
+<p>휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 모드에서 가로로 눕히면 화면을 터치해 재생을 시작하고, 다시 터치하면 정지됩니다.</p>
+<p>재생 중에는 악보가 1줄씩 자동으로 스크롤되어 재생 중인 마디가 화면에 보입니다. 다른 메뉴에서는 터치해도 재생이 시작되지 않습니다.</p>
+<h3>1. 재생</h3>
+<p>만든 악보를 드럼 소리로 재생하며 속도를 조절하는 메뉴입니다.</p>
 <ol>
 <li><b>시작</b>: 연주를 시작하거나 멈춥니다.</li>
-<li><b>템포</b>: 원하는 재생 속도를 설정합니다. 숫자를 직접 입력하거나 − / ＋ 버튼으로 1씩 조절하며, 버튼을 누르고 있으면 계속 바뀝니다.</li>
-<li><b>표시방식</b>: 1줄보기 또는 2줄보기를 선택합니다. 한 줄에 표시되는 마디 수는 악보 영역 너비에 따라 최대 4마디까지 자동 조절됩니다.</li>
-<li><b>BPM 자동 상승</b>: 시작 템포, 목표 템포, 상승 폭, 상승 간격을 설정해 반복 연습 중 템포를 단계적으로 높입니다. 메트로놈 소리와 시작 전 카운트인도 켜고 끌 수 있습니다. 카운트인은 박자표만큼 셉니다.</li>
+<li><b>BPM</b>: 재생 속도를 정합니다. 숫자를 직접 입력하거나 − / ＋ 버튼으로 1씩 조절하며, 버튼을 누르고 있으면 계속 바뀝니다.</li>
+<li><b>표시방식</b>: 1줄보기 또는 2줄보기를 고릅니다. 한 줄에 표시되는 마디 수는 화면 너비에 따라 최대 4마디까지 자동 조절됩니다.</li>
+<li><b>BPM 자동 상승</b>: 시작 템포에서 목표 템포까지 반복할 때마다 조금씩 빨라집니다. 상승 폭과 간격, 메트로놈 소리, 시작 전 카운트를 정할 수 있습니다. 카운트는 박자표만큼 셉니다.</li>
 </ol>
-<h3>2. 편집 메뉴</h3>
+<h3>2. 편집</h3>
+<p>악보에 음표를 찍고 마디를 다듬어 곡을 만드는 메뉴입니다.</p>
 <ol>
-<li><b>악보 이름</b>: 악보 저장과 악보 목록 추가에 함께 쓰는 이름입니다. 기본 이름은 “새악보”이며, 저장 파일명에는 날짜와 시간 정보가 붙습니다.</li>
-<li><b>편집 방식</b>: 격자방식 또는 악보방식을 선택합니다.
- <ol>
-  <li>해당 박자 칸이나 악보 위치를 선택해 음표를 입력합니다.</li>
-  <li>손으로 치는 악기는 <b>일반 → 고스트(괄호) → 액센트(&gt;) → 플램 → 드래그 → 러프(꾸밈음 3개) → 버즈 롤(///) → 플램 액센트 → 드래그 액센트 → 러프 액센트 → 지움</b> 순서로 바뀝니다. 베이스와 하이햇 풋은 꾸밈음·버즈가 없습니다.</li>
-  <li>하이햇 행에서는 닫힌 하이햇, 오픈 하이햇, 하이햇 풋을 선택합니다. 각 종류는 일반·고스트·액센트로 바뀝니다.</li>
-  <li>라이드 행에서는 라이드와 라이드 벨을 선택합니다. 각 종류는 일반·고스트·액센트로 바뀝니다.</li>
-  <li>스네어는 <b>정박 → 사이드스틱 → 플램 → 드래그 → 고스트 → 액센트 → 러프 → 버즈 롤 → 플램 액센트 → 드래그 액센트 → 러프 액센트 → 지움</b> 순서로 바뀝니다.</li>
-  <li>고스트는 괄호 음표와 작은 음량, 액센트는 &gt; 표시와 큰 음량으로 표현됩니다.</li>
-  <li>악보방식은 음표가 없는 곳에 쉼표를 자동으로 표시합니다.</li>
-  <li>음표를 길게 누르면 해당 음표를 삭제합니다.</li>
-  <li><b>스트로크 선택</b>: 격자 방식에서 빈 칸을 길게 누르면 스트로크 선택 창이 열려 원하는 스트로크를 바로 고를 수 있습니다.</li>
- </ol>
+<li><b>악보 이름</b>: 마디 편집창 위에 항상 표시되는 이름 칸입니다. 악보 메뉴의 저장과 목록 메뉴의 추가에 함께 쓰는 이름입니다. 도움말에서는 보이지 않습니다. 기본 이름은 “새악보”이며, 저장 파일명에는 날짜와 시간이 붙습니다.</li>
+<li><b>편집 방식</b>: 격자 또는 악보를 고릅니다. 칸이나 악보 위치를 눌러 음표를 입력하고, 누를 때마다 스트로크가 바뀝니다.
+<ol>
+<li>손으로 치는 악기: 일반 → 고스트 → 액센트(&gt;) → 플램 → 드래그 → 러프 → 버즈 롤 → 플램 액센트 → 드래그 액센트 → 러프 액센트 → 지움. 베이스와 하이햇 풋은 일반·고스트·액센트만 됩니다.</li>
+<li>스네어: 정박 → 사이드스틱 → 고스트 → 액센트 → 플램 → 드래그 → 러프 → 버즈 롤 → 플램 액센트 → 드래그 액센트 → 러프 액센트 → 지움.</li>
+<li>하이햇 행은 닫힌 하이햇 → 오픈 하이햇 → 하이햇 풋 순서로, 라이드 행은 라이드 → 라이드 벨 순서로 종류가 바뀝니다.</li>
+<li>고스트는 작게, 액센트는 크게 재생됩니다. 악보 방식에서는 음표가 없는 곳에 쉼표가 자동으로 표시됩니다.</li>
+<li>음표를 길게 누르면 지워집니다. 격자에서 빈 칸을 길게 누르면 스트로크 선택 창이 열려 원하는 스트로크를 바로 고를 수 있습니다.</li>
+</ol>
 </li>
-<li><b>음표길이</b>: 편집 메뉴에서 <b>음표 길이</b>를 4분·점4분·2분·점2분·온음표 중 고른 뒤 음표를 찍으면 그 길이로 저장됩니다. 이미 있는 음표를 누르면 길이와 함께 스트로크 종류도 바뀝니다. 길이를 지우려면 <b>자동</b>으로 두고 음표를 지웠다 다시 찍으세요. 악보에서는 2분음표부터 속 빈 음표 머리로, 점음표는 점으로 표시되고, 격자에서는 이어지는 칸에 옅은 선이 그어집니다. 비어 있는 박이 이어지면 2분쉼표·점2분쉼표·온쉼표 하나로 합쳐 표시됩니다. 버즈 롤에 긴 길이를 주면 그 길이만큼 반복 재생됩니다. <b>주로 쓰는 용도</b>: 버즈 롤을 온음표·2분음표 하나로 표기할 때, 심벌을 길게 울릴 때, 여러 박자 쉼표를 하나로 합쳐 악보를 깔끔하게 볼 때입니다. 일반 비트에서는 자동이면 충분합니다.</li>
 <li><b>박자 쪼갬</b>: 4비트·8비트·16비트·32비트 단위로 입력합니다. 32비트는 칸이 좁아 휴대폰에서는 격자를 옆으로 밀어 보세요. 더 굵은 단위로 바꾸면 칸에 맞지 않는 음표는 지워집니다.</li>
-<li><b>루디먼트 표기</b>: 러프는 꾸밈음 3개, 버즈 롤은 음표 기둥의 빗금 3개(///)로 표시됩니다. 플램·드래그·러프 액센트는 꾸밈음과 &gt;를 함께 표시합니다. R/L 운지를 켜면 꾸밈음 아래에 반대 손 소문자 r/l이 작게 표시됩니다(본음 R이면 l, 본음 L이면 r).</li>
 <li><b>박자표</b>: 2/4·3/4·4/4·6/8 중에서 고릅니다. 기본은 4/4이며, 악보 표시·시작 전 카운트·재생이 고른 박자표만큼만 됩니다.</li>
-<li><b>연음 사용법</b>:
- <ol>
-  <li><b>격자</b>: 넣을 악기의 한 박을 누른 채 오른쪽으로 드래그하면 연음 창이 뜹니다. 박자 숫자 <b>1·2·3·4</b>를 눌러도 창이 열립니다.</li>
-  <li><b>악보</b>: 원하는 악기·박 자리에서 오른쪽으로 한 박 길이만큼 드래그하면 연음 창이 뜹니다. 악기는 드래그를 시작한 자리로 자동 선택됩니다.</li>
-  <li>창이 열리면 기본으로 <b>3연음</b>이 선택되고 전체 비트가 표시됩니다. <b>3·5·6·7연음</b> 중 다른 수를 고르면 그 수만큼 전체 비트가 표시되니, 필요 없는 칸만 눌러 지우세요. 검게 된 칸이 음표 자리이고, 다시 누르면 지워집니다. 다 넣으면 우측 상단 <b>닫기</b>를 누릅니다.</li>
-  <li>한 박에는 악기 하나만 연음이 됩니다. 다른 악기 연음을 넣으면 기존 연음이 지워집니다. 연음 악기 순서는 크래시, 라이드, 하이햇, 스몰탐, 미들탐, 스네어, 플로어, 베이스입니다.</li>
-  <li>연음을 넣으면 그 박에 있던 기존 음표는 악기와 상관없이 모두 지워지고, 반대로 연음 자리에 일반 음표를 넣으면 연음이 삭제됩니다. 연음에서 비운 자리는 쉼표로 표시됩니다.</li>
-  <li>연음 창 아래 <b>이 박 연음 삭제</b>를 누르면 그 박 연음이 한 번에 지워집니다. 연음은 마디를 복사·붙여넣기·추가·삭제하면 함께 따라갑니다.</li>
- </ol>
+<li><b>음표 길이</b>: 4분·점4분·2분·점2분·온음표 중 고른 뒤 음표를 찍으면 그 길이로 저장됩니다. 이미 있는 음표를 누르면 길이와 함께 스트로크 종류도 바뀝니다. 길이를 지우려면 자동으로 두고 음표를 지웠다 다시 찍으세요. 비어 있는 박이 이어지면 긴 쉼표 하나로 합쳐 표시됩니다. 버즈 롤에 긴 길이를 주면 그 길이만큼 반복 재생됩니다. 일반 비트에서는 자동이면 충분합니다.</li>
+<li><b>연음</b>: 한 박을 3·5·6·7개로 쪼개 넣습니다.
+<ol>
+<li>격자에서는 넣을 악기의 한 박을 누른 채 오른쪽으로 드래그하거나 박자 숫자 1·2·3·4를 누르면 연음 창이 열립니다. 악보 방식에서는 원하는 악기·박 자리에서 오른쪽으로 드래그합니다.</li>
+<li>창이 열리면 기본으로 3연음이 전체 표시됩니다. 3·5·6·7연음 중 고르고, 필요 없는 칸만 눌러 지우세요. 다 넣으면 우측 상단 닫기를 누릅니다.</li>
+<li>한 박에는 악기 하나만 연음이 됩니다. 연음을 넣으면 그 박의 기존 음표는 모두 지워지고, 연음 자리에 일반 음표를 넣으면 연음이 삭제됩니다. 비운 자리는 쉼표로 표시됩니다.</li>
+<li>이 박 연음 삭제를 누르면 그 박 연음이 한 번에 지워집니다.</li>
+</ol>
 </li>
-<li><b>악보 저장</b>: 저장 방식을 선택한 뒤 <b>저장</b>을 눌러 HTML 악보 또는 PDF를 저장합니다. <b>읽기</b>는 저장한 HTML 악보(.html, .htm)를 불러와 이어서 편집합니다.
- <ol>
-  <li>HTML 악보는 브라우저에서 다시 열어 이어서 편집하거나 연주할 수 있습니다.</li>
-  <li>PDF는 인쇄·공유용 악보입니다. 악보가 그림으로 저장되므로 <b>PDF는 불러오기로 가져와 수정할 수 없습니다.</b> 나중에 수정할 악보는 HTML 악보로 저장해 두세요.</li>
- </ol>
+<li><b>마디 편집</b>: 각 마디 위 버튼으로 메모, R/L, 복사, 붙여넣기, +마디, 삭제, 반복을 지정합니다.
+<ol>
+<li>메모: 입력창에 “인트로”, “여기서 필인”처럼 적고 저장을 누르면 마디 제목 옆에 표시됩니다. 지우려면 메모 지우기를 누르세요.</li>
+<li>R/L: 운지를 표시합니다. 음표 자리에서 누를 때마다 R → L → 삭제 순서로 바뀝니다. 같은 손이 이어지는 RR·LL은 디들로 표시됩니다(격자는 밑줄, 악보는 기둥 빗금 1개).</li>
+<li>복사 / 붙여넣기: 마디를 복사해 원하는 마디 뒤에 붙여넣습니다. 붙여넣기는 한 번만 됩니다.</li>
+<li>+마디: 선택한 마디 뒤에 빈 마디를 추가합니다. 최대 32마디까지 만들 수 있습니다.</li>
+<li>삭제: 한 번 더 눌러 해당 마디를 삭제합니다. 마디가 하나뿐이면 음표만 지워집니다.</li>
+<li>반복: 누르면 해당 마디가 반복 선택되고, 다시 누르면 취소됩니다.</li>
+<li>루디먼트 표기: 러프는 꾸밈음 3개, 버즈 롤은 음표 기둥의 빗금 3개(///)로 표시됩니다. 플램·드래그·러프 액센트는 꾸밈음과 &gt;를 함께 표시합니다. R/L 운지를 켜면 꾸밈음 아래에 반대 손 소문자 r/l이 작게 표시됩니다.</li>
+</ol>
 </li>
-<li><b>리듬 연습 사용법</b>:
- <ol>
-  <li>편집 메뉴에서 <b>리듬 연습</b> 버튼을 누릅니다.</li>
-  <li><b>구분</b>은 <b>단계별 코스</b>, <b>루디먼트</b>, <b>장르 리듬</b> 세 가지입니다. 단계별 코스는 대표리듬 21개를 1단계 기본 8비트와 베이스 드럼 변형(1~5번), 2단계 엇박 킥 연습(6~10번), 3단계 16비트 킥·하이햇 변화(11~16번), 4단계 장르별·응용 핵심 리듬(17~21번) 순서로 연습합니다. 루디먼트는 기본(싱글·더블 스트로크, 파라디들), 파라디들 변형(더블·트리플 파라디들, 파라디들디들), 플램 계열(플램, 플램 액센트, 플램 탭, 플라마큐), 드래그 계열(드래그, 싱글·더블 드래그 탭), 러프·버즈 롤로 나뉘며 R/L 운지가 표시됩니다. 장르 리듬은 기본(기본 록 비트, 느린 발라드, 행진곡 2/4, 왈츠 3/4), 그루브(펑크 그루브, 디스코, 레게 원드롭), 스윙·라틴(셔플 비트, 재즈 스윙, 보사노바), 헤비(메탈 더블베이스) 순서입니다. 단계별 코스가 먼저 표시됩니다.</li>
-  <li>리듬을 고르면 상태창에 그 리듬의 특징이 표시되고, 마디 메모에도 리듬 이름이 표시됩니다. 재생 화면에서도 마디 메모를 볼 수 있습니다.</li>
-  <li><b>선택</b> 상자에서 원하는 리듬을 고르면 바로 불러옵니다. 루디먼트는 싱글 스트로크, 파라디들처럼 이름으로 표시됩니다. 불러온 뒤에는 선택 상자가 ‘선택하세요’로 돌아가 같은 리듬을 다시 고를 수 있습니다. 마지막으로 불러온 리듬은 목록에서 이름 앞에 ★가 붙어 표시되며, 악보를 직접 고쳐도 별표는 그 리듬에 남습니다.</li>
-  <li>불러온 리듬은 자유롭게 고칠 수 있습니다. 리듬 연습 원본은 바뀌지 않습니다.</li>
-  <li>고친 악보를 보관하려면 악보 이름을 정하고 <b>악보 목록</b>에서 <b>추가</b>를 누르세요.</li>
- </ol>
-</li>
-<li><b>악보 목록 사용법</b>:
- <ol>
-  <li>편집 메뉴에서 <b>악보 목록</b> 버튼을 누릅니다.</li>
-  <li>버튼은 <b>추가 / 삭제 / 읽기 / 백업</b> 네 개가 한 줄로 표시됩니다.</li>
-  <li><b>추가</b>: 지금 악보를 목록에 넣습니다. 같은 이름이 있으면 덮어쓸지 묻습니다.</li>
-  <li>목록 드롭다운에서 악보를 고르면 바로 불러옵니다. 불러온 뒤에는 ‘선택하세요’로 돌아가 같은 악보를 다시 고를 수 있습니다.</li>
-  <li><b>삭제</b>: 방금 불러온 악보를 지웁니다. 삭제 확인을 한 번 더 눌러야 지워집니다.</li>
-  <li>목록은 각 사용자의 브라우저 안에 저장됩니다. 브라우저를 꺼도 남아 있지만, 기기나 브라우저를 바꾸면 보이지 않습니다.</li>
-  <li><b>백업</b>: 백업 이름을 정하고 누르면 목록 전체가 파일로 저장됩니다. <b>읽기</b>로 그 파일을 다시 넣으면 목록이 되살아납니다.</li>
-  <li>맥 사파리에서는 저장할 때 폴더 선택 화면이 뜨지 않고 다운로드 폴더에 저장됩니다. 폴더를 고르려면 사파리 설정에서 파일 다운로드 위치를 <b>매번 묻기</b>로 바꾸거나 크롬에서 여세요. 아이폰에서는 공유 화면에서 <b>파일에 저장</b>을 눌러 폴더를 고릅니다.</li>
- </ol>
-</li>
-<li><b>마디 편집</b>: 각 마디 위 버튼으로 R/L 표시, 복사, 붙여넣기, +마디, 삭제, 반복을 지정합니다. 복사·붙여넣기·+마디 버튼을 선택하면 선택 표시가 나타납니다.
- <ol>
-  <li><b>메모</b>: 누르면 입력창이 뜹니다. “인트로”, “여기서 필인”처럼 적고 <b>저장</b>을 누르면 마디 제목 옆에 표시됩니다. 지우려면 <b>메모 지우기</b>를 누르세요. 메모는 악보를 저장할 때 함께 저장됩니다.</li>
-  <li><b>R/L</b>: 기본 운지는 1e&amp;a 순서의 RLRL입니다. 음표가 생략된 칸에는 운지를 표시하지 않습니다. 하이햇은 R, 하이햇과 스네어를 함께 치면 하이햇 R·스네어 L, 스몰탐·미들탐·플로어탐은 각각 R·L·R로 표시합니다. 운지 편집은 음표가 있는 자리에서만 가능하며 클릭할 때 R → L → 삭제 순서로 바뀝니다. 같은 손이 이어지는 <b>RR·LL</b>은 <b>디들</b>로 표시됩니다(격자 방식은 두 칸을 잇는 밑줄, 악보 방식은 첫 음표 기둥의 빗금 1개).</li>
-  <li><b>복사</b>: 선택한 마디를 복사합니다.</li>
-  <li><b>붙여넣기</b>: 복사한 마디를 원하는 마디 뒤에 붙여넣습니다. 복사한 뒤 활성화됩니다.</li>
-  <li><b>+마디</b>: 선택한 마디 뒤에 빈 마디를 추가합니다. 악보는 최대 32마디까지 만들 수 있습니다.</li>
-  <li><b>삭제</b>: 삭제 버튼을 한 번 더 눌러 해당 마디와 음표를 삭제합니다.</li>
-  <li><b>반복</b>: 누르면 해당 마디가 반복 선택되고 버튼이 “반복 취소”로 바뀝니다. 다시 누르면 반복이 취소되고 버튼이 “반복”으로 돌아옵니다.</li>
- </ol>
-</li>
+</ol>
+<h3>3. 악보</h3>
+<p>악보를 파일로 저장하거나 저장한 파일을 불러오는 메뉴입니다.</p>
+<ol>
+<li><b>저장 방식</b>: HTML 또는 PDF를 고릅니다.</li>
+<li><b>저장</b>: 고른 방식으로 악보를 파일로 저장합니다. HTML 악보는 다시 불러와 이어서 편집할 수 있습니다. PDF는 인쇄·공유용이라 불러와 수정할 수 없으니, 나중에 고칠 악보는 HTML로 저장하세요.</li>
+<li><b>읽기</b>: 저장한 HTML 악보(.html, .htm)를 불러와 이어서 편집합니다.</li>
+</ol>
+<h3>4. 목록</h3>
+<p>내 악보들을 악보이름으로 목록에 모아 두고,백업으로 핸드폰 또는 PC에 백업이름으로 저장, 읽기로 불러오는 메뉴입니다.</p>
+<ol>
+<li>악보목록 창에서 악보를 고르면 바로 불러오고, 선택한 악보 이름이 창에 계속 표시됩니다. 목록이 비어 있으면 “저장된 악보가 없습니다.”가 표시됩니다.</li>
+<li><b>추가</b>: 마디 편집창 위의 악보 이름으로 지금 악보를 목록에 넣습니다. 같은 이름이 있으면 덮어쓸지 묻습니다.</li>
+<li><b>삭제</b>: 고른 악보를 지웁니다. 누르면 상태창에 악보 이름이 표시되고, 삭제 확인을 한 번 더 눌러야 지워집니다.</li>
+<li><b>백업 / 읽기</b>: 백업 이름을 정하고 백업을 누르면 목록 전체가 파일로 저장됩니다. 읽기로 그 파일을 다시 넣으면 목록이 되살아납니다.</li>
+<li>목록은 각 사용자의 브라우저 안에 저장됩니다. 브라우저를 꺼도 남아 있지만, 기기나 브라우저를 바꾸면 보이지 않습니다. 맥 사파리에서는 백업이 다운로드 폴더에 저장되고, 아이폰에서는 공유 화면에서 파일에 저장을 눌러 폴더를 고릅니다.</li>
+</ol>
+<h3>5. 학습</h3>
+<p>준비된 연습 리듬을 골라 불러와 따라 치며 익히는 메뉴입니다.</p>
+<ol>
+<li>구분은 단계, 장르, 루디먼트 세 가지이며 단계가 먼저 표시됩니다.</li>
+<li>단계는 대표리듬 21개(1~4단계), 장르는 기본·그루브·스윙·라틴·헤비, 루디먼트는 기본·파라디들 변형·플램 계열·드래그 계열·러프·버즈 롤로 나뉩니다.</li>
+<li>선택 창에서 리듬을 고르면 바로 불러옵니다. 모두 구분 안에서 1번부터 번호가 붙어 있습니다. 상태창에 리듬 특징이, 마디 메모에 리듬 이름이 표시됩니다.</li>
+<li>불러온 뒤 선택 창은 ‘선택하세요’로 돌아가 같은 리듬을 다시 고를 수 있습니다. 마지막으로 불러온 리듬은 번호 앞에 ★가 붙고, 브라우저를 다시 열어도 남아 있습니다.</li>
+<li>불러온 리듬은 자유롭게 고칠 수 있고 원본은 바뀌지 않습니다. 고친 악보는 악보 이름을 정해 목록 메뉴에서 추가하세요.</li>
 </ol>
 </section>
 
@@ -1201,8 +1227,8 @@ $("playview").onchange=()=>{
 };
 let WAS_LANDSCAPE=isLandscapePhone();window.addEventListener("resize",()=>{clearTimeout(PLAY_RESIZE_TIMER);PLAY_RESIZE_TIMER=setTimeout(()=>{const land=isLandscapePhone();if(playMode&&(measuresPerRow()!==PLAY_COLS||land!==WAS_LANDSCAPE)){LAST_SCROLL_ROW=null;score()}WAS_LANDSCAPE=land},120)});
 function sync(){S.title=($("title")&&$("title").value.trim())||"제목 없음";S.bpm=Math.min(240,Math.max(40,+($("bpm")&&$("bpm").value)||100))}
-$("bpm").oninput=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();if($("edit-bpm"))$("edit-bpm").value=S.bpm;score()};$("title").oninput=()=>{if(!canEdit)return;sync();score()};
-$("bpm").onchange=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();$("bpm").value=S.bpm;score()};$("title").onchange=()=>{if(!canEdit)return;sync();score()};
+$("bpm").oninput=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();if($("edit-bpm"))$("edit-bpm").value=S.bpm;score()};$("title").oninput=()=>{sync();score()};
+$("bpm").onchange=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();$("bpm").value=S.bpm;score()};$("title").onchange=()=>{sync();score()};
 $("play").onclick=()=>{sync();toggle()};
 document.addEventListener("keydown",e=>{
  if(e.code!=="Space"||e.repeat||!playMode)return;
@@ -1835,6 +1861,9 @@ function markMenu(k){
  CURMENU=k;
  document.querySelectorAll("#menu .menu-btn").forEach(b=>{const on=b.dataset.menu===k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
  $("sub-edit").hidden=(k!=="edit");
+ $("sub-score").hidden=(k!=="score");
+ $("sub-list").hidden=(k!=="list");
+ $("sub-rhythm").hidden=(k!=="rhythm");
  $("tempo").hidden=(k!=="practice");
  $("help-panel").hidden=(k!=="help");
  document.body.classList.toggle("mode-help",k==="help");
@@ -1850,8 +1879,11 @@ function showMenu(k){
  }
  markMenu(k);
  if(k==="practice"){enterPlayMode("재생 메뉴입니다. 시작 버튼을 누르면 연주가 시작됩니다.")}
- else if(k==="edit"){if($("sub-more"))$("sub-more").hidden=false;setEditMode(true,"편집 메뉴입니다. 모든 악보 제작 기능과 저장을 사용할 수 있습니다.")}
- else if(k==="help"){stopPlaybackOnly();enterPlayMode("도움말: 재생·편집 메뉴에서 기능을 선택하면 한 줄 설명이 항상 표시됩니다.")}
+ else if(k==="edit"){if($("sub-more"))$("sub-more").hidden=false;setEditMode(true,"편집 메뉴입니다. 악보를 만들고 수정할 수 있습니다.")}
+ else if(k==="score"){setEditMode(true,"악보 메뉴입니다. 악보를 파일로 저장하거나 저장한 악보를 불러옵니다.")}
+ else if(k==="list"){setEditMode(true,"목록 메뉴입니다. 나만의 악보 목록을 관리할 수 있습니다.");libraryFit()}
+ else if(k==="rhythm"){setEditMode(true,"학습 메뉴입니다. 다양한 기본 리듬을 선택할 수 있습니다.")}
+ else if(k==="help"){stopPlaybackOnly();enterPlayMode("도움말: 재생·편집·악보·목록·학습 메뉴에서 기능을 선택하면 한 줄 설명이 항상 표시됩니다.")}
 }
 document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.onclick=()=>showMenu(b.dataset.menu)});
 let landscapeTap=null;
@@ -1882,12 +1914,12 @@ document.addEventListener("contextmenu",e=>{
  if(!isLandscapePhone())return;
  e.preventDefault();e.stopPropagation();
 },true);
-["tempo","sub-edit"].forEach(id=>{
+["tempo","sub-edit","sub-score","sub-list","sub-rhythm"].forEach(id=>{
  const panel=$(id);if(!panel)return;
- const close=document.createElement("button");
- close.type="button";close.className="panel-close";close.textContent="닫기";close.setAttribute("aria-label","메뉴 닫기");
+ let close=panel.querySelector(".panel-close");
+ if(!close){close=document.createElement("button");close.type="button";close.className="panel-close";close.textContent="닫기";close.setAttribute("aria-label","메뉴 닫기")}
  close.onclick=()=>{panel.hidden=true;if(id==="sub-edit"&&$("sub-more"))$("sub-more").hidden=true;CURMENU="";if(id==="help-panel")document.body.classList.remove("mode-help");document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed","false")})};
- panel.appendChild(close);
+ if(close.parentNode!==panel)panel.appendChild(close);
 });
 
 document.addEventListener("click",e=>{
@@ -2024,7 +2056,7 @@ function presetWrite(a){try{localStorage.setItem(PRESET_KEY,JSON.stringify(a));r
 let LAST_PRESET_KEY="";try{LAST_PRESET_KEY=localStorage.getItem("sticknbeatLastPreset")||""}catch(e){}
 function presetRender(){
  const sel=$("preset-select");if(!sel)return;const cat=$("preset-cat")?$("preset-cat").value:"rudiment";
- const opt=a=>'<option value="'+a[0]+'">'+(a[0]===LAST_PRESET_KEY?"★":"　")+a[1]+'</option>';
+ let num=0;const opt=a=>'<option value="'+a[0]+'">'+(a[0]===LAST_PRESET_KEY?"★":"　")+(cat==="course"?a[1]:(++num)+". "+a[1])+'</option>';
  const grp=(label,items)=>'<optgroup label="'+label+'">'+items.map(opt).join("")+'</optgroup>';
  const course=[
   ["1단계: 기본 8비트와 베이스 드럼 변형",[["rep1","1. 기본 8비트 (원, 쓰리 킥)"],["rep2","2. 포 온 더 플로어"],["rep3","3. 3박자 더블 킥"],["rep4","4. 1박자 더블 킥"],["rep5","5. 양쪽 더블 킥 (풀 8비트)"]]],
@@ -2258,7 +2290,7 @@ if($("memo-popup-input"))$("memo-popup-input").addEventListener("keydown",e=>{if
 
 (function(){const te=$("tuplet-editor"),msgEl=$("msg");if(te&&msgEl&&msgEl.parentNode)msgEl.parentNode.insertBefore(te,msgEl)})();
 
-(function(){const title=$("title"),lane=$("tuplet-lane");if(title&&lane){const tl=title.closest("label"),ll=lane.closest("label");if(tl&&ll&&ll.parentNode)ll.parentNode.insertBefore(tl,ll.nextSibling)}})();
+
 
 if($("sig"))$("sig").onchange=e=>{S.sig=e.target.value;render();score();msg("박자표를 "+S.sig+"로 바꿨습니다.")};
 (function(){const t=$("tempo"),m=$("msg");if(t&&m&&m.parentNode)m.parentNode.insertBefore(t,m)})();
@@ -2275,9 +2307,7 @@ document.querySelectorAll("[data-edit-group]").forEach(b=>b.onclick=()=>{
  const wasActive=b.classList.contains("active");
  document.querySelectorAll("[data-edit-group]").forEach(x=>x.classList.toggle("active",!wasActive&&x===b));
  document.querySelectorAll("[data-edit-panel]").forEach(p=>p.hidden=wasActive||p.dataset.editPanel!==b.dataset.editGroup);
- if(!wasActive&&b.dataset.editGroup==="save")msg($("savem").value==="pdf"?"PDF로 저장하면 인쇄·공유용이라 불러오기로 편집할 수 없습니다.":"HTML로 저장하면 불러오기로 가져와서 편집할 수 있습니다.");
  if(!wasActive&&b.dataset.editGroup==="preset")msg("다양한 기본 리듬을 선택할 수 있습니다.");
- if(!wasActive&&b.dataset.editGroup==="library"){msg("나만의 악보 목록을 만들 수 있습니다.");libraryFit()}
 });
 const LIBRARY_KEY="drumScoreLibraryV1";
 function libraryRead(){try{const a=JSON.parse(localStorage.getItem(LIBRARY_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
@@ -2289,18 +2319,19 @@ function libraryRender(){
  const box=$("library-list");if(!box)return;
  const q=($("library-search")&&$("library-search").value.trim().toLowerCase())||"";
  const items=libraryRead().filter(x=>!q||String(x.data&&x.data.title||"").toLowerCase().includes(q)).sort((a,b)=>(b.favorite-a.favorite)||(b.updatedAt-a.updatedAt));
- if(!items.length){box.innerHTML='<div class="library-empty">저장된 악보가 없습니다.</div>';box.style.maxHeight="";return}
- box.innerHTML='<select id="library-select" style="width:100%">'+items.map(x=>{const d=x.data||{};return '<option value="'+x.id+'">'+(x.favorite?"★ ":"")+esc(d.title||"제목 없음")+' · '+(d.bpm||100)+' BPM · '+(d.m||1)+'마디</option>'}).join("")+'</select>';
- if($("library-select"))$("library-select").onchange=e=>{const x=libraryRead().find(v=>v.id===e.target.value);if(x){box.dataset.currentId=x.id;loadSavedHtmlScore(JSON.parse(JSON.stringify(x.data)));msg("악보 목록에서 ‘"+(x.data.title||"제목 없음")+"’을 열었습니다.");e.target.value=""}};
+ if(!items.length){box.innerHTML='<select id="library-select" style="width:100%" disabled><option value="">저장된 악보가 없습니다.</option></select>';box.style.maxHeight="";return}
+ box.innerHTML='<select id="library-select" style="width:100%"><option value="">선택하세요</option>'+items.map(x=>{const d=x.data||{};return '<option value="'+x.id+'">'+(x.favorite?"★ ":"")+esc(d.title||"제목 없음")+' · '+(d.bpm||100)+' BPM · '+(d.m||1)+'마디</option>'}).join("")+'</select>';
+ if($("library-select")&&box.dataset.currentId&&items.some(x=>x.id===box.dataset.currentId))$("library-select").value=box.dataset.currentId;
+ if($("library-select"))$("library-select").onchange=e=>{const x=libraryRead().find(v=>v.id===e.target.value);if(x){box.dataset.currentId=x.id;loadSavedHtmlScore(JSON.parse(JSON.stringify(x.data)));msg("악보 목록에서 ‘"+(x.data.title||"제목 없음")+"’을 열었습니다.");e.target.value=x.id}};
  box.querySelectorAll("[data-library-open]").forEach(b=>b.onclick=()=>{const x=libraryRead().find(v=>v.id===($("library-select")||{}).value);if(x){loadSavedHtmlScore(JSON.parse(JSON.stringify(x.data)));msg("악보 목록에서 ‘"+(x.data.title||"제목 없음")+"’을 열었습니다.")}});
  box.querySelectorAll("[data-library-fav]").forEach(b=>b.onclick=()=>{const a=libraryRead(),x=a.find(v=>v.id===($("library-select")||{}).value);if(x){x.favorite=!x.favorite;if(libraryWrite(a))libraryRender()}});
  box.querySelectorAll("[data-library-copy]").forEach(b=>b.onclick=()=>{const a=libraryRead(),x=a.find(v=>v.id===($("library-select")||{}).value);if(x){const c=JSON.parse(JSON.stringify(x));c.id=Date.now()+"-"+Math.random().toString(36).slice(2,8);c.updatedAt=Date.now();c.data.title=(c.data.title||"제목 없음")+" 복사본";a.unshift(c);if(libraryWrite(a)){libraryRender();msg("악보를 복제했습니다.")}}});
- box.querySelectorAll("[data-library-del]").forEach(b=>b.onclick=()=>{const a=libraryRead(),x=a.find(v=>v.id===($("library-select")||{}).value);if(!x)return;if(b.dataset.confirm!=="1"){b.dataset.confirm="1";b.textContent="삭제 확인";b.style.background="#c0392b";b.style.color="#fff";msg("삭제하려면 ‘삭제 확인’을 한 번 더 누르세요.");setTimeout(()=>{if(b.isConnected){b.dataset.confirm="";b.textContent="삭제";b.style.background="";b.style.color=""}},4000);return}if(libraryWrite(a.filter(v=>v.id!==x.id))){libraryRender();msg("‘"+(x.data.title||"제목 없음")+"’ 악보를 삭제했습니다.")}});
+ box.querySelectorAll("[data-library-del]").forEach(b=>b.onclick=()=>{const a=libraryRead(),x=a.find(v=>v.id===($("library-select")||{}).value);if(!x)return;if(b.dataset.confirm!=="1"){b.dataset.confirm="1";b.textContent="삭제 확인";b.style.background="#c0392b";b.style.color="#fff";msg("‘"+(x.data.title||"제목 없음")+"’ 악보를 삭제하려면 ‘삭제 확인’을 한 번 더 누르세요.");setTimeout(()=>{if(b.isConnected){b.dataset.confirm="";b.textContent="삭제";b.style.background="";b.style.color=""}},4000);return}if(libraryWrite(a.filter(v=>v.id!==x.id))){libraryRender();msg("‘"+(x.data.title||"제목 없음")+"’ 악보를 삭제했습니다.")}});
  libraryFit();
 }
 
-if($("library-del"))$("library-del").onclick=e=>{const b=e.currentTarget,a=libraryRead(),selId=(($("library-select")||{}).value)||(($("library-list")||{}).dataset||{}).currentId,x=a.find(v=>v.id===selId);if(!x){msg("삭제할 악보를 목록에서 선택하세요.");return}if(b.dataset.confirm!=="1"){b.dataset.confirm="1";b.textContent="삭제 확인";msg("삭제하려면 ‘삭제 확인’을 한 번 더 누르세요.");setTimeout(()=>{b.dataset.confirm="";b.textContent="삭제"},4000);return}b.dataset.confirm="";b.textContent="삭제";if(libraryWrite(a.filter(v=>v.id!==x.id))){libraryRender();msg("‘"+(x.data.title||"제목 없음")+"’ 악보를 삭제했습니다.")}};
-if($("library-save"))$("library-save").onclick=()=>{const data=scoreSnapshot(),a=libraryRead(),same=a.find(x=>x.data&&x.data.title===data.title);if(same&&!confirm("같은 제목의 악보가 있습니다. 덮어쓸까요?"))return;if(same){same.data=data;same.updatedAt=Date.now()}else a.unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,8),favorite:false,updatedAt:Date.now(),data});if(libraryWrite(a)){libraryRender();msg("악보목록에 추가되었습니다.")}};
+if($("library-del"))$("library-del").onclick=e=>{const b=e.currentTarget,a=libraryRead(),selId=(($("library-select")||{}).value)||(($("library-list")||{}).dataset||{}).currentId,x=a.find(v=>v.id===selId);if(!x){msg("삭제할 악보를 목록에서 선택하세요.");return}if(b.dataset.confirm!=="1"){b.dataset.confirm="1";b.textContent="삭제 확인";msg("‘"+(x.data.title||"제목 없음")+"’ 악보를 삭제하려면 ‘삭제 확인’을 한 번 더 누르세요.");setTimeout(()=>{b.dataset.confirm="";b.textContent="삭제"},4000);return}b.dataset.confirm="";b.textContent="삭제";if(libraryWrite(a.filter(v=>v.id!==x.id))){const lb=$("library-list");if(lb&&lb.dataset.currentId===x.id)delete lb.dataset.currentId;libraryRender();msg("‘"+(x.data.title||"제목 없음")+"’ 악보를 삭제했습니다.")}};
+if($("library-save"))$("library-save").onclick=()=>{const data=scoreSnapshot(),a=libraryRead(),same=a.find(x=>x.data&&x.data.title===data.title);if(same&&!confirm("같은 제목의 악보가 있습니다. 덮어쓸까요?"))return;let curId;if(same){same.data=data;same.updatedAt=Date.now();curId=same.id}else{curId=Date.now()+"-"+Math.random().toString(36).slice(2,8);a.unshift({id:curId,favorite:false,updatedAt:Date.now(),data})}if(libraryWrite(a)){const lb=$("library-list");if(lb)lb.dataset.currentId=curId;libraryRender();msg("악보목록에 추가되었습니다.")}};
 if($("library-search"))$("library-search").addEventListener("input",libraryRender);
 if($("library-export"))$("library-export").onclick=async()=>{const a=libraryRead(),pr=presetRead();if(!a.length&&!pr.length){msg("백업할 악보가 없습니다. 먼저 악보 목록에 추가하세요.");return}const backupName=(($("library-backup-name")&&$("library-backup-name").value.trim())||"악보목록").replace(/[\\/:*?"<>|\s]+/g,"_"),nm=backupName+"_백업"+stamp()+".json",data=JSON.stringify({type:"drumScoreLibraryBackup",version:2,exportedAt:new Date().toISOString(),items:a,presets:pr},null,2),bl=new Blob([data],{type:"application/json"}),summary="악보 목록 "+a.length+"개";
  if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:nm,startIn:"downloads",types:[{description:"JSON",accept:{"application/json":[".json"]}}]});const w=await h.createWritable();await w.write(bl);await w.close();msg(summary+"를 선택한 폴더에 저장했습니다. 파일 이름: "+h.name);return}catch(e){if(e&&e.name==="AbortError"){msg("백업을 취소했습니다.");return}}}
@@ -2349,4 +2380,5 @@ libraryRender();
   msg("화면 표시 오류: "+(err2&&(err2.message||err2)));
  }
 })();
+
 </script></body></html>
