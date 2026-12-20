@@ -97,6 +97,9 @@ body:not(.mode-edit) #score .beat-count{display:none}
 .help h3{font-size:.95rem;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}.help h3:first-of-type{margin-top:4px}
 .title-bar{display:flex;flex-direction:row;align-items:center;gap:8px;white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0 0;font-size:.85rem;font-weight:700;color:var(--ink)}
 .title-bar input{flex:1;min-width:0;font-weight:700}
+.title-bar .mode-pick{display:flex;flex-direction:row;align-items:center;gap:6px;flex:none;white-space:nowrap}
+.title-bar .mode-pick select{width:82px;flex:none}
+@media(max-width:760px){.title-bar{gap:6px;padding:8px}.title-bar .mode-pick select{width:72px}}
 .msg{font-size:.85rem;line-height:1.5;color:var(--acc);min-height:1.3em;margin:6px 0 0;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 body.mode-play .edit-only:not(.play-keep){display:none!important}
 body.mode-help .score-panel,body.mode-help #sheet{display:none!important}
@@ -526,10 +529,11 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
 #sub-score .edit-group,#sub-list .edit-group,#sub-rhythm .edit-group{border:0!important;border-radius:0;padding:0;background:transparent}
 #tempo .panel-close,#sub-edit .panel-close{font-size:.9rem!important;font-weight:900!important}
 #tempo .panel-close,#sub-edit .panel-close,#sub-score .panel-close,#sub-list .panel-close,#sub-rhythm .panel-close{position:absolute!important;top:4px!important;right:8px!important;z-index:99999!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;font-size:.9rem!important;font-weight:900!important;padding:6px 10px!important;height:auto!important;min-height:0!important;width:auto!important;line-height:1!important}
-body.mode-help .title-bar{display:none!important}
+body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 #sub-score,#sub-list,#sub-rhythm{padding-top:36px!important}
 .cell.q{border-left:1px dashed #5b6b7a!important}
 .group-row3{display:grid!important;grid-template-columns:1fr 1.45fr 1fr 1fr!important;gap:8px!important;width:100%!important}.group-row3 button{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.title-bar input,.title-bar select{height:38px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;padding:0 10px}
 @media print{.menu{display:none}}
 /* 메뉴 5개: 휴대폰 하단 메뉴 글자 축소, 악보·목록 패널 너비 */
 #sub-score .edit-group,#sub-list .edit-group,#sub-rhythm .edit-group{flex:1 1 100%;width:100%;min-width:0}
@@ -556,6 +560,11 @@ body.mode-help .title-bar{display:none!important}
  #tempo,#sub-edit,#sub-score,#sub-list,#sub-rhythm{left:calc(8px + env(safe-area-inset-left,0px))!important;right:calc(8px + env(safe-area-inset-right,0px))!important;width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important;bottom:calc(var(--navtot,58px) + 8px)!important;border:1px solid var(--line)!important;border-radius:14px!important}
  #help-panel,#msg,.title-bar{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
 }
+/* 메뉴 전체 컨트롤 스타일 통일 */
+#tempo button:not(.panel-close),.sub button:not(.panel-close),#help-panel button:not(.panel-close),#tempo select,.sub select,#tempo input:not([type=checkbox]),.sub input:not([type=checkbox]),.title-bar input,.title-bar select{height:40px;min-height:40px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;padding:0 10px}
+#tempo select,.sub select,.title-bar select{padding-right:26px}
+#tempo #play{min-height:44px;height:44px}
+@media(max-width:760px){#tempo button:not(.panel-close),.sub button:not(.panel-close),#tempo select,.sub select,#tempo input:not([type=checkbox]),.sub input:not([type=checkbox]),.title-bar input,.title-bar select{font-size:.85rem;padding:0 6px}#tempo select,.sub select,.title-bar select{padding-right:22px}#tempo #bpm{font-size:1rem}}
 </style></head><body class="hide-sub mode-play">
 <main>
 
@@ -595,7 +604,6 @@ body.mode-help .title-bar{display:none!important}
 <p class="tr-status" id="tr-status"></p>
 </section>
 <div class="sub" id="sub-edit" hidden="">
-<label class="edit-only" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다.">편집 방식<select id="mode"><option value="score">악보</option><option value="grid" selected="">격자</option></select></label>
 <label class="edit-only" data-help="박자 쪼갬 단위입니다. 32비트까지 고를 수 있습니다.">박자 쪼갬<select id="res"><option value="4">4비트</option><option value="8">8비트</option><option value="16" selected="">16비트</option><option value="32">32비트</option></select></label>
 <label class="edit-only" data-help="박자표를 선택합니다.">박자표<select id="sig"><option value="2/4">2/4</option><option value="3/4">3/4</option><option value="4/4" selected>4/4</option><option value="6/8">6/8</option></select></label>
 <label class="edit-only" data-help="긴 음표 길이를 고른 뒤 음표를 찍거나 기존 음표를 누르면 길이가 정해집니다. 자동은 지금까지처럼 다음 음표까지입니다.">음표 길이<select id="note-len"><option value="0">자동</option><option value="8">4분음표</option><option value="12">점4분음표</option><option value="16">2분음표</option><option value="24">점2분음표</option><option value="32">온음표</option></select></label>
@@ -620,10 +628,10 @@ body.mode-help .title-bar{display:none!important}
 <label>구분<select id="preset-cat"><option value="course" selected="">단계</option><option value="genre">장르</option><option value="rudiment">루디먼트</option></select></label><label>선택<select id="preset-select" aria-label="기본 리듬 선택"><option value="" selected="">선택하세요</option><option value="rock">기본 록 비트</option><option value="funk">펑크 그루브</option><option value="ballad">느린 발라드</option><option value="shuffle">셔플 비트</option><option value="jazz">재즈 스윙</option><option value="bossa">보사노바</option><option value="reggae">레게 원드롭</option><option value="disco">디스코</option><option value="metal">메탈 더블베이스</option><option value="march">행진곡 (2/4)</option><option value="waltz">왈츠 (3/4)</option></select></label>
 </section></div>
 <p class="msg" id="msg"></p>
-<label class="title-bar" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label>
+<div class="title-bar"><label style="display:contents" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label><label class="mode-pick" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다. 어느 메뉴에서든 바꿀 수 있습니다.">편집 방식<select id="mode"><option value="score">악보</option><option value="grid" selected="">격자</option></select></label></div>
 <div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 2.0</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 2.4</span></h2>
 <p>휴대폰에서는 메뉴(재생·편집·악보·목록·학습·도움말)가 화면 맨 아래에 있고, 각 하부메뉴도 하단 메뉴 바로 위에 표시됩니다.</p>
 <p>하부메뉴는 우측 상단의 닫기를 눌러 닫습니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
 <p>휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 모드에서 가로로 눕히면 화면을 터치해 재생을 시작하고, 다시 터치하면 정지됩니다.</p>
@@ -640,7 +648,7 @@ body.mode-help .title-bar{display:none!important}
 <p>악보에 음표를 찍고 마디를 다듬어 곡을 만드는 메뉴입니다.</p>
 <ol>
 <li><b>악보 이름</b>: 마디 편집창 위에 항상 표시되는 이름 칸입니다. 악보 메뉴의 저장과 목록 메뉴의 추가에 함께 쓰는 이름입니다. 도움말에서는 보이지 않습니다. 기본 이름은 “새악보”이며, 저장 파일명에는 날짜와 시간이 붙습니다.</li>
-<li><b>편집 방식</b>: 격자 또는 악보를 고릅니다. 칸이나 악보 위치를 눌러 음표를 입력하고, 누를 때마다 스트로크가 바뀝니다.
+<li><b>편집 방식</b>: 악보 이름 칸 옆에서 격자 또는 악보를 고릅니다. 어느 메뉴에서든 바꿀 수 있습니다. 칸이나 악보 위치를 눌러 음표를 입력하고, 누를 때마다 스트로크가 바뀝니다.
 <ol>
 <li>손으로 치는 악기: 일반 → 고스트 → 액센트(&gt;) → 플램 → 드래그 → 러프 → 버즈 롤 → 플램 액센트 → 드래그 액센트 → 러프 액센트 → 지움. 베이스와 하이햇 풋은 일반·고스트·액센트만 됩니다.</li>
 <li>스네어: 정박 → 사이드스틱 → 고스트 → 액센트 → 플램 → 드래그 → 러프 → 버즈 롤 → 플램 액센트 → 드래그 액센트 → 러프 액센트 → 지움.</li>
@@ -1568,7 +1576,7 @@ function applyMode(){
  $("score").classList.toggle("ro",isGrid||!canEdit);
  $("mode").value=MODE;
 }
-$("mode").onchange=()=>{if(!canEdit)return;MODE=$("mode").value;applyMode();msg(MODE=="score"?"표준 악보를 눌러 음표를 편집하세요.":"격자를 눌러 음표를 편집하세요.")};
+$("mode").onchange=()=>{MODE=$("mode").value;applyMode();msg(MODE=="score"?"편집 방식: 악보":"편집 방식: 격자")};
 function hitScoreAt(e){
  if(!canEdit)return;
  if(MODE!="score"){msg("악보에서 편집하려면 편집 방식을 ‘악보 방식’으로 바꿔 주세요.");return}
