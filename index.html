@@ -557,7 +557,7 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
 <p class="tr-status" id="tr-status"></p>
 </section>
 <div class="sub" id="sub-edit" hidden="">
-<label class="edit-only" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다.">편집 방식<select id="mode"><option value="score">악보 방식</option><option value="grid" selected="">격자 방식</option></select></label>
+<label class="edit-only" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다.">편집 방식<select id="mode"><option value="score">악보</option><option value="grid" selected="">격자</option></select></label>
 <label class="edit-only" data-help="박자 쪼갬 단위입니다. 32비트까지 고를 수 있습니다.">박자 쪼갬<select id="res"><option value="4">4비트</option><option value="8">8비트</option><option value="16" selected="">16비트</option><option value="32">32비트</option></select></label>
 <label class="edit-only" data-help="박자표를 선택합니다.">박자표<select id="sig"><option value="2/4">2/4</option><option value="3/4">3/4</option><option value="4/4" selected>4/4</option><option value="6/8">6/8</option></select></label>
 <label class="edit-only" data-help="긴 음표 길이를 고른 뒤 음표를 찍거나 기존 음표를 누르면 길이가 정해집니다. 자동은 지금까지처럼 다음 음표까지입니다.">음표 길이<select id="note-len"><option value="0">자동</option><option value="8">4분음표</option><option value="12">점4분음표</option><option value="16">2분음표</option><option value="24">점2분음표</option><option value="32">온음표</option></select></label>
@@ -588,7 +588,7 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.4</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.5</span></h2>
 <p>1. <b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생·편집 하부메뉴도 하단 메뉴 바로 위에 표시됩니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
 <p>2. 편집 메뉴에서는 악보 저장·악보 목록·리듬 연습 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있고, 하부 메뉴는 우측 상단의 닫기를 눌러 닫습니다.</p>
 <p>3. 휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 모드에서 가로로 눕히면 화면을 터치해 재생을 시작하고, 다시 터치하면 정지됩니다. 편집·도움말 모드에서는 터치해도 재생이 시작되지 않습니다. 재생 중에는 악보가 1줄씩 자동으로 스크롤되어 재생 중인 줄이 화면에 보입니다.</p>
@@ -621,8 +621,8 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
 <li><b>박자표</b>: 2/4·3/4·4/4·6/8 중에서 고릅니다. 기본은 4/4이며, 악보 표시·시작 전 카운트·재생이 고른 박자표만큼만 됩니다.</li>
 <li><b>연음 사용법</b>:
  <ol>
-  <li><b>격자 방식</b>: 넣을 악기의 한 박을 누른 채 오른쪽으로 드래그하면 연음 창이 뜹니다. 박자 숫자 <b>1·2·3·4</b>를 눌러도 창이 열립니다.</li>
-  <li><b>악보 방식</b>: 원하는 악기·박 자리에서 오른쪽으로 한 박 길이만큼 드래그하면 연음 창이 뜹니다. 악기는 드래그를 시작한 자리로 자동 선택됩니다.</li>
+  <li><b>격자</b>: 넣을 악기의 한 박을 누른 채 오른쪽으로 드래그하면 연음 창이 뜹니다. 박자 숫자 <b>1·2·3·4</b>를 눌러도 창이 열립니다.</li>
+  <li><b>악보</b>: 원하는 악기·박 자리에서 오른쪽으로 한 박 길이만큼 드래그하면 연음 창이 뜹니다. 악기는 드래그를 시작한 자리로 자동 선택됩니다.</li>
   <li>창이 열리면 기본으로 <b>3연음</b>이 선택되고 전체 비트가 표시됩니다. <b>3·5·6·7연음</b> 중 다른 수를 고르면 그 수만큼 전체 비트가 표시되니, 필요 없는 칸만 눌러 지우세요. 검게 된 칸이 음표 자리이고, 다시 누르면 지워집니다. 다 넣으면 우측 상단 <b>닫기</b>를 누릅니다.</li>
   <li>한 박에는 악기 하나만 연음이 됩니다. 다른 악기 연음을 넣으면 기존 연음이 지워집니다. 연음 악기 순서는 크래시, 라이드, 하이햇, 스몰탐, 미들탐, 스네어, 플로어, 베이스입니다.</li>
   <li>연음을 넣으면 그 박에 있던 기존 음표는 악기와 상관없이 모두 지워지고, 반대로 연음 자리에 일반 음표를 넣으면 연음이 삭제됩니다. 연음에서 비운 자리는 쉼표로 표시됩니다.</li>
