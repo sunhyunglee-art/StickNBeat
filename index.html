@@ -535,6 +535,7 @@ body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 .group-row3{display:grid!important;grid-template-columns:1fr 1.45fr 1fr 1fr!important;gap:8px!important;width:100%!important}.group-row3 button{width:100%!important;min-width:0!important;box-sizing:border-box!important}
 .title-bar input,.title-bar select{height:38px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;padding:0 10px}
 #share-link-wrap[hidden],#library-share-link-wrap[hidden]{display:none!important}
+#sheet .sheet:first-child,.score-panel{scroll-margin-top:12px}
 @media print{.menu{display:none}}
 /* 메뉴 5개: 휴대폰 하단 메뉴 글자 축소, 악보·목록 패널 너비 */
 #sub-score .edit-group,#sub-list .edit-group,#sub-rhythm .edit-group{flex:1 1 100%;width:100%;min-width:0}
@@ -640,7 +641,7 @@ html.fits-screen,html.fits-screen body{height:100dvh;overflow:hidden!important}
 <div class="title-bar"><label style="display:contents" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label><label class="mode-pick" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다. 어느 메뉴에서든 바꿀 수 있습니다.">편집 방식<select id="mode"><option value="score">악보</option><option value="grid" selected="">격자</option></select></label></div>
 <div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 2.9</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 3.0</span></h2>
 <p>휴대폰에서는 메뉴(재생·편집·악보·목록·학습·도움말)가 화면 맨 아래에 있고, 각 하부메뉴도 하단 메뉴 바로 위에 표시됩니다.</p>
 <p>하부메뉴는 우측 상단의 닫기를 눌러 닫습니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
 <p>휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 모드에서 가로로 눕히면 화면을 터치해 재생을 시작하고, 다시 터치하면 정지됩니다.</p>
@@ -1889,8 +1890,10 @@ function markMenu(k){
  $("help-panel").hidden=(k!=="help");
  document.body.classList.toggle("mode-help",k==="help");
 }
+function scrollFirstMeasure(){requestAnimationFrame(()=>{const el=document.querySelector("#sheet .sheet")||document.querySelector(".score-panel");if(el&&el.offsetParent!==null)el.scrollIntoView({behavior:"smooth",block:"start"});else window.scrollTo({top:0,behavior:"smooth"})})}
 function showMenu(k){
  if(k===CURMENU){
+  if(k==="edit")scrollFirstMeasure();
   if(k==="practice"){
    const landscape=window.matchMedia("(pointer:coarse) and (max-height:500px)").matches;
    if(playing&&landscape){stopPlaybackOnly();msg("연주를 정지했습니다. 다시 들으려면 재생을 누르세요.")}
@@ -1900,7 +1903,7 @@ function showMenu(k){
  }
  markMenu(k);
  if(k==="practice"){enterPlayMode("재생 메뉴입니다. 시작 버튼을 누르면 연주가 시작됩니다.")}
- else if(k==="edit"){if($("sub-more"))$("sub-more").hidden=false;setEditMode(true,"편집 메뉴입니다. 악보를 만들고 수정할 수 있습니다.")}
+ else if(k==="edit"){if($("sub-more"))$("sub-more").hidden=false;setEditMode(true,"편집 메뉴입니다. 악보를 만들고 수정할 수 있습니다.");scrollFirstMeasure()}
  else if(k==="score"){setEditMode(true,"악보 메뉴입니다. 악보를 파일로 저장하거나 저장한 악보를 불러옵니다.")}
  else if(k==="list"){setEditMode(true,"목록 메뉴입니다. 나만의 악보 목록을 관리할 수 있습니다.");libraryFit()}
  else if(k==="rhythm"){setEditMode(true,"학습 메뉴입니다. 다양한 기본 리듬을 선택할 수 있습니다.")}
