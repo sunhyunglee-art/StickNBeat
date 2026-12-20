@@ -467,6 +467,16 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
 .cell.on.t1.ghost::after{content:""!important;width:16px!important;height:16px!important;border:0!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%23c0432b%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%225%204.4%22/%3E%3C/svg%3E") center/contain no-repeat!important;font-size:0!important}
 .cell .grace-hand{right:auto;left:-1px}
 .stroke-popup-sub{display:grid;gap:4px}.stroke-popup-sub>span{font-size:.75rem;font-weight:700;color:var(--muted,#64748b)}
+/* 휴대폰 세로: 재생·편집 하부메뉴를 하단 메뉴 바로 위에 고정 */
+@media (max-width:760px) and (min-height:501px){
+ #tempo,#sub-edit,#tuplet-editor:not(:empty){position:fixed!important;left:0!important;right:0!important;bottom:var(--navtot,58px)!important;top:auto!important;z-index:900;margin:0!important;max-height:62dvh;overflow-y:auto!important;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line)!important;border-bottom:0!important;border-radius:14px 14px 0 0!important;box-shadow:0 -6px 16px rgba(0,0,0,.18)}
+ #tempo{padding:28px 12px 12px!important}
+ #sub-edit{padding:28px 12px 12px!important}
+ #tuplet-editor:not(:empty){z-index:910;padding:10px 12px}
+ #tempo[hidden],#sub-edit[hidden]{display:none!important}
+ #tempo .panel-close,#sub-edit .panel-close{position:absolute!important;top:4px!important;right:8px!important;z-index:9999!important;pointer-events:auto!important;background:var(--panel)!important;padding:6px 10px!important;height:auto!important}
+ main,body.mode-play main{padding-bottom:calc(var(--navtot,58px) + 66dvh)!important}
+}
 @media print{.menu{display:none}}
 
 </style></head><body class="hide-sub mode-play">
@@ -536,8 +546,10 @@ body.mode-play #sub-more,body.mode-play #tuplet-editor{display:none!important}
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 3.4</span></h2>
-<p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴에서는 악보 저장·악보 목록·리듬 연습 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생은 세로모드에서 재생을 선택하고 시작 버튼을 누른 뒤 가로로 돌려 사용하세요. 하부 메뉴는 우측 상단의 닫기를 눌러 닫을 수 있습니다.</p>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.0</span></h2>
+<p>1. <b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생·편집 하부메뉴도 하단 메뉴 바로 위에 표시됩니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
+<p>2. 편집 메뉴에서는 악보 저장·악보 목록·리듬 연습 버튼을 눌러 각 하부 메뉴를 펼치거나 접을 수 있고, 하부 메뉴는 우측 상단의 닫기를 눌러 닫습니다.</p>
+<p>3. 휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 가로모드에서는 화면을 터치하면 재생이 시작되고, 다시 터치하면 정지됩니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
 <li><b>시작</b>: 연주를 시작하거나 멈춥니다.</li>
@@ -1783,6 +1795,34 @@ function showMenu(k){
  else if(k==="help"){stopPlaybackOnly();enterPlayMode("도움말: 재생·편집 메뉴에서 기능을 선택하면 한 줄 설명이 항상 표시됩니다.")}
 }
 document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.onclick=()=>showMenu(b.dataset.menu)});
+let landscapeTap=null;
+function isLandscapePhone(){try{return window.matchMedia("(pointer:coarse) and (max-height:500px)").matches}catch(e){return false}}
+document.addEventListener("pointerdown",e=>{
+ if(!isLandscapePhone()||e.pointerType==="mouse"||e.button!==0)return;
+ if(landscapeTap)landscapeTap.invalid=true;
+ else landscapeTap={id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now(),invalid:false};
+ e.stopPropagation();
+},true);
+document.addEventListener("pointerup",e=>{
+ if(!landscapeTap||e.pointerId!==landscapeTap.id)return;
+ const tap=landscapeTap;landscapeTap=null;
+ if(!isLandscapePhone())return;
+ e.stopPropagation();
+ if(tap.invalid||performance.now()-tap.time>500||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>12)return;
+ e.preventDefault();
+ ["tuplet-popup","memo-popup","stroke-popup"].forEach(id=>{const el=$(id);if(el)el.hidden=true});
+ if(CURMENU==="edit"||CURMENU==="help")markMenu("practice");
+ sync();toggle();
+},true);
+document.addEventListener("pointercancel",e=>{if(landscapeTap&&e.pointerId===landscapeTap.id)landscapeTap=null},true);
+document.addEventListener("click",e=>{
+ if(!isLandscapePhone())return;
+ e.preventDefault();e.stopPropagation();
+},true);
+document.addEventListener("contextmenu",e=>{
+ if(!isLandscapePhone())return;
+ e.preventDefault();e.stopPropagation();
+},true);
 ["tempo","sub-edit"].forEach(id=>{
  const panel=$(id);if(!panel)return;
  const close=document.createElement("button");
