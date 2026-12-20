@@ -572,6 +572,30 @@ html,body{max-width:100%;overflow-x:clip!important;overscroll-behavior:none}
 body{overflow-y:auto}
 html.fits-screen,html.fits-screen body{height:100dvh;overflow:hidden!important}
 .sheet,.msheet{max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain}
+/* V3.8: 편집 모드 세로 배치 — 악보 이름·상태창·마디 영역이 겹치지 않고 차례로 놓임 */
+body.mode-edit{height:100dvh;overflow:hidden}
+body.mode-edit main{display:flex;flex-direction:column;height:100dvh;max-height:100dvh;overflow:hidden;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px}
+body.mode-edit .menu{order:0;flex:none}
+body.mode-edit .title-bar{order:1;flex:none;position:static;transform:none;width:100%!important;margin:8px 0 0!important;box-shadow:none}
+body.mode-edit #msg{order:2;flex:none;position:static;transform:none;width:100%!important;margin:8px 0 0!important;box-shadow:none}
+body.mode-edit #msg:empty{display:block}
+body.mode-edit #tempo,body.mode-edit .sub,body.mode-edit #tuplet-editor{order:3;flex:0 1 auto;min-height:0;max-height:40dvh;overflow-y:auto;margin-top:8px}
+body.mode-edit #sheet,body.mode-edit .score-panel{order:4;flex:1 1 auto;min-height:0;overflow-y:auto;max-height:none;margin-top:8px;margin-bottom:0!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media (max-width:760px){body.mode-edit{padding-bottom:0!important}}
+@media (max-width:760px) and (min-height:501px){body.mode-edit main{padding-bottom:calc(var(--navtot,58px) + 8px)!important}}
+@media print{body.mode-edit{height:auto;overflow:visible}body.mode-edit main{display:block;height:auto;max-height:none;overflow:visible}body.mode-edit #msg{display:none!important}body.mode-edit #sheet,body.mode-edit .score-panel{overflow:visible}}
+@media print{.title-bar{display:none!important}}
+/* V3.9: 휴대폰 격자 행 간격 축소 — 악보 이름·상태창·1마디 한 화면 */
+@media (max-width:760px) and (min-height:501px){
+ .cell{height:32px!important}
+ .name{font-size:.7rem}
+ .cnt span{font-size:.65rem;line-height:1.2}
+ .sheet{padding:6px!important;margin-bottom:6px}
+ .mhead{margin-bottom:2px!important}
+ .mhead button.mico{min-height:32px!important;padding:4px 8px!important;font-size:.78rem}
+ .title-bar{padding:6px 8px!important}
+ #msg{padding:5px 10px!important}
+}
 </style></head><body class="hide-sub mode-play">
 <main>
 
@@ -641,7 +665,7 @@ html.fits-screen,html.fits-screen body{height:100dvh;overflow:hidden!important}
 <div class="title-bar"><label style="display:contents" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label><label class="mode-pick" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다. 어느 메뉴에서든 바꿀 수 있습니다.">편집 방식<select id="mode"><option value="score">악보</option><option value="grid" selected="">격자</option></select></label></div>
 <div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 3.0</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 3.9</span></h2>
 <p>휴대폰에서는 메뉴(재생·편집·악보·목록·학습·도움말)가 화면 맨 아래에 있고, 각 하부메뉴도 하단 메뉴 바로 위에 표시됩니다.</p>
 <p>하부메뉴는 우측 상단의 닫기를 눌러 닫습니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
 <p>휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 모드에서 가로로 눕히면 화면을 터치해 재생을 시작하고, 다시 터치하면 정지됩니다.</p>
@@ -1890,7 +1914,7 @@ function markMenu(k){
  $("help-panel").hidden=(k!=="help");
  document.body.classList.toggle("mode-help",k==="help");
 }
-function scrollFirstMeasure(){requestAnimationFrame(()=>{const el=document.querySelector("#sheet .sheet")||document.querySelector(".score-panel");if(el&&el.offsetParent!==null)el.scrollIntoView({behavior:"smooth",block:"start"});else window.scrollTo({top:0,behavior:"smooth"})})}
+function scrollFirstMeasure(){requestAnimationFrame(()=>requestAnimationFrame(()=>{const cands=document.querySelectorAll("#sheet .sheet,#score .msheet,.score-panel");let el=null;for(const c of cands){if(c.getClientRects().length){el=c;break}}if(!el){window.scrollTo({top:0,behavior:"smooth"});return}const box=el.closest("#sheet,.score-panel");if(box&&box!==el)box.scrollTo({top:0,behavior:"smooth"});window.scrollTo({top:0,behavior:"smooth"})}))}
 function showMenu(k){
  if(k===CURMENU){
   if(k==="edit")scrollFirstMeasure();
