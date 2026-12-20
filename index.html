@@ -566,6 +566,11 @@ body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 #tempo select,.sub select,.title-bar select{padding-right:26px}
 #tempo #play{min-height:44px;height:44px}
 @media(max-width:760px){#tempo button:not(.panel-close),.sub button:not(.panel-close),#tempo select,.sub select,#tempo input:not([type=checkbox]),.sub input:not([type=checkbox]),.title-bar input,.title-bar select{font-size:.85rem;padding:0 6px}#tempo select,.sub select,.title-bar select{padding-right:22px}#tempo #bpm{font-size:1rem}}
+/* V2.9: 화면에 다 들어가면 페이지 슬라이드 고정, 넘칠 때만 스크롤 */
+html,body{max-width:100%;overflow-x:clip!important;overscroll-behavior:none}
+body{overflow-y:auto}
+html.fits-screen,html.fits-screen body{height:100dvh;overflow:hidden!important}
+.sheet,.msheet{max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain}
 </style></head><body class="hide-sub mode-play">
 <main>
 
@@ -635,7 +640,7 @@ body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 <div class="title-bar"><label style="display:contents" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label><label class="mode-pick" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다. 어느 메뉴에서든 바꿀 수 있습니다.">편집 방식<select id="mode"><option value="score">악보</option><option value="grid" selected="">격자</option></select></label></div>
 <div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 2.7</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 2.9</span></h2>
 <p>휴대폰에서는 메뉴(재생·편집·악보·목록·학습·도움말)가 화면 맨 아래에 있고, 각 하부메뉴도 하단 메뉴 바로 위에 표시됩니다.</p>
 <p>하부메뉴는 우측 상단의 닫기를 눌러 닫습니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
 <p>휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 모드에서 가로로 눕히면 화면을 터치해 재생을 시작하고, 다시 터치하면 정지됩니다.</p>
@@ -690,7 +695,7 @@ body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 <li><b>저장 방식</b>: HTML 또는 PDF를 고릅니다.</li>
 <li><b>저장</b>: 고른 방식으로 악보를 파일로 저장합니다. HTML 악보는 다시 불러와 이어서 편집할 수 있습니다. PDF는 인쇄·공유용이라 불러와 수정할 수 없으니, 나중에 고칠 악보는 HTML로 저장하세요.</li>
 <li><b>읽기</b>: 저장한 HTML 악보(.html, .htm)를 불러와 이어서 편집합니다.</li>
-<li><b>공유</b>: 지금 열린 악보 하나를 링크로 만들어 복사합니다. 카톡 등으로 보내면 받은 사람이 링크를 열어 바로 보고 재생·편집할 수 있습니다. 악보 목록은 포함되지 않으며, 받은 사람이 보관하려면 자기 목록에 추가해야 합니다. 30마디를 넘으면 링크가 길어 잘릴 수 있어 경고창이 뜹니다.</li>
+<li><b>공유</b>: 지금 열린 악보 하나를 링크로 만들어 복사합니다. 카톡 등으로 보내면 받은 사람이 링크를 열어 바로 보고 재생·편집할 수 있습니다. 악보 목록은 포함되지 않으며, 받은 사람이 보관하려면 자기 목록에 추가해야 합니다. 30마디를 넘으면 링크가 길어 잘릴 수 있어 경고창이 뜹니다. 미리보기나 파일로 연 상태에서는 공유 링크가 되지 않으니, 웹에 올린 주소에서 공유를 누르세요.</li>
 </ol>
 <h3>4. 목록</h3>
 <p>내 악보들을 악보이름으로 목록에 모아 두고,백업으로 핸드폰 또는 PC에 백업이름으로 저장, 읽기로 불러오는 메뉴입니다.</p>
@@ -699,7 +704,7 @@ body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 <li><b>추가</b>: 마디 편집창 위의 악보 이름으로 지금 악보를 목록에 넣습니다. 같은 이름이 있으면 덮어쓸지 묻습니다.</li>
 <li><b>삭제</b>: 고른 악보를 지웁니다. 누르면 상태창에 악보 이름이 표시되고, 삭제 확인을 한 번 더 눌러야 지워집니다.</li>
 <li><b>백업 / 읽기</b>: 백업 이름을 정하고 백업을 누르면 목록 전체가 파일로 저장됩니다. 읽기로 그 파일을 다시 넣으면 목록이 되살아납니다.</li>
-<li><b>공유</b>: 목록 전체를 링크로 만들어 복사합니다. 카톡 등으로 보내면 받은 사람이 링크를 열 때 자기 목록에 합쳐집니다. 같은 이름의 악보는 덮어쓰지 않고 번호를 붙여 넣으며, 이미 있는 악보는 건너뜁니다. 전체 30마디를 넘으면 링크가 길어 잘릴 수 있어 경고창이 뜨니, 악보가 많으면 백업 파일을 권합니다.</li>
+<li><b>공유</b>: 목록 전체를 링크로 만들어 복사합니다. 카톡 등으로 보내면 받은 사람이 링크를 열 때 자기 목록에 합쳐집니다. 같은 이름의 악보는 덮어쓰지 않고 번호를 붙여 넣으며, 이미 있는 악보는 건너뜁니다. 전체 30마디를 넘으면 링크가 길어 잘릴 수 있어 경고창이 뜨니, 악보가 많으면 백업 파일을 권합니다. 미리보기나 파일로 연 상태에서는 공유 링크가 되지 않으니, 웹에 올린 주소에서 공유를 누르세요.</li>
 <li>목록은 각 사용자의 브라우저 안에 저장됩니다. 브라우저를 꺼도 남아 있지만, 기기나 브라우저를 바꾸면 보이지 않습니다. 맥 사파리에서는 백업이 다운로드 폴더에 저장되고, 아이폰에서는 공유 화면에서 파일에 저장을 눌러 폴더를 고릅니다.</li>
 </ol>
 <h3>5. 학습</h3>
@@ -2398,7 +2403,9 @@ function shareDecodeData(text){
  return data;
 }
 /* share-codec-end */
-function shareScoreUrl(data){return location.href.split("#")[0]+"#s="+shareEncodeData(data||scoreSnapshot())}
+function shareBaseUrl(){return /^https?:$/.test(location.protocol)?location.href.split("#")[0]:null}
+function warnShareNotHosted(){alert("지금은 미리보기나 파일로 연 상태라 공유 링크가 안 됩니다.\n앱을 웹에 올린 뒤 그 주소에서 공유를 눌러주세요.");msg("공유 링크는 웹에 올린 주소에서만 만들 수 있습니다.")}
+function shareScoreUrl(data){return shareBaseUrl()+"#s="+shareEncodeData(data||scoreSnapshot())}
 function confirmLongShare(measures){return measures<=30||confirm("총 "+measures+"마디로 30마디를 넘었습니다.\n링크가 길어 잘릴 수 있습니다. 백업 파일을 권합니다. 그래도 복사할까요?")}
 async function copyShareUrl(url,wrapId,inputId,successMsg){
  const wrap=$(wrapId),input=$(inputId);
@@ -2418,6 +2425,7 @@ async function copyShareUrl(url,wrapId,inputId,successMsg){
  }
 }
 async function copyShareLink(){
+ if(!shareBaseUrl()){warnShareNotHosted();return}
  const data=scoreSnapshot(),measures=Math.max(1,parseInt(data.m,10)||1);
  if(!confirmLongShare(measures)){msg("공유를 취소했습니다.");return}
  let url;
@@ -2426,12 +2434,13 @@ async function copyShareLink(){
 }
 function libraryShareItems(){return libraryRead().filter(x=>x&&x.data&&typeof x.data==="object"&&x.data.g&&typeof x.data.g==="object")}
 async function copyLibraryShareLink(){
+ if(!shareBaseUrl()){warnShareNotHosted();return}
  const items=libraryShareItems();
  if(!items.length){msg("공유할 악보가 없습니다. 먼저 악보 목록에 추가하세요.");return}
  const measures=items.reduce((sum,x)=>sum+Math.max(1,parseInt(x.data.m,10)||1),0);
  if(!confirmLongShare(measures)){msg("공유를 취소했습니다.");return}
  let url;
- try{url=location.href.split("#")[0]+"#l="+shareEncodeData({type:"drumScoreLibraryShare",version:1,items:items.map(x=>({favorite:!!x.favorite,updatedAt:x.updatedAt||Date.now(),data:x.data}))})}catch(e){msg("공유 링크를 만들지 못했습니다: "+(e&&(e.message||e)));return}
+ try{url=shareBaseUrl()+"#l="+shareEncodeData({type:"drumScoreLibraryShare",version:1,items:items.map(x=>({favorite:!!x.favorite,updatedAt:x.updatedAt||Date.now(),data:x.data}))})}catch(e){msg("공유 링크를 만들지 못했습니다: "+(e&&(e.message||e)));return}
  await copyShareUrl(url,"library-share-link-wrap","library-share-link","목록 링크를 복사했습니다. 카톡 등에 붙여넣어 보내세요. 받은 사람이 열면 자기 목록에 합쳐집니다.");
 }
 function loadSharedScoreFromHash(){
@@ -2550,4 +2559,35 @@ libraryRender();
 })();
 loadSharedScoreFromHash();loadSharedLibraryFromHash();
 window.addEventListener("hashchange",()=>{loadSharedScoreFromHash();loadSharedLibraryFromHash()});
+
+(function fitScreenScroll(){
+ let queued=false;
+ function update(){
+  queued=false;
+  const ae=document.activeElement;
+  if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){document.documentElement.classList.remove("fits-screen");return}
+  const main=document.querySelector("main");if(!main)return;
+  let bottom=0;
+  for(const el of main.children){
+   const st=getComputedStyle(el);
+   if(st.display==="none"||st.position==="fixed"||st.position==="absolute")continue;
+   const r=el.getBoundingClientRect();
+   if(r.height||r.width)bottom=Math.max(bottom,r.bottom+window.scrollY+(parseFloat(st.marginBottom)||0));
+  }
+  let reserve=0;const nav=document.getElementById("menu");
+  if(nav){const st=getComputedStyle(nav),r=nav.getBoundingClientRect();
+   if(st.display!=="none"&&st.position==="fixed"&&r.top>window.innerHeight/2)reserve=r.height;}
+  const fits=bottom<=window.innerHeight-reserve+1;
+  document.documentElement.classList.toggle("fits-screen",fits);
+  if(fits&&window.scrollY)window.scrollTo(0,0);
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}
+ window.addEventListener("resize",schedule);
+ window.addEventListener("orientationchange",()=>setTimeout(schedule,60));
+ document.addEventListener("focusin",schedule,true);
+ document.addEventListener("focusout",()=>setTimeout(schedule,60),true);
+ if(window.ResizeObserver){const ro=new ResizeObserver(schedule);const main=document.querySelector("main");if(main)ro.observe(main);}
+ if(window.MutationObserver){new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:["class","hidden"],subtree:true,childList:true});}
+ schedule();setTimeout(schedule,300);
+})();
 </script></body></html>
