@@ -537,6 +537,9 @@ body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 #share-link-wrap[hidden],#library-share-link-wrap[hidden]{display:none!important}
 #sheet .sheet:first-child,.score-panel{scroll-margin-top:12px}
 @media(max-width:760px){.title-bar .mode-pick select{width:88px!important;padding-left:8px!important;padding-right:24px!important}}
+@media(max-width:760px) and (min-height:501px){body.mode-edit .mtitle{color:#1d6fb8;text-decoration:underline;text-underline-offset:4px}body.focus-open .cnt span.b{color:#1d6fb8;font-weight:900;text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:760px) and (min-height:501px){body.mode-edit .msheet .mtitle{color:#1d6fb8;text-decoration:underline;text-underline-offset:4px;cursor:pointer}body.focus-open .msheet.focus-measure text.beat-count[data-beat]{fill:#1d6fb8;font-weight:900;text-decoration:underline;cursor:pointer}}
+@media(max-width:760px) and (min-height:501px){body.mode-edit .mtitle{font-size:1.35rem!important;padding:10px 6px!important}body.focus-open .cnt span.b{font-size:1.25rem!important;padding:8px 0!important}}
 @media print{.menu{display:none}}
 /* 메뉴 5개: 휴대폰 하단 메뉴 글자 축소, 악보·목록 패널 너비 */
 #sub-score .edit-group,#sub-list .edit-group,#sub-rhythm .edit-group{flex:1 1 100%;width:100%;min-width:0}
@@ -621,10 +624,49 @@ body.focus-open .sheet.focus-measure .name{width:56px;font-size:.85rem}
 body.focus-open .sheet.focus-measure .cnt{margin-left:56px}
 body.focus-open .sheet.focus-measure .cell{width:max(30px,calc((100vw - 104px)/var(--focus-cols,16)))!important;height:54px!important}
 body.focus-open .sheet.focus-measure .cnt span{width:max(30px,calc((100vw - 104px)/var(--focus-cols,16)))!important;font-size:.8rem}
-body.focus-open .msheet.focus-measure{overflow-x:auto}
-body.focus-open .msheet.focus-measure svg{width:170vw;max-width:none;height:auto}
+body.focus-open:not(.beat-open) .sheet.focus-measure .cell{display:none!important}
+body.focus-open:not(.beat-open) .sheet.focus-measure .cell.page-cur{display:grid!important;width:calc((100vw - 104px)/var(--page-cols,8))!important;height:64px!important}
+body.focus-open:not(.beat-open) .sheet.focus-measure .cnt span{display:none!important}
+body.focus-open:not(.beat-open) .sheet.focus-measure .cnt span.page-cur{display:block!important;width:calc((100vw - 104px)/var(--page-cols,8))!important;font-size:.95rem}
+body.focus-open .msheet.focus-measure{overflow-x:hidden}
+body.focus-open .msheet.focus-measure svg{width:100%;max-width:none;height:auto}
 body.focus-open .focus-measure .mhead button.mico{min-height:44px!important;padding:8px 12px!important;font-size:.9rem}
 @media (max-width:760px) and (min-height:501px){body.mode-edit .mtitle{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px;padding:6px 2px}}
+/* V4.5: 박자 집중 편집 — 마디 집중 창에서 박자 숫자를 누르면 그 박자만 크게 */
+body.beat-open .focus-measure .mhead{display:none!important}
+body.beat-open .sheet.focus-measure .cell{display:none!important}
+body.beat-open .sheet.focus-measure .cell.beat-cur{display:grid!important;width:calc((100vw - 104px)/var(--beat-cols,4))!important;height:72px!important}
+body.beat-open .sheet.focus-measure .cnt span{display:none!important}
+body.beat-open .sheet.focus-measure .cnt span.beat-cur{display:block!important;width:calc((100vw - 104px)/var(--beat-cols,4))!important;font-size:1rem}
+body.beat-open .msheet.focus-measure{overflow-x:hidden}
+body.beat-open .msheet.focus-measure svg{width:100%!important;max-width:none;height:auto}
+body.focus-open .cnt span.beat-num,body.focus-open .beat-hit{cursor:pointer}
+/* V4.9: 집중 편집 악보 2박자만 표시, 위쪽 바·마디 버튼 줄이 화면 너비에 들어가게 */
+#focus-bar{box-sizing:border-box;max-width:calc(100vw - 16px)}
+#focus-bar button{flex:1 1 0;min-width:0;padding:6px 4px;font-size:.9rem;white-space:nowrap;overflow:hidden}
+#focus-title{flex:1.3 1 0;min-width:0;font-size:.95rem;overflow:hidden;text-overflow:ellipsis}
+body.focus-open .paper,body.focus-open #score{width:100%;min-width:0;box-sizing:border-box}
+body.focus-open .msheet.focus-measure{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;padding:10px 8px}
+body.focus-open .msheet.focus-measure svg{width:100%!important;max-width:100%!important;height:auto!important;display:block}
+body.focus-open .focus-measure .mhead{flex-wrap:wrap;max-width:100%}
+body.focus-open .focus-measure .mhead .mbtns{flex:1 1 100%;margin-left:0;flex-wrap:wrap}
+body.focus-open .focus-measure .mhead button.mico{flex:1 1 auto;min-width:0;padding:8px 4px!important;font-size:.85rem;white-space:nowrap}
+/* V5.1: 박자 집중 악보는 해당 박만 적당한 크기로 */
+body.beat-open .msheet.focus-measure svg{width:min(100%,280px)!important;max-width:280px!important;margin:0 auto}
+/* V5.2: 박자 집중 격자 — 박자 표시와 구분선을 칸 중심에 일치 */
+body.focus-open .sheet.focus-measure .cnt{margin-left:56px}
+body.focus-open .sheet.focus-measure .name{width:56px;flex:none}
+body.focus-open .sheet.focus-measure .cnt span,body.focus-open .sheet.focus-measure .cell{flex:none}
+body.focus-open .sheet.focus-measure .cell.b{border-left:0;background-image:repeating-linear-gradient(to bottom,var(--beat) 0 8px,transparent 8px 14px);background-size:3px 100%;background-position:center top;background-repeat:no-repeat}
+body.focus-open .sheet.focus-measure .cell.q{border-left:0;background-image:repeating-linear-gradient(to bottom,#5b6b7a 0 6px,transparent 6px 11px);background-size:1px 100%;background-position:center top;background-repeat:no-repeat}
+/* V5.3: 구분선은 칸 왼쪽 경계, 표시 글자는 칸 중심·같은 기준선 */
+body.focus-open .sheet.focus-measure .cell.b{background-position:left top}
+body.focus-open .sheet.focus-measure .cell.q{background-position:left top}
+body.focus-open .sheet.focus-measure .cnt{align-items:baseline}
+body.focus-open .sheet.focus-measure .cnt span{border-left:0;line-height:1.2;text-align:center}
+/* V5.4: 1박도 2박과 같은 파란 굵은 밑줄 큰 글자 (격자·악보) */
+body.focus-open .sheet.focus-measure .cnt span.beat-num{color:#1d6fb8;font-weight:900;text-decoration:underline;text-underline-offset:3px;font-size:1.25rem!important;padding:8px 0!important}
+body.focus-open .msheet.focus-measure text.beat-count[data-beat]{fill:#1d6fb8;font-weight:900;text-decoration:underline;cursor:pointer}
 @media print{#focus-bar{display:none!important}}
 </style><body class="hide-sub mode-play">
 <main>
@@ -695,7 +737,7 @@ body.focus-open .focus-measure .mhead button.mico{min-height:44px!important;padd
 <div class="title-bar"><label style="display:contents" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label><label class="mode-pick" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다. 어느 메뉴에서든 바꿀 수 있습니다.">편집 방식<select id="mode"><option value="score">악보</option><option value="grid" selected="">격자</option></select></label></div>
 <div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 4.4</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 5.4</span></h2>
 <p>휴대폰에서는 메뉴(재생·편집·악보·목록·학습·도움말)가 화면 맨 아래에 있고, 각 하부메뉴도 하단 메뉴 바로 위에 표시됩니다.</p>
 <p>하부메뉴는 우측 상단의 닫기를 눌러 닫습니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
 <p>휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 모드에서 가로로 눕히면 화면을 터치해 재생을 시작하고, 다시 터치하면 정지됩니다.</p>
@@ -743,7 +785,7 @@ body.focus-open .focus-measure .mhead button.mico{min-height:44px!important;padd
 <li>루디먼트 표기: 러프는 꾸밈음 3개, 버즈 롤은 음표 기둥의 빗금 3개(///)로 표시됩니다. 플램·드래그·러프 액센트는 꾸밈음과 &gt;를 함께 표시합니다. R/L 운지를 켜면 꾸밈음 아래에 반대 손 소문자 r/l이 작게 표시됩니다.</li>
 </ol>
 </li>
-<li><b>집중 편집</b>: 휴대폰 세로보기에서 마디 제목(예: 1마디)을 누르면 그 마디만 화면 가득 크게 열립니다. 격자·악보 방식 모두 되며, 칸이 커서 손가락으로 정확히 찍을 수 있습니다. 음표 입력·삭제·스트로크 변경은 그대로 되고, 위쪽 이전·다음 버튼으로 마디를 넘기고, 격자로/악보로 버튼으로 방식을 바꾸고, 닫기를 누르면 전체 악보로 돌아갑니다.</li>
+<li><b>집중 편집</b>: 휴대폰 세로보기에서 마디 제목(예: 1마디)을 누르면 그 마디가 2박자 단위로 화면 가득 크게 열립니다(1·2박자 먼저, 다음 버튼으로 3·4박자). 격자·악보 방식 모두 되며, 칸이 커서 손가락으로 정확히 찍을 수 있습니다. 음표 입력·삭제·스트로크 변경은 그대로 되고, 위쪽 이전·다음 버튼으로 2박자씩 넘기고, 격자로/악보로 버튼으로 방식을 바꾸고, 닫기를 누르면 전체 악보로 돌아갑니다. 마디 집중 창에서 박자 숫자(1·2·3·4)를 누르면 그 박자만 화면 가득 크게 열리는 <b>박자 집중 편집</b>이 됩니다. 격자·악보 방식 모두 되며, 이전·다음 버튼으로 박자를 넘기고 닫기를 누르면 마디 집중 편집으로 돌아갑니다. 일반 화면에서 박자 숫자를 누르면 기존처럼 연음 창이 열립니다.</li>
 </ol>
 <h3>3. 악보</h3>
 <p>악보를 파일로 저장하거나 저장한 파일을 불러오는 메뉴입니다.</p>
@@ -812,12 +854,17 @@ const STEPS=32,BPB=8,MAXM=32;
 let S={title:"새악보",bpm:100,m:1,res:16,feel:0,tuplets:[],memos:[],sig:"4/4",g:{},dur:{}};
 let playing=false,playMode=true,timer=null,cur=0,ctx=null,nb=null,LS=1,LE=0,REP=[],playView=2,PLAY_COLS=1,PLAY_RESIZE_TIMER=null,LONG_PRESS_DELETE=false,canEdit=false,MODE="grid",PDFB=null,DLC=null,CLIP=null,STICK_MEASURES=[],STICK_HANDS={},STICKS={},LAST_SELECTED=[];
 let HELP_LINE="";
-let FOCUS_M=-1;
+let FOCUS_M=-1,FOCUS_B=-1,FOCUS_P=0;
 function isPortraitPhone(){try{return window.matchMedia("(max-width:760px) and (min-height:501px)").matches}catch(e){return false}}
-function syncFocusUI(){const bar=$("focus-bar");if(!bar)return;if(FOCUS_M<0){bar.hidden=true;document.body.classList.remove("focus-open");return}FOCUS_M=Math.max(0,Math.min(FOCUS_M,S.m-1));bar.hidden=false;document.body.classList.add("focus-open");$("focus-title").textContent=(FOCUS_M+1)+"마디 / 전체 "+S.m+"마디";$("focus-prev").disabled=FOCUS_M<=0;$("focus-next").disabled=FOCUS_M>=S.m-1;$("focus-mode").textContent=MODE==="grid"?"악보로":"격자로"}
-function openFocus(m){if(!canEdit||playMode||FOCUS_M>=0||!isPortraitPhone())return;FOCUS_M=m;syncFocusUI();render();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}msg((m+1)+"마디 집중 편집입니다. 칸을 눌러 음표를 넣고, 이전·다음으로 마디를 넘기세요.")}
-function closeFocus(){if(FOCUS_M<0)return;FOCUS_M=-1;syncFocusUI();render()}
-function focusStep(d){if(FOCUS_M<0)return;const n=FOCUS_M+d;if(n<0||n>=S.m)return;FOCUS_M=n;syncFocusUI();render();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}}
+function focusBeats(){return S.sig==="2/4"?2:(S.sig==="3/4"||S.sig==="6/8")?3:4}
+function focusPages(){return Math.ceil(focusBeats()/2)}
+function focusPageBeats(){return Math.min(2,focusBeats()-FOCUS_P*2)}
+function syncFocusUI(){const bar=$("focus-bar");if(!bar)return;if(FOCUS_M<0){FOCUS_B=-1;FOCUS_P=0;bar.hidden=true;document.body.classList.remove("focus-open","beat-open");return}FOCUS_M=Math.max(0,Math.min(FOCUS_M,S.m-1));if(FOCUS_B>=focusBeats())FOCUS_B=focusBeats()-1;FOCUS_P=Math.max(0,Math.min(FOCUS_P,focusPages()-1));bar.hidden=false;document.body.classList.add("focus-open");document.body.classList.toggle("beat-open",FOCUS_B>=0);if(FOCUS_B>=0){$("focus-title").textContent=(FOCUS_M+1)+"마디 "+(FOCUS_B+1)+"박";const t=FOCUS_M*focusBeats()+FOCUS_B;$("focus-prev").disabled=t<=0;$("focus-next").disabled=t>=S.m*focusBeats()-1}else{const b0=FOCUS_P*2+1,b1=b0+focusPageBeats()-1;$("focus-title").textContent=(FOCUS_M+1)+"마디 "+(b1>b0?b0+"·"+b1+"박":b0+"박");const t=FOCUS_M*focusPages()+FOCUS_P;$("focus-prev").disabled=t<=0;$("focus-next").disabled=t>=S.m*focusPages()-1}$("focus-mode").textContent=MODE==="grid"?"악보로":"격자로"}
+function openBeat(b){if(FOCUS_M<0||FOCUS_B>=0)return;FOCUS_B=Math.max(0,Math.min(b,focusBeats()-1));syncFocusUI();render();msg((FOCUS_M+1)+"마디 "+(FOCUS_B+1)+"박 집중 편집입니다. 칸을 눌러 음표를 넣고, 이전·다음으로 박자를 넘기세요.")}
+function closeBeat(){if(FOCUS_B<0)return;FOCUS_P=Math.floor(FOCUS_B/2);FOCUS_B=-1;syncFocusUI();render();msg((FOCUS_M+1)+"마디 집중 편집으로 돌아왔습니다.")}
+function openFocus(m){if(!canEdit||playMode||FOCUS_M>=0||!isPortraitPhone())return;FOCUS_M=m;FOCUS_P=0;FOCUS_B=-1;syncFocusUI();render();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}msg((m+1)+"마디 집중 편집입니다. 2박자씩 크게 보이며, 이전·다음으로 넘기세요. 박자 숫자를 누르면 1박자만 크게 열립니다.")}
+function closeFocus(){if(FOCUS_M<0)return;FOCUS_M=-1;FOCUS_B=-1;FOCUS_P=0;syncFocusUI();render()}
+function focusStep(d){if(FOCUS_M<0)return;if(FOCUS_B>=0){const t=FOCUS_M*focusBeats()+FOCUS_B+d;if(t<0||t>=S.m*focusBeats())return;FOCUS_M=Math.floor(t/focusBeats());FOCUS_B=t%focusBeats()}else{const t=FOCUS_M*focusPages()+FOCUS_P+d;if(t<0||t>=S.m*focusPages())return;FOCUS_M=Math.floor(t/focusPages());FOCUS_P=t%focusPages()}syncFocusUI();render();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}}
 const $=id=>document.getElementById(id);
 const msg=t=>{const el=$("msg");if(el)el.textContent=t||HELP_LINE||""};
 function addHelpDescription(t){if(!t)return;HELP_LINE=t;const el=$("msg");if(el)el.textContent=t}
@@ -1057,13 +1104,13 @@ function render(){
  normMeasures();ensureDur();(S.tuplets||[]).forEach(t=>clearBeatNotes(t.m,t.beat,t.lane));rebuildStickings();fillRange();
  const box=$("sheet");if(!box)return;box.innerHTML="";
  for(let m=0;m<S.m;m++){
-  const d=document.createElement("div");d.className="sheet"+(isMeasureLoop(m+1)?" loop":"")+(S.res===32?" res32":"")+(m===FOCUS_M?" focus-measure":"");const R=S.res,pb=R/4,Rlim=S.sig==="2/4"?R/2:(S.sig==="3/4"||S.sig==="6/8")?R*3/4:R;d.style.setProperty("--cw",{4:"64px",8:"44px",16:"30px",32:"19px"}[R]);d.style.setProperty("--focus-cols",Rlim);
+  const d=document.createElement("div");d.className="sheet"+(isMeasureLoop(m+1)?" loop":"")+(S.res===32?" res32":"")+(m===FOCUS_M?" focus-measure":"");const R=S.res,pb=R/4,Rlim=S.sig==="2/4"?R/2:(S.sig==="3/4"||S.sig==="6/8")?R*3/4:R;d.style.setProperty("--cw",{4:"64px",8:"44px",16:"30px",32:"19px"}[R]);d.style.setProperty("--focus-cols",Rlim);d.style.setProperty("--beat-cols",pb);d.style.setProperty("--page-cols",pb*Math.min(2,Math.max(1,(S.sig==="2/4"?2:(S.sig==="3/4"||S.sig==="6/8")?3:4)-FOCUS_P*2)));
   const mh=document.createElement("div");mh.className="mhead";
   const mTitle=document.createElement("b");mTitle.className="mtitle";mTitle.title="눌러서 집중 편집";mTitle.textContent=(m+1)+"마디"+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");mTitle.onclick=()=>openFocus(m);
   mh.append(mTitle,measureEndIcons(m));
   d.appendChild(mh);
   const c=document.createElement("div");c.className="cnt";
-  for(let i=0;i<Rlim;i++){const s=document.createElement("span");const q=i%pb;s.textContent=q==0?(i/pb+1):(q===pb/2?"&":(R>=16&&q===pb/4?"e":R>=16&&q===pb*3/4?"a":""));if(q==0&&i>0)s.classList.add("b");else if(i>0)s.classList.add("q");if(q==0){s.title="눌러서 연음 편집";s.onclick=()=>{if(canEdit)openTupletPopup(m,i/pb)}}c.appendChild(s)}
+  for(let i=0;i<Rlim;i++){const s=document.createElement("span");const q=i%pb,bt=Math.floor(i/pb);s.textContent=q==0?(bt+1):(q===pb/2?"&":(R>=16&&q===pb/4?"e":R>=16&&q===pb*3/4?"a":""));if(q==0)s.classList.add("b");else if(i>0)s.classList.add("q");if(m===FOCUS_M&&bt===FOCUS_B)s.classList.add("beat-cur");if(m===FOCUS_M&&bt>=FOCUS_P*2&&bt<FOCUS_P*2+2)s.classList.add("page-cur");if(q==0){s.classList.add("beat-num");s.title=m===FOCUS_M&&FOCUS_B<0?"눌러서 박자 집중 편집":"눌러서 연음 편집";s.onclick=()=>{if(!canEdit)return;if(m===FOCUS_M&&FOCUS_B<0)openBeat(bt);else openTupletPopup(m,bt)}}c.appendChild(s)}
   d.appendChild(c);
   GRID_LANES.forEach(l=>{
    const diddles=diddlePairs(l.id);
@@ -1074,7 +1121,7 @@ function render(){
     const idx=m*STEPS+i*(STEPS/R),b=document.createElement("button");
     const state=l.id==="hh"?(S.g.hh[idx]?"hh":S.g.oh[idx]?"oh":S.g.hf[idx]?"hf":""):l.id==="rd"?(S.g.rd[idx]?"rd":S.g.rb[idx]?"rb":""):l.id;
     const v=state?S.g[state][idx]||0:0;
-    b.className="cell"+(i%pb==0&&i>0?" b":i>0?" q":"")+(l.x?" x":"")+(state==="oh"?" on oh":"")+(state==="hf"?" on foot":"")+(state==="rb"?" on bell":"")+(l.id=="cr"?" cr":l.id=="rd"?" rd":l.id=="hh"?" hh":l.id=="t1"?" t1":l.id=="t2"?" t2":l.id=="ft"?" ft":l.id=="sn"?" sn":l.id=="kd"?" kd":"")+(l.id=="kd"||l.id=="sn"?" acc":"")+(v?" on":"")+(l.id=="sn"&&v===2?" side":"")+(isFlamNote(state||l.id,v)?" flam":"")+(isDragNote(state||l.id,v)?" drag":"")+(isRuffNote(state||l.id,v)?" ruff":"")+(isBuzzNote(state||l.id,v)?" buzz":"")+(isGhostNote(state,v)?" ghost":"")+(isAccentNote(state,v)?" accent":"");
+    b.className="cell"+(m===FOCUS_M&&Math.floor(i/pb)===FOCUS_B?" beat-cur":"")+(m===FOCUS_M&&Math.floor(i/pb)>=FOCUS_P*2&&Math.floor(i/pb)<FOCUS_P*2+2?" page-cur":"")+(i%pb==0&&i>0?" b":i>0?" q":"")+(l.x?" x":"")+(state==="oh"?" on oh":"")+(state==="hf"?" on foot":"")+(state==="rb"?" on bell":"")+(l.id=="cr"?" cr":l.id=="rd"?" rd":l.id=="hh"?" hh":l.id=="t1"?" t1":l.id=="t2"?" t2":l.id=="ft"?" ft":l.id=="sn"?" sn":l.id=="kd"?" kd":"")+(l.id=="kd"||l.id=="sn"?" acc":"")+(v?" on":"")+(l.id=="sn"&&v===2?" side":"")+(isFlamNote(state||l.id,v)?" flam":"")+(isDragNote(state||l.id,v)?" drag":"")+(isRuffNote(state||l.id,v)?" ruff":"")+(isBuzzNote(state||l.id,v)?" buzz":"")+(isGhostNote(state,v)?" ghost":"")+(isAccentNote(state,v)?" accent":"");
     syncGhostBrackets(b,isGhostNote(state,v));
     b.dataset.l=l.id;b.dataset.i=idx;
     const tup=(S.tuplets||[]).find(t=>t.m===m&&t.lane===l.id&&Math.floor((idx%STEPS)/BPB)===t.beat);
@@ -1283,7 +1330,7 @@ function stopPlaybackOnly(){
  if(playing){playing=false;clearInterval(timer);timer=null;LAST_SCROLL_ROW=null;mark(-1);$("play").textContent="▶ 시작";trStatus();if(TR.run){TR.run=false;TR.halt=false;S.bpm=TR.base;$("bpm").value=S.bpm;trStatus();score()}}
 }
 function enterPlayMode(mText){
- if(FOCUS_M>=0){FOCUS_M=-1;syncFocusUI()}
+ if(FOCUS_M>=0){FOCUS_M=-1;FOCUS_B=-1;FOCUS_P=0;syncFocusUI()}
  playMode=true;canEdit=false;
  applyEditState();
  score();
@@ -1420,7 +1467,8 @@ function renderSingleMeasureSVG(mIdx,opt){
  const includeHeader=Boolean(opt&&opt.includeHeader);
  const steps=S.sig==="2/4"?16:S.sig==="4/4"?STEPS:24,kq=STEPS/S.res,H=4,pad=Math.max(58,(mIdx==0?56:20)+measureGraceLead(mIdx)-6),sw=416/steps,W=pad+steps*sw+26,showTitle=false,HT=152,y0=92;
  const beatY=showTitle?50:16;
- let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+HT+'" width="'+W+'" height="'+HT+'" font-family="Noto Sans KR,sans-serif" data-help="악보의 음표 자리를 눌러 음표를 입력하거나 R/L 운지를 편집합니다."><rect width="100%" height="100%" fill="#fff"/><g stroke="#000" fill="#000" stroke-width="1">';
+ const beatCrop=(typeof FOCUS_B!=="undefined"&&FOCUS_B>=0&&mIdx===FOCUS_M)?{x:Math.max(0,pad+FOCUS_B*BPB*sw-14),w:BPB*sw+6}:(typeof FOCUS_M!=="undefined"&&FOCUS_M>=0&&mIdx===FOCUS_M)?{x:FOCUS_P===0?0:Math.max(0,pad+FOCUS_P*2*BPB*sw-14),w:(FOCUS_P===0?pad:14)+Math.min(2,focusBeats()-FOCUS_P*2)*BPB*sw+14}:null;
+ let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(beatCrop?beatCrop.x+' 0 '+beatCrop.w+' '+HT:'0 0 '+W+' '+HT)+'" width="'+(beatCrop?beatCrop.w:W)+'" height="'+HT+'" preserveAspectRatio="xMinYMin meet" font-family="Noto Sans KR,sans-serif" data-help="악보의 음표 자리를 눌러 음표를 입력하거나 R/L 운지를 편집합니다."><rect width="100%" height="100%" fill="#fff"/><g stroke="#000" fill="#000" stroke-width="1">';
  if(includeHeader){
   if(showTitle)o+='<text x="'+W/2+'" y="26" text-anchor="middle" font-size="18" font-weight="700" stroke="none">'+esc(S.title)+'</text>';
   o+='<text x="0" y="'+beatY+'" font-size="10.8" stroke="none">B/M '+S.bpm+'</text>';
@@ -1472,7 +1520,8 @@ it.forEach(a=>{if(a.accent)s+='<text x="'+(sx(a)+6)+'" y="'+(by-7)+'" text-ancho
  for(let t=0;t<steps;t++){const i=mIdx*STEPS+t,hs=[];o+='<rect class="ph" data-i="'+i+'" x="'+(X(t)-sw/2)+'" y="'+(y0-38)+'" width="'+sw+'" height="98" fill="#f3c14a" opacity="0" stroke="none"/>';
   if(t%kq==0){
    const q=t%BPB,lbl=q==0?(Math.floor(t/BPB)+1):(q===4?"&amp;":S.res>=16&&q===2?"e":S.res>=16&&q===6?"a":"");
-   o+='<text class="beat-count" x="'+X(t)+'" y="'+beatY+'" text-anchor="middle" font-size="12" font-weight="'+(q==0?"700":"400")+'" fill="'+(q==0?"#1c2b3a":"#6a7a89")+'" stroke="none">'+lbl+'</text>';
+   o+='<text class="beat-count"'+(q==0?' data-beat="'+Math.floor(t/BPB)+'"':"")+' x="'+X(t)+'" y="'+beatY+'" text-anchor="middle" font-size="12" font-weight="'+(q==0?"700":"400")+'" fill="'+(q==0?"#1c2b3a":"#6a7a89")+'" stroke="none">'+lbl+'</text>';
+   if(q==0)o+='<rect class="beat-hit" data-beat="'+Math.floor(t/BPB)+'" x="'+(X(t)-sw/2)+'" y="0" width="'+(BPB*sw)+'" height="30" fill="#fff" opacity="0" stroke="none"/>';
    o+='<rect class="cl" data-i="'+i+'" x="'+(X(t)-sw/2)+'" y="'+(y0-38)+'" width="'+(kq*sw)+'" height="98" fill="#fff" opacity="0" stroke="none"/>';
    if(t>0){const bt=t%BPB==0,bx=X(t)-kq*sw/2,ln=(xx,c,w,da,cls,yy1,yy2)=>'<line class="'+(cls||'')+'" x1="'+xx+'" y1="'+(yy1==null?y0-18:yy1)+'" x2="'+xx+'" y2="'+(yy2==null?y0+44:yy2)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+da+'"/>';if(bt){o+=beatGraceLead(mIdx,t)>kq*sw/2?ln(bx,'#334155',2.4,'2 4','beat-line',y0-18,y0-6)+ln(bx,'#334155',2.4,'2 4','beat-line',y0+38,y0+44):ln(bx,'#334155',2.4,'2 4','beat-line')}else if(!hideSub)o+=ln(bx,'#aab6c2',.8,'2 3','sub-line')}
   }
@@ -1764,6 +1813,8 @@ document.addEventListener("pointerup",()=>{clearTimeout(scoreHoldTimer);scoreHol
 document.addEventListener("pointercancel",()=>{clearTimeout(scoreHoldTimer);scoreHoldTimer=null;suppressScoreClick=false},true);
 $("score").addEventListener("click",e=>{
  if(suppressScoreClick){e.preventDefault();e.stopImmediatePropagation();suppressScoreClick=false;return}
+ const beatHit=e.target.closest("[data-beat]");
+ if(beatHit&&FOCUS_M>=0&&FOCUS_B<0&&e.target.closest(".msheet.focus-measure")){openBeat(+beatHit.dataset.beat);return}
  const mbtn=e.target.closest(".mhead button");
  if(mbtn){
   if(!canEdit||mbtn.disabled)return;
@@ -1778,7 +1829,7 @@ $("score").addEventListener("click",e=>{
 
 $("focus-prev").onclick=()=>focusStep(-1);
 $("focus-next").onclick=()=>focusStep(1);
-$("focus-close").onclick=()=>{closeFocus();msg("집중 편집을 닫았습니다.")};
+$("focus-close").onclick=()=>{if(FOCUS_B>=0)closeBeat();else{closeFocus();msg("집중 편집을 닫았습니다.")}};
 $("focus-mode").onclick=()=>{MODE=MODE==="grid"?"score":"grid";applyMode();render();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}};
 function scoreHitInfo(e){
  const msheet=e.target.closest(".msheet");const sv=msheet?msheet.querySelector("svg"):null;if(!sv)return null;
