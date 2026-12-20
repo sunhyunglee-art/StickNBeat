@@ -534,6 +534,7 @@ body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 .cell.q{border-left:1px dashed #5b6b7a!important}
 .group-row3{display:grid!important;grid-template-columns:1fr 1.45fr 1fr 1fr!important;gap:8px!important;width:100%!important}.group-row3 button{width:100%!important;min-width:0!important;box-sizing:border-box!important}
 .title-bar input,.title-bar select{height:38px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;padding:0 10px}
+#share-link-wrap[hidden],#library-share-link-wrap[hidden]{display:none!important}
 @media print{.menu{display:none}}
 /* 메뉴 5개: 휴대폰 하단 메뉴 글자 축소, 악보·목록 패널 너비 */
 #sub-score .edit-group,#sub-list .edit-group,#sub-rhythm .edit-group{flex:1 1 100%;width:100%;min-width:0}
@@ -613,13 +614,16 @@ body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 <div class="sub" id="sub-score" hidden=""><button type="button" class="panel-close" aria-label="메뉴 닫기">닫기</button><section class="edit-group edit-only">
 
 <label id="savel" data-help="HTML 악보는 다시 불러와 편집할 수 있고, PDF는 인쇄·공유용이라 불러올 수 없습니다.">저장 방식<select id="savem"><option value="html">HTML</option><option value="pdf">PDF</option></select></label>
-<div class="group-row"><button id="saveb" data-help="선택한 형식으로 악보를 저장합니다. 수정할 악보는 HTML 악보로 저장하세요.">저장</button><button type="button" id="import-html-btn" data-help="저장한 HTML 악보(.html, .htm)를 불러와 편집합니다. PDF는 불러올 수 없습니다.">읽기</button></div>
+<div class="group-row" style="grid-template-columns:1fr 1fr 1.35fr"><button id="saveb" data-help="선택한 형식으로 악보를 저장합니다. 수정할 악보는 HTML 악보로 저장하세요.">저장</button><button type="button" id="import-html-btn" data-help="저장한 HTML 악보(.html, .htm)를 불러와 편집합니다. PDF는 불러올 수 없습니다.">읽기</button><button type="button" id="share-link-btn" data-help="지금 악보 하나를 링크로 만들어 복사합니다. 목록은 포함되지 않습니다.">공유</button></div>
+<label id="share-link-wrap" hidden="">공유 링크<input type="text" id="share-link" readonly="" aria-label="공유 링크"></label>
 <input type="file" id="import-html-file" accept=".html,.htm,text/html" hidden="">
 <button id="htmlb" hidden="">HTML 저장</button><button id="pdfb" hidden="">PDF 저장</button>
 </section></div>
 <div class="sub" id="sub-list" hidden=""><button type="button" class="panel-close" aria-label="메뉴 닫기">닫기</button><section class="edit-group edit-only">
 <label>악보목록<div class="library-list" id="library-list"></div></label>
 <div class="group-row3"><button type="button" id="library-save">추가</button><button type="button" id="library-del">삭제</button><button type="button" id="library-import-btn">읽기</button><button type="button" id="library-export">백업</button></div>
+<button type="button" id="library-share-link-btn" data-help="목록 전체를 링크로 만들어 복사합니다. 받은 사람이 열면 자기 목록에 합쳐집니다.">공유</button>
+<label id="library-share-link-wrap" hidden="">공유 링크<input type="text" id="library-share-link" readonly="" aria-label="목록 공유 링크"></label>
 <label>백업 이름<input type="text" id="library-backup-name" placeholder="예: 내 악보목록" aria-label="백업 이름"></label>
 <input type="file" id="library-import-file" accept=".json,application/json" hidden="">
 </section></div>
@@ -631,7 +635,7 @@ body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 <div class="title-bar"><label style="display:contents" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label><label class="mode-pick" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다. 어느 메뉴에서든 바꿀 수 있습니다.">편집 방식<select id="mode"><option value="score">악보</option><option value="grid" selected="">격자</option></select></label></div>
 <div class="edit-only" id="tuplet-editor"></div><div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 2.4</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 2.7</span></h2>
 <p>휴대폰에서는 메뉴(재생·편집·악보·목록·학습·도움말)가 화면 맨 아래에 있고, 각 하부메뉴도 하단 메뉴 바로 위에 표시됩니다.</p>
 <p>하부메뉴는 우측 상단의 닫기를 눌러 닫습니다. 악보가 가려지면 스크롤해서 볼 수 있습니다.</p>
 <p>휴대폰을 가로로 눕히면 메뉴 없이 악보만 크게 보입니다. 재생 모드에서 가로로 눕히면 화면을 터치해 재생을 시작하고, 다시 터치하면 정지됩니다.</p>
@@ -686,6 +690,7 @@ body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 <li><b>저장 방식</b>: HTML 또는 PDF를 고릅니다.</li>
 <li><b>저장</b>: 고른 방식으로 악보를 파일로 저장합니다. HTML 악보는 다시 불러와 이어서 편집할 수 있습니다. PDF는 인쇄·공유용이라 불러와 수정할 수 없으니, 나중에 고칠 악보는 HTML로 저장하세요.</li>
 <li><b>읽기</b>: 저장한 HTML 악보(.html, .htm)를 불러와 이어서 편집합니다.</li>
+<li><b>공유</b>: 지금 열린 악보 하나를 링크로 만들어 복사합니다. 카톡 등으로 보내면 받은 사람이 링크를 열어 바로 보고 재생·편집할 수 있습니다. 악보 목록은 포함되지 않으며, 받은 사람이 보관하려면 자기 목록에 추가해야 합니다. 30마디를 넘으면 링크가 길어 잘릴 수 있어 경고창이 뜹니다.</li>
 </ol>
 <h3>4. 목록</h3>
 <p>내 악보들을 악보이름으로 목록에 모아 두고,백업으로 핸드폰 또는 PC에 백업이름으로 저장, 읽기로 불러오는 메뉴입니다.</p>
@@ -694,6 +699,7 @@ body.mode-help .title-bar,body.mode-play .title-bar{display:none!important}
 <li><b>추가</b>: 마디 편집창 위의 악보 이름으로 지금 악보를 목록에 넣습니다. 같은 이름이 있으면 덮어쓸지 묻습니다.</li>
 <li><b>삭제</b>: 고른 악보를 지웁니다. 누르면 상태창에 악보 이름이 표시되고, 삭제 확인을 한 번 더 눌러야 지워집니다.</li>
 <li><b>백업 / 읽기</b>: 백업 이름을 정하고 백업을 누르면 목록 전체가 파일로 저장됩니다. 읽기로 그 파일을 다시 넣으면 목록이 되살아납니다.</li>
+<li><b>공유</b>: 목록 전체를 링크로 만들어 복사합니다. 카톡 등으로 보내면 받은 사람이 링크를 열 때 자기 목록에 합쳐집니다. 같은 이름의 악보는 덮어쓰지 않고 번호를 붙여 넣으며, 이미 있는 악보는 건너뜁니다. 전체 30마디를 넘으면 링크가 길어 잘릴 수 있어 경고창이 뜨니, 악보가 많으면 백업 파일을 권합니다.</li>
 <li>목록은 각 사용자의 브라우저 안에 저장됩니다. 브라우저를 꺼도 남아 있지만, 기기나 브라우저를 바꾸면 보이지 않습니다. 맥 사파리에서는 백업이 다운로드 폴더에 저장되고, 아이폰에서는 공유 화면에서 파일에 저장을 눌러 폴더를 고릅니다.</li>
 </ol>
 <h3>5. 학습</h3>
@@ -2328,6 +2334,153 @@ const LIBRARY_KEY="drumScoreLibraryV1";
 function libraryRead(){try{const a=JSON.parse(localStorage.getItem(LIBRARY_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function libraryWrite(a){try{localStorage.setItem(LIBRARY_KEY,JSON.stringify(a));return true}catch(e){msg("악보 목록을 저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.");return false}}
 function scoreSnapshot(){sync();rebuildStickings();const rg=rng();return{title:S.title,bpm:TR.run?TR.base:S.bpm,tr:{on:TR.on,from:TR.from,to:TR.to,step:TR.step,reps:TR.reps,end:TR.end,click:TR.click,cin:TR.cin},m:S.m,res:S.res,steps:32,feel:S.feel||0,tuplets:JSON.parse(JSON.stringify(S.tuplets||[])),memos:(S.memos||[]).slice(),sig:S.sig||"4/4",g:JSON.parse(JSON.stringify(S.g)),dur:JSON.parse(JSON.stringify(ensureDur())),ls:rg[0],le:LE?rg[1]:0,rep:REP.slice(),playView:4,displayLines:playView,stickMeasures:STICK_MEASURES.slice(),stickHands:JSON.parse(JSON.stringify(STICK_HANDS)),lastSelected:LAST_SELECTED.slice()}}
+
+/* share-codec-start */
+function shareCompressBytes(bytes){
+ const out=[],dict=new Map();let flagPos=-1,flagBit=0;
+ const keyAt=i=>(bytes[i]<<16)|(bytes[i+1]<<8)|bytes[i+2];
+ const addPos=i=>{if(i+2>=bytes.length)return;const k=keyAt(i);let a=dict.get(k);if(!a){a=[];dict.set(k,a)}a.push(i);if(a.length>64)a.shift()};
+ const beginToken=isMatch=>{if(flagBit===0){flagPos=out.length;out.push(0)}if(isMatch)out[flagPos]|=(1<<flagBit);flagBit=(flagBit+1)%8};
+ for(let i=0;i<bytes.length;){
+  let bestLen=0,bestOff=0;
+  if(i+2<bytes.length){
+   const cand=dict.get(keyAt(i))||[];
+   for(let ci=cand.length-1;ci>=0&&ci>=cand.length-32;ci--){
+    const pos=cand[ci],off=i-pos;if(off<=0||off>4095)continue;
+    let len=0;while(len<18&&i+len<bytes.length&&bytes[pos+len]===bytes[i+len])len++;
+    if(len>=3&&len>bestLen){bestLen=len;bestOff=off;if(len===18)break}
+   }
+  }
+  if(bestLen>=3){
+   beginToken(true);const off=bestOff-1;out.push(off>>4,((off&15)<<4)|(bestLen-3));
+   for(let j=0;j<bestLen;j++)addPos(i+j);
+   i+=bestLen;
+  }else{
+   beginToken(false);out.push(bytes[i]);addPos(i);i++;
+  }
+ }
+ return new Uint8Array(out);
+}
+function shareDecompressBytes(bytes){
+ const out=[];let i=0;
+ while(i<bytes.length){
+  const flags=bytes[i++];
+  for(let bit=0;bit<8&&i<bytes.length;bit++){
+   if(flags&(1<<bit)){
+    if(i+1>=bytes.length)throw new Error("공유 링크가 올바르지 않습니다.");
+    const off=(((bytes[i]<<4)|(bytes[i+1]>>4))+1),len=(bytes[i+1]&15)+3;i+=2;
+    if(off>out.length)throw new Error("공유 링크가 올바르지 않습니다.");
+    for(let j=0;j<len;j++){out.push(out[out.length-off]);if(out.length>2000000)throw new Error("공유 악보가 너무 큽니다.")}
+   }else out.push(bytes[i++]);
+  }
+ }
+ return new Uint8Array(out);
+}
+function shareBytesToBase64Url(bytes){
+ let bin="";for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+ return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function shareBase64UrlToBytes(text){
+ const b64=text.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-text.length%4)%4),bin=atob(b64),bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ return bytes;
+}
+function shareEncodeData(data){return "z"+shareBytesToBase64Url(shareCompressBytes(new TextEncoder().encode(JSON.stringify(data))))}
+function shareDecodeRaw(text){
+ if(!text||text[0]!=="z")throw new Error("공유 링크가 올바르지 않습니다.");
+ const data=JSON.parse(new TextDecoder().decode(shareDecompressBytes(shareBase64UrlToBytes(text.slice(1)))));
+ if(!data||typeof data!=="object")throw new Error("공유 링크가 올바르지 않습니다.");
+ return data;
+}
+function shareDecodeData(text){
+ const data=shareDecodeRaw(text);
+ if(!data.g||typeof data.g!=="object")throw new Error("공유 링크에서 악보를 찾을 수 없습니다.");
+ return data;
+}
+/* share-codec-end */
+function shareScoreUrl(data){return location.href.split("#")[0]+"#s="+shareEncodeData(data||scoreSnapshot())}
+function confirmLongShare(measures){return measures<=30||confirm("총 "+measures+"마디로 30마디를 넘었습니다.\n링크가 길어 잘릴 수 있습니다. 백업 파일을 권합니다. 그래도 복사할까요?")}
+async function copyShareUrl(url,wrapId,inputId,successMsg){
+ const wrap=$(wrapId),input=$(inputId);
+ if(wrap&&input){input.value=url;wrap.hidden=true}
+ try{history.replaceState(null,"",url)}catch(e){}
+ let copied=false;
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);copied=true}}catch(e){}
+ if(!copied){
+  try{
+   const ta=document.createElement("textarea");ta.value=url;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,url.length);copied=document.execCommand("copy");ta.remove();
+  }catch(e){}
+ }
+ if(copied)msg(successMsg);
+ else{
+  if(wrap&&input){wrap.hidden=false;input.focus();input.select();input.setSelectionRange(0,url.length)}
+  msg("자동 복사가 안 됐습니다. 아래 공유 링크를 길게 눌러 복사하세요.");
+ }
+}
+async function copyShareLink(){
+ const data=scoreSnapshot(),measures=Math.max(1,parseInt(data.m,10)||1);
+ if(!confirmLongShare(measures)){msg("공유를 취소했습니다.");return}
+ let url;
+ try{url=shareScoreUrl(data)}catch(e){msg("공유 링크를 만들지 못했습니다: "+(e&&(e.message||e)));return}
+ await copyShareUrl(url,"share-link-wrap","share-link","악보 링크를 복사했습니다. 카톡 등에 붙여넣어 보내세요. 목록은 포함되지 않습니다.");
+}
+function libraryShareItems(){return libraryRead().filter(x=>x&&x.data&&typeof x.data==="object"&&x.data.g&&typeof x.data.g==="object")}
+async function copyLibraryShareLink(){
+ const items=libraryShareItems();
+ if(!items.length){msg("공유할 악보가 없습니다. 먼저 악보 목록에 추가하세요.");return}
+ const measures=items.reduce((sum,x)=>sum+Math.max(1,parseInt(x.data.m,10)||1),0);
+ if(!confirmLongShare(measures)){msg("공유를 취소했습니다.");return}
+ let url;
+ try{url=location.href.split("#")[0]+"#l="+shareEncodeData({type:"drumScoreLibraryShare",version:1,items:items.map(x=>({favorite:!!x.favorite,updatedAt:x.updatedAt||Date.now(),data:x.data}))})}catch(e){msg("공유 링크를 만들지 못했습니다: "+(e&&(e.message||e)));return}
+ await copyShareUrl(url,"library-share-link-wrap","library-share-link","목록 링크를 복사했습니다. 카톡 등에 붙여넣어 보내세요. 받은 사람이 열면 자기 목록에 합쳐집니다.");
+}
+function loadSharedScoreFromHash(){
+ const m=/(?:^#|&)s=([^&]+)/.exec(location.hash||"");if(!m)return false;
+ try{
+  const data=shareDecodeData(decodeURIComponent(m[1]));
+  loadSavedHtmlScore(data);
+  msg("공유 링크의 ‘"+(data.title||"새악보")+"’ 악보를 불러왔습니다. 목록에는 아직 추가되지 않았습니다.");
+  return true;
+ }catch(e){msg("공유 링크를 불러오지 못했습니다. 링크가 잘렸는지 확인해 주세요.");return false}
+}
+function loadSharedLibraryFromHash(){
+ const m=/(?:^#|&)l=([^&]+)/.exec(location.hash||"");if(!m)return false;
+ try{
+  const payload=shareDecodeRaw(decodeURIComponent(m[1]));
+  const incoming=Array.isArray(payload)?payload:(Array.isArray(payload.items)?payload.items:[]);
+  if(!incoming.length)throw new Error("empty");
+  const a=libraryRead(),ids=new Set(a.map(x=>x.id));
+  const signature=data=>{const c=Object.assign({},data);delete c.title;return JSON.stringify(c)};
+  let added=0,skipped=0,renamed=0;
+  for(const x of incoming){
+   if(!x||!x.data||typeof x.data!=="object"||!x.data.g||typeof x.data.g!=="object"){skipped++;continue}
+   const data=JSON.parse(JSON.stringify(x.data));
+   const base=String(data.title||"제목 없음").trim()||"제목 없음";
+   const sig=signature(data);
+   const titleRe=new RegExp("^"+base.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+" \\(\\d+\\)$");
+   const duplicate=a.some(v=>v&&v.data&&signature(v.data)===sig&&(String(v.data.title||"제목 없음")===base||titleRe.test(String(v.data.title||""))));
+   if(duplicate){skipped++;continue}
+   const titles=new Set(a.map(v=>String(v.data&&v.data.title||"")));
+   let title=base,n=2;
+   while(titles.has(title)){title=base+" ("+n+")";n++}
+   if(title!==base)renamed++;
+   data.title=title;
+   let id=Date.now()+"-"+Math.random().toString(36).slice(2,8);
+   while(ids.has(id))id=Date.now()+"-"+Math.random().toString(36).slice(2,8);
+   ids.add(id);
+   a.push({id,favorite:!!x.favorite,updatedAt:x.updatedAt||Date.now(),data});
+   added++;
+  }
+  if(added&&!libraryWrite(a))return false;
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  libraryRender();
+  if(added)msg("공유 링크의 악보 "+added+"개를 목록에 추가했습니다."+(renamed?" 같은 이름 "+renamed+"개는 번호를 붙였습니다.":"")+(skipped?" 이미 있는 악보 "+skipped+"개는 건너뛰었습니다.":""));
+  else msg("공유 링크의 악보가 이미 목록에 있어 새로 추가하지 않았습니다.");
+  return true;
+ }catch(e){msg("공유 링크를 불러오지 못했습니다. 링크가 잘렸는지 확인해 주세요.");return false}
+}
+if($("share-link-btn"))$("share-link-btn").onclick=copyShareLink;
+if($("library-share-link-btn"))$("library-share-link-btn").onclick=copyLibraryShareLink;
 function libraryFit(){const box=$("library-list");if(!box)return;const rows=box.querySelectorAll(".library-item");if(rows.length<3){box.style.maxHeight="";return}if(!rows[0].offsetHeight||!rows[1].offsetHeight)return;box.style.maxHeight=(rows[0].offsetHeight+rows[1].offsetHeight+14)+"px"}
 window.addEventListener("resize",libraryFit);
 function libraryRender(){
@@ -2395,5 +2548,6 @@ libraryRender();
   msg("화면 표시 오류: "+(err2&&(err2.message||err2)));
  }
 })();
-
+loadSharedScoreFromHash();loadSharedLibraryFromHash();
+window.addEventListener("hashchange",()=>{loadSharedScoreFromHash();loadSharedLibraryFromHash()});
 </script></body></html>
