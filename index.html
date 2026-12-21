@@ -720,6 +720,57 @@ body:not(.focus-open) .sheet.res32 .cell,body:not(.focus-open) .sheet.res32 .cnt
 @media(min-width:761px){body:not(.focus-open) .sheet .cell{height:clamp(30px,calc((100dvh - 430px)/8),76px)!important}}
 @media (max-width:760px) and (min-height:501px){body:not(.focus-open) .sheet .cell{height:clamp(24px,calc((100dvh - 470px)/8),36px)!important}}
 @media (pointer:coarse) and (max-height:500px){body:not(.focus-open) .sheet .cell{height:clamp(21px,calc((100dvh - 130px)/8),48px)!important}}
+/* V2.8: 반복 마디 선택을 재생 메뉴로 이동 */
+.rep-pick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rep-pick-label{font-size:.8rem;font-weight:700;color:var(--mute)}
+#rep-btns{display:inline-flex;gap:4px;flex-wrap:wrap}
+#rep-btns button,#rep-clear{min-height:34px;min-width:38px;padding:4px 8px;font-weight:700;border-radius:8px}
+#rep-btns button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.rep-pick select{height:40px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;padding:0 8px}
+.rep-pick{flex-direction:column;align-items:flex-start;gap:4px;margin-top:0}
+.rep-pick-label{color:#14509e;font-size:.75rem}
+.rep-controls{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rep-controls button{min-height:40px}
+/* V3.8: 재생에서 마디 부분만 스크롤 */
+body.mode-play{height:100vh;height:100dvh;overflow:hidden}
+body.mode-play main{display:flex;flex-direction:column;height:100vh;height:100dvh;max-height:100dvh;overflow:hidden}
+body.mode-play .menu{flex:none}
+body.mode-play #tempo{flex:none;max-height:none;overflow:visible}
+@media (max-width:760px){body.mode-play #tempo{max-height:62vh;overflow-y:auto}}
+body.mode-play #msg{flex:none;min-height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center}
+body.mode-play .score-panel{flex:0 0 auto;min-height:0;max-height:calc(100dvh - 240px);overflow-y:auto!important;overflow-x:hidden;touch-action:pan-y;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;margin-bottom:0!important}
+@media (min-width:761px){body.mode-play .score-panel{max-height:calc(100dvh - 300px)}}
+@media print{body.mode-play{height:auto;overflow:visible}body.mode-play main{display:block;height:auto;max-height:none;overflow:visible}body.mode-play .score-panel{overflow:visible}}
+/* V4.1: 하부메뉴가 화면 너비에 맞춰 펼쳐짐 */
+@media (min-width:761px){
+ #tempo,.sub{justify-content:space-between;column-gap:clamp(10px,2vw,36px)}
+ #tempo .tr-more,#tempo .tr-status{flex:1 1 100%}
+ #tempo>*:not(.panel-close):not(.tr-more):not(.tr-status),.sub>*:not(.panel-close){flex:1 1 0;min-width:0}
+ #tempo label select,#tempo label input:not([type=checkbox]),.sub label select,.sub label input:not([type=checkbox]){width:100%}
+ .rep-controls{width:100%}
+ .rep-controls select{flex:1 1 0;min-width:0}
+ .rep-controls button{flex:1 1 0}
+ .tr-fields{justify-content:space-between;column-gap:clamp(10px,2vw,36px);flex-wrap:nowrap}
+ .tr-fields>*{flex:1 1 0;min-width:0}
+ .tr-fields input[type=number],.tr-fields select{width:100%}
+}
+.tr-chk-pair{display:inline-flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.tr-chk-pair .tr-chk{white-space:nowrap}
+/* V4.4: 마디가 한 화면에 들어가면 스크롤바 없음 */
+body.mode-play .score-panel{box-sizing:border-box}
+body.mode-play #score .msheet{padding-top:0;padding-bottom:0;line-height:0}
+body.mode-play #score .msheet svg{display:block}
+body.mode-play .score-panel.no-scroll{overflow-y:hidden!important}
+/* V6.5: 집중 편집 기본 전체 박자 표시 */
+body.focus-open.focus-full:not(.beat-open) .sheet.focus-measure .cell,body.focus-open.focus-full:not(.beat-open) .sheet.focus-measure .cell.page-cur{display:grid!important;width:calc((100vw - 104px)/var(--focus-cols,16))!important}
+body.focus-open.focus-full:not(.beat-open) .sheet.focus-measure .cnt span,body.focus-open.focus-full:not(.beat-open) .sheet.focus-measure .cnt span.page-cur{display:block!important;width:calc((100vw - 104px)/var(--focus-cols,16))!important}
+/* V6.0: 휴대폰 가로 편집은 메뉴 없이 1마디만 */
+@media (pointer:coarse) and (max-height:500px){
+ body.mode-edit .menu,body.mode-edit .sub,body.mode-edit #tempo,body.mode-edit .title-bar,body.mode-edit #msg{display:none!important}
+ body.mode-edit main{padding:6px!important}
+ body.mode-edit #sheet,body.mode-edit .score-panel{overflow:hidden!important}
+ body.mode-edit #sheet,body.mode-edit .score-panel{margin-top:0!important}
+}
 </style><body class="hide-sub mode-play">
 <main>
 
@@ -736,24 +787,24 @@ body:not(.focus-open) .sheet.res32 .cell,body:not(.focus-open) .sheet.res32 .cnt
 <button id="play" data-help="재생을 시작하거나 멈춥니다.">▶ 시작</button>
 <div class="bpm-box">
 <button type="button" class="bpm-step" id="bpm-dn" aria-label="템포 내리기" data-help="템포를 1 내립니다. 누르고 있으면 계속 내려갑니다.">−</button>
-<label class="edit-only play-keep play-mode-ctrl" data-help="BPM을 조절합니다.">BPM<input type="number" id="bpm" min="40" max="240" value="100" inputmode="numeric"></label>
+<label class="edit-only play-keep play-mode-ctrl" data-help="템포(BPM)를 조절합니다.">템포<input type="number" id="bpm" min="40" max="240" value="100" inputmode="numeric"></label>
 <button type="button" class="bpm-step" id="bpm-up" aria-label="템포 올리기" data-help="템포를 1 올립니다. 누르고 있으면 계속 올라갑니다.">＋</button>
 </div>
 </div>
 <div class="tr-row">
-<label class="edit-only play-keep play-mode-ctrl" data-help="표시방식을 선택합니다. 한 줄에 들어갈 마디 수는 화면 너비에 따라 자동으로 조절됩니다.">표시방식<select id="playview"><option value="1">1줄보기</option><option value="2">2줄보기</option></select></label>
-<label class="tr-chk" data-help="반복할 때마다 템포를 자동으로 올리는 연습을 설정합니다."><input type="checkbox" id="tr-on"> BPM 자동 상승</label>
+<label class="edit-only play-keep play-mode-ctrl" data-help="한 줄에 표시할 마디 수를 선택합니다. 마디 너비는 화면 너비에 맞춰 늘어납니다.">한줄 마디수<select id="playview"><option value="1">1마디</option><option value="2">2마디</option><option value="3">3마디</option><option value="4">4마디</option></select></label>
+<label class="tr-chk" data-help="반복할 때마다 템포를 자동으로 올리는 연습을 설정합니다."><input type="checkbox" id="tr-on"> 템포 자동 상승</label>
 </div>
+<div class="rep-pick" data-help="반복 재생할 마디 구간을 고릅니다. 전체를 누르면 전체 악보를 반복합니다."><span class="rep-pick-label">반복 구간</span><span class="rep-controls"><select id="rep-from" aria-label="반복 시작 마디"></select><span>~</span><select id="rep-to" aria-label="반복 끝 마디"></select><button type="button" id="rep-clear">전체</button></span></div>
 <details class="tr-more" id="tr-more" open="">
-<summary data-help="BPM 자동 상승의 시작·목표 템포와 상승 폭 설정을 펼치거나 접습니다.">자동 상승 설정값</summary>
+<summary data-help="템포 자동 상승의 시작·목표 템포와 상승 폭 설정을 펼치거나 접습니다.">자동 상승 설정값</summary>
 <div class="tr-fields" id="tr-fields" hidden="">
-<label data-help="템포 상승 연습의 시작 BPM입니다.">시작 BPM<input type="number" id="tr-from" min="40" max="240" value="60" inputmode="numeric"></label>
-<label data-help="템포 상승 연습의 목표 BPM입니다.">목표 BPM<input type="number" id="tr-to" min="40" max="240" value="100" inputmode="numeric"></label>
-<label data-help="템포를 올릴 때마다 증가하는 BPM 폭입니다.">올리는 폭(BPM)<input type="number" id="tr-step" min="1" max="40" value="5" inputmode="numeric"></label>
+<label data-help="템포 상승 연습의 시작 템포입니다.">시작 템포<input type="number" id="tr-from" min="40" max="240" value="60" inputmode="numeric"></label>
+<label data-help="템포 상승 연습의 목표 템포입니다.">목표 템포<input type="number" id="tr-to" min="40" max="240" value="100" inputmode="numeric"></label>
+<label data-help="템포를 올릴 때마다 증가하는 템포 폭입니다.">올리는 폭<input type="number" id="tr-step" min="1" max="40" value="5" inputmode="numeric"></label>
 <label data-help="몇 번 반복한 뒤 템포를 올릴지 정합니다.">몇 번 반복마다<input type="number" id="tr-reps" min="1" max="32" value="4" inputmode="numeric"></label>
 <label data-help="목표 템포에 도달한 뒤 계속 재생하거나 멈춥니다.">목표 도달 후<select id="tr-end"><option value="keep">목표 템포로 계속</option><option value="stop">자동 정지</option></select></label>
-<label class="tr-chk" data-help="템포 상승 연습 중 메트로놈 클릭음을 켜거나 끕니다."><input type="checkbox" id="tr-click" checked=""> 메트로놈 소리</label>
-<label class="tr-chk" data-help="재생 전에 박자표만큼 카운트인 합니다."><input type="checkbox" id="tr-cin" checked=""> 시작 전 카운트</label>
+<span class="tr-chk-pair"><label class="tr-chk" data-help="재생 전에 박자표만큼 카운트인 합니다."><input type="checkbox" id="tr-cin" checked=""> 시작 카운트</label></span>
 </div>
 </details>
 <p class="tr-status" id="tr-status"></p>
@@ -787,7 +838,7 @@ body:not(.focus-open) .sheet.res32 .cell,body:not(.focus-open) .sheet.res32 .cnt
 <div class="title-bar"><label style="display:contents" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label><label class="mode-pick" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다. 어느 메뉴에서든 바꿀 수 있습니다.">편집 방식<select id="mode"><option value="score">악보</option><option value="grid" selected="">격자</option></select></label><span class="undo-pick"><button type="button" class="undo-btn" data-help="직전 편집 상태로 되돌립니다. PC에서는 Ctrl+Z를 눌러도 됩니다." disabled>↩<span class="undo-txt"> 되돌리기</span></button><button type="button" class="redo-btn" data-help="되돌린 편집을 다시 적용합니다. PC에서는 Ctrl+Y를 눌러도 됩니다." disabled>↪<span class="undo-txt"> 다시하기</span></button></span></div>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V2.5</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V7.0</span></h2>
 <nav class="help-toc" aria-label="도움말 목차"><button type="button" onclick="showHelpSection('help-notation',this)">표시 기능</button><button type="button" onclick="showHelpSection('help-play',this)">재생</button><button type="button" onclick="showHelpSection('help-edit',this)">편집</button><button type="button" onclick="showHelpSection('help-score',this)">악보</button><button type="button" onclick="showHelpSection('help-list',this)">목록</button><button type="button" onclick="showHelpSection('help-learn',this)">학습</button></nav><button type="button" class="help-all" onclick="showHelpSection('all',this)">전체</button>
 <h3 id="help-notation">이 앱으로 표시할 수 있는 드럼 악보</h3>
 <p>격자 방식과 표준 악보 방식으로 같은 악보를 표시하고 편집할 수 있습니다.</p>
@@ -806,17 +857,17 @@ body:not(.focus-open) .sheet.res32 .cell,body:not(.focus-open) .sheet.res32 .cnt
 <p>만든 악보를 드럼 소리로 재생하며 속도를 조절하는 메뉴입니다.</p>
 <ol>
 <li><b>시작</b>: 연주를 시작하거나 멈춥니다. 재생 메뉴를 고르는 것만으로는 시작되지 않습니다.</li>
-<li><b>BPM</b>: 재생 속도를 정합니다. 숫자를 직접 입력하거나 − / ＋ 버튼으로 1씩 조절하며, 버튼을 누르고 있으면 계속 바뀝니다.</li>
-<li><b>표시방식</b>: 1줄보기 또는 2줄보기를 고릅니다. 한 줄에 표시되는 마디 수는 화면 너비에 따라 자동으로 조절됩니다.</li>
-<li><b>BPM 자동 상승</b>: 켜면 자동 상승 설정값이 나타납니다. 시작 BPM에서 목표 BPM까지, 정한 반복 횟수마다 정한 폭만큼 빨라집니다. 목표 도달 후 계속 재생할지 자동으로 멈출지 고를 수 있고, 메트로놈 소리와 시작 전 카운트도 켜거나 끌 수 있습니다. 카운트는 박자표만큼 셉니다.</li>
-<li>편집에서 마디의 <b>반복</b>을 선택하면 선택한 첫 마디부터 마지막 마디까지 반복 재생합니다. 반복 선택이 없으면 전체 악보를 반복합니다.</li>
+<li><b>템포</b>: 재생 속도를 정합니다. 숫자를 직접 입력하거나 − / ＋ 버튼으로 1씩 조절하며, 버튼을 누르고 있으면 계속 바뀝니다.</li>
+<li><b>한줄 마디수</b>: 한 줄에 표시할 마디 수를 1마디부터 4마디까지 고릅니다. 마디 너비는 화면 너비에 맞춰 늘어나고, 한 화면에 다 들어가지 않으면 스크롤해서 봅니다. 재생 중에는 지금 마디가 보이도록 자동으로 스크롤됩니다.</li>
+<li><b>템포 자동 상승</b>: 켜면 자동 상승 설정값이 나타납니다. 시작 템포에서 목표 템포까지, 정한 반복 횟수마다 정한 폭만큼 빨라집니다. 목표 도달 후 계속 재생할지 자동으로 멈출지 고를 수 있고, 시작 카운트도 켜거나 끌 수 있습니다. 카운트는 박자표만큼 셉니다.</li>
+<li><b>반복 구간</b>: 재생 화면에서 마디 번호를 누르면 반복 시작 마디가 되고, 끝 마디 번호를 한 번 더 누르면 그 구간을 반복합니다. 같은 마디를 두 번 누르면 그 마디만 반복합니다. 재생 메뉴의 반복 구간 선택으로도 정할 수 있고, 전체를 누르면 전체 악보를 반복하고 버튼이 해제로 바뀌며, 해제를 누르면 반복이 풀립니다. 반복 시작 마디는 빨간 |->, 끝 마디는 빨간 <-| 기호로 표시되고, 한 마디만 반복하면 두 기호가 함께 표시됩니다. 마디 번호를 길게 누르면 반복이 해제됩니다.</li>
 </ol>
 <h3 id="help-edit">2. 편집</h3>
 <p>악보에 음표를 찍고 마디를 다듬어 곡을 만드는 메뉴입니다.</p>
 <ol>
 <li><b>악보 이름·편집 방식</b>: 마디 편집창 위에 나란히 표시됩니다. 편집·악보·목록·학습 메뉴에서 바꿀 수 있고, 재생·도움말 메뉴와 휴대폰 가로보기에서는 숨겨집니다. 악보 이름은 악보 메뉴의 저장과 목록 메뉴의 추가에 함께 쓰입니다. 편집 방식은 격자 또는 악보 중에서 고릅니다.</li>
 <li><b>박자 쪼갬</b>: 4비트·8비트·16비트·32비트 단위로 입력합니다. 32비트는 칸이 좁아 휴대폰에서는 격자를 옆으로 밀어 보세요. 더 굵은 단위로 바꾸면 칸에 맞지 않는 음표는 지워집니다.</li>
-<li><b>박자표</b>: 2/4·3/4·4/4·6/8 중에서 고릅니다. 기본은 4/4이며, 격자·악보 표시·시작 전 카운트·재생이 고른 박자표만큼만 됩니다.</li>
+<li><b>박자표</b>: 2/4·3/4·4/4·6/8 중에서 고릅니다. 기본은 4/4이며, 격자·악보 표시·시작 카운트·재생이 고른 박자표만큼만 됩니다.</li>
 <li><b>음표 길이</b>: 자동·4분음표·점4분음표·2분음표·점2분음표·온음표 중에서 고릅니다. 길이를 고른 뒤 음표를 찍으면 그 길이로 저장되고, 이미 있는 음표를 누르면 스트로크와 함께 길이도 바뀝니다. 길이를 없애려면 자동으로 두고 음표를 지웠다 다시 찍으세요. 비어 있는 박이 이어지면 긴 쉼표 하나로 합쳐 표시됩니다. 버즈 롤에 긴 길이를 주면 그 길이만큼 반복 재생됩니다. 일반 비트에서는 자동이면 충분합니다.</li>
 <li><b>되돌리기·다시하기</b>: 실수로 음표를 지웠거나 박자 쪼갬을 바꿔 음표가 날아갔을 때, 악보 이름 줄 오른쪽의 되돌리기 버튼을 누르면 직전 상태로 돌아갑니다. 이 버튼은 편집·악보·목록·학습 메뉴와 마디 집중 편집창에서 항상 보입니다. 다시하기를 누르면 되돌린 편집을 다시 적용합니다. 음표 입력·삭제, 박자 쪼갬·박자표 변경, 연음 편집, 마디 추가·삭제·붙여넣기, 악보 불러오기, 목록에서 악보 삭제가 대상이며, 최근 50단계까지 기억합니다. PC에서는 Ctrl+Z(되돌리기)·Ctrl+Y(다시하기) 단축키도 됩니다.</li>
 <li><b>음표 입력</b>: 격자 칸이나 악보의 음표 자리를 누를 때마다 스트로크가 바뀝니다.
@@ -838,18 +889,17 @@ body:not(.focus-open) .sheet.res32 .cell,body:not(.focus-open) .sheet.res32 .cnt
 <li><b>선택한 연음 삭제</b>를 누르면 선택한 박자의 해당 악기 연음이 지워지고 박자 선택이 해제되며, 연음 창은 닫히지 않습니다. 연음 창은 우측 상단 닫기를 누르거나 메뉴를 바꾸면 닫히고, 닫기를 누르면 상태창에 연음 편집창을 닫았다고 표시됩니다.</li>
 </ol>
 </li>
-<li><b>마디 편집</b>: 각 마디 위 버튼으로 메모, R/L, 복사, 붙여넣기, +마디, 삭제, 반복을 지정합니다.
+<li><b>마디 편집</b>: 각 마디 위 버튼으로 메모, R/L, 복사, 붙여넣기, +마디, 삭제를 지정합니다.
 <ol>
 <li>메모: 입력창에 “인트로”, “여기서 필인”처럼 적고 저장을 누르면 마디 제목 옆에 표시됩니다. 지우려면 메모 지우기를 누르세요.</li>
 <li>R/L: 운지를 표시합니다. 음표 자리에서 누를 때마다 R → L → 삭제 순서로 바뀝니다. 같은 손이 이어지는 RR·LL은 디들로 표시됩니다(격자는 밑줄, 악보는 기둥 빗금 1개).</li>
 <li>복사 / 붙여넣기: 마디를 복사해 원하는 마디 뒤에 붙여넣습니다. 붙여넣기는 한 번만 됩니다.</li>
 <li>+마디: 선택한 마디 뒤에 빈 마디를 추가합니다. 최대 32마디까지 만들 수 있습니다.</li>
 <li>삭제: 한 번 더 눌러 해당 마디를 삭제합니다. 마디가 하나뿐이면 음표만 지워집니다. 마디를 삭제하면 열려 있던 연음 편집창도 초기화되어 닫힙니다.</li>
-<li>반복: 누르면 해당 마디가 반복 선택되고, 다시 누르면 취소됩니다.</li>
 <li>루디먼트 표기: 러프는 꾸밈음 3개, 버즈 롤은 음표 기둥의 빗금 3개(///)로 표시됩니다. 플램·드래그·러프 액센트는 꾸밈음과 &gt;를 함께 표시합니다. R/L 운지를 켜면 꾸밈음 아래에 반대 손 소문자 r/l이 작게 표시됩니다.</li>
 </ol>
 </li>
-<li><b>집중 편집</b>: 휴대폰 세로보기에서 마디 제목(예: 1마디)을 누르면 그 마디가 2박자 단위로 화면 가득 크게 열립니다. 격자·악보 방식 모두 되며, 음표 입력·삭제·스트로크 변경이 그대로 됩니다. 위쪽 이전·다음 버튼으로 2박자씩 넘기며 마디를 건너 이동할 수 있고, 격자로/악보로 버튼으로 방식을 바꾸고, 닫기를 누르면 전체 악보로 돌아갑니다. 마디 집중 창에서 박자 숫자(1·2·3·4)를 누르면 그 박자만 크게 열리는 <b>박자 집중 편집</b>이 됩니다. 이전·다음 버튼으로 박자를 넘기며 마디를 건너 이동할 수 있고, 닫기를 누르면 그 박자가 속한 2박자 화면으로 돌아갑니다. 집중 편집에서는 상태창도 함께 표시됩니다.</li>
+<li><b>집중 편집</b>: 휴대폰 세로보기에서 마디 제목(예: 1마디)을 누르면 그 마디가 2박자 단위로 화면 가득 크게 열립니다. 격자·악보 방식 모두 되며, 음표 입력·삭제·스트로크 변경이 그대로 됩니다. 좌우로 쓸면 2박자씩, 위아래로 쓸면 마디 단위로 이동할 수 있고, 격자로/악보로 버튼으로 방식을 바꾸고, 닫기를 누르면 전체 악보로 돌아갑니다. 마디 집중 창에서 박자 숫자(1·2·3·4)를 누르면 그 박자만 크게 열리는 <b>박자 집중 편집</b>이 됩니다. 좌우로 쓸면 박자를, 위아래로 쓸면 마디를 이동할 수 있고, 닫기를 누르면 그 박자가 속한 2박자 화면으로 돌아갑니다. 집중 편집에서는 상태창도 함께 표시됩니다.</li>
 </ol>
 <h3 id="help-score">3. 악보</h3>
 <p>악보를 파일로 저장하거나 저장한 파일을 불러오는 메뉴입니다.</p>
@@ -910,10 +960,8 @@ body:not(.focus-open) .sheet.res32 .cell,body:not(.focus-open) .sheet.res32 .cnt
 <div id="stroke-popup-body"></div>
 </div>
 <div id="focus-bar" hidden="" role="dialog" aria-label="마디 집중 편집">
-<button type="button" id="focus-prev">◀ 이전</button>
 <span id="focus-title">1마디</span>
 <button type="button" id="focus-mode">악보로</button>
-<button type="button" id="focus-next">다음 ▶</button>
 <button type="button" class="undo-btn" aria-label="되돌리기" disabled>↩</button>
 <button type="button" class="redo-btn" aria-label="다시하기" disabled>↪</button>
 <button type="button" id="focus-close">닫기</button>
@@ -933,17 +981,43 @@ const STEPS=32,BPB=8,MAXM=32;
 let S={title:"새악보",bpm:100,m:1,res:16,feel:0,tuplets:[],memos:[],sig:"4/4",g:{},dur:{}};
 let playing=false,playMode=true,timer=null,cur=0,ctx=null,nb=null,LS=1,LE=0,REP=[],playView=2,PLAY_COLS=1,PLAY_RESIZE_TIMER=null,LONG_PRESS_DELETE=false,canEdit=false,MODE="grid",PDFB=null,DLC=null,CLIP=null,STICK_MEASURES=[],STICK_HANDS={},STICKS={},LAST_SELECTED=[];
 let HELP_LINE="";
-let FOCUS_M=-1,FOCUS_B=-1,FOCUS_P=0;
+let FOCUS_M=-1,FOCUS_B=-1,FOCUS_P=0,SHOW_M=0,FOCUS_FULL=true;
 function isPortraitPhone(){try{return window.matchMedia("(max-width:760px) and (min-height:501px)").matches}catch(e){return false}}
 function canOpenTupletByName(){try{return isPortraitPhone()||window.matchMedia("(min-width:761px) and (min-height:501px)").matches}catch(e){return false}}
 function focusBeats(){return S.sig==="2/4"?2:(S.sig==="3/4"||S.sig==="6/8")?3:4}
 function focusPages(){return Math.ceil(focusBeats()/2)}
 function focusPageBeats(){return Math.min(2,focusBeats()-FOCUS_P*2)}
-function syncFocusUI(){const bar=$("focus-bar");if(!bar)return;if(FOCUS_M<0){FOCUS_B=-1;FOCUS_P=0;bar.hidden=true;document.body.classList.remove("focus-open","beat-open");return}FOCUS_M=Math.max(0,Math.min(FOCUS_M,S.m-1));if(FOCUS_B>=focusBeats())FOCUS_B=focusBeats()-1;FOCUS_P=Math.max(0,Math.min(FOCUS_P,focusPages()-1));bar.hidden=false;document.body.classList.add("focus-open");document.body.classList.toggle("beat-open",FOCUS_B>=0);if(FOCUS_B>=0){$("focus-title").textContent=(FOCUS_M+1)+"마디 "+(FOCUS_B+1)+"박";const t=FOCUS_M*focusBeats()+FOCUS_B;$("focus-prev").disabled=t<=0;$("focus-next").disabled=t>=S.m*focusBeats()-1}else{const b0=FOCUS_P*2+1,b1=b0+focusPageBeats()-1;$("focus-title").textContent=(FOCUS_M+1)+"마디 "+(b1>b0?b0+"·"+b1+"박":b0+"박");const t=FOCUS_M*focusPages()+FOCUS_P;$("focus-prev").disabled=t<=0;$("focus-next").disabled=t>=S.m*focusPages()-1}$("focus-mode").textContent=MODE==="grid"?"악보로":"격자로"}
-function openBeat(b){if(FOCUS_M<0||FOCUS_B>=0)return;FOCUS_B=Math.max(0,Math.min(b,focusBeats()-1));syncFocusUI();render();msg((FOCUS_M+1)+"마디 "+(FOCUS_B+1)+"박 집중 편집입니다. 칸을 눌러 음표를 넣고, 이전·다음으로 박자를 넘기세요.")}
+function syncFocusUI(){const bar=$("focus-bar");if(!bar)return;if(FOCUS_M<0){FOCUS_B=-1;FOCUS_P=0;bar.hidden=true;document.body.classList.remove("focus-open","beat-open","focus-full");return}FOCUS_M=Math.max(0,Math.min(FOCUS_M,S.m-1));if(FOCUS_B>=focusBeats())FOCUS_B=focusBeats()-1;FOCUS_P=Math.max(0,Math.min(FOCUS_P,focusPages()-1));bar.hidden=false;document.body.classList.add("focus-open");document.body.classList.toggle("beat-open",FOCUS_B>=0);document.body.classList.toggle("focus-full",FOCUS_FULL&&FOCUS_B<0);if(FOCUS_B>=0){$("focus-title").textContent=(FOCUS_M+1)+"마디 "+(FOCUS_B+1)+"박";const t=FOCUS_M*focusBeats()+FOCUS_B;}else if(FOCUS_FULL){$("focus-title").textContent=(FOCUS_M+1)+"마디/"+S.m+"마디 "+focusBeats()+"박"}else{const b0=FOCUS_P*2+1,b1=b0+focusPageBeats()-1;$("focus-title").textContent=(FOCUS_M+1)+"마디 "+(b1>b0?b0+"·"+b1+"박":b0+"박");const t=FOCUS_M*focusPages()+FOCUS_P;}$("focus-mode").textContent=MODE==="grid"?"악보로":"격자로"}
+function openBeat(b){if(FOCUS_M<0||FOCUS_B>=0)return;if(FOCUS_FULL){FOCUS_FULL=false;FOCUS_P=Math.floor(Math.max(0,Math.min(b,focusBeats()-1))/2);syncFocusUI();render();score();msg((FOCUS_M+1)+"마디 "+(FOCUS_P*2+1)+"·"+Math.min(focusBeats(),FOCUS_P*2+2)+"박 표시입니다. 박자 번호를 누르면 1박만 보입니다.");return}FOCUS_B=Math.max(0,Math.min(b,focusBeats()-1));syncFocusUI();render();msg((FOCUS_M+1)+"마디 "+(FOCUS_B+1)+"박 집중 편집입니다. 칸을 눌러 음표를 넣고, 이전·다음으로 박자를 넘기세요.")}
 function closeBeat(){if(FOCUS_B<0)return;FOCUS_P=Math.floor(FOCUS_B/2);FOCUS_B=-1;syncFocusUI();render();msg((FOCUS_M+1)+"마디 집중 편집으로 돌아왔습니다.")}
-function openFocus(m){if(!canEdit||playMode||FOCUS_M>=0||!isPortraitPhone())return;FOCUS_M=m;FOCUS_P=0;FOCUS_B=-1;syncFocusUI();render();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}msg((m+1)+"마디 집중 편집입니다. 2박자씩 크게 보이며, 이전·다음으로 넘기세요. 박자 숫자를 누르면 1박자만 크게 열립니다.")}
-function closeFocus(){if(FOCUS_M<0)return;FOCUS_M=-1;FOCUS_B=-1;FOCUS_P=0;syncFocusUI();render()}
+function applyShowMeasure(){
+ if(!(typeof isLandscapePhone==="function"&&isLandscapePhone()&&canEdit&&!playMode))return;
+ SHOW_M=Math.max(0,Math.min(SHOW_M,S.m-1));
+ document.querySelectorAll("#sheet .sheet,#score .msheet").forEach(el=>{el.style.display=(+el.dataset.measures===SHOW_M+1)?"":"none"});
+}
+let SWIPE_X=null,SWIPE_Y=null;
+document.addEventListener("touchstart",e=>{const t=e.touches&&e.touches[0];SWIPE_X=t?t.clientX:null;SWIPE_Y=t?t.clientY:null},{passive:true});
+document.addEventListener("touchend",e=>{
+ if(SWIPE_X===null||SWIPE_Y===null)return;
+ const t=e.changedTouches&&e.changedTouches[0];
+ const dx=t?t.clientX-SWIPE_X:0,dy=t?t.clientY-SWIPE_Y:0;
+ SWIPE_X=null;SWIPE_Y=null;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<50)return;
+ if(FOCUS_M>=0&&isPortraitPhone()){
+  if(Math.abs(dx)>=Math.abs(dy)){focusStep(dx<0?1:-1)}
+  else{const next=Math.max(0,Math.min(S.m-1,FOCUS_M+(dy<0?1:-1)));if(next!==FOCUS_M){FOCUS_M=next;syncFocusUI();render();msg((FOCUS_M+1)+"마디/"+S.m+"마디입니다. 좌우로 쓸면 박자, 위아래로 쓸면 마디가 이동합니다.")}}
+  return;
+ }
+ if(Math.abs(dy)<50)return;
+ const d=dy<0?1:-1;
+ if(typeof isLandscapePhone==="function"&&isLandscapePhone()&&canEdit&&!playMode){
+  const next=Math.max(0,Math.min(S.m-1,SHOW_M+d));
+  if(next!==SHOW_M){SHOW_M=next;render();score();msg((SHOW_M+1)+"마디/"+S.m+"마디입니다. 위로 쓸면 다음 마디, 아래로 쓸면 이전 마디입니다.")}
+ }
+},{passive:true});
+function openFocus(m){if(!canEdit||playMode||FOCUS_M>=0||!isPortraitPhone())return;FOCUS_M=m;FOCUS_P=0;FOCUS_B=-1;FOCUS_FULL=true;syncFocusUI();render();score();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}msg((m+1)+"마디 집중 편집입니다. 처음에는 "+focusBeats()+"박 전체가 보이며, 마디 번호를 누르면 2박씩, 다시 누르면 전체로 돌아갑니다. 좌우로 쓸면 박자, 위아래로 쓸면 마디가 이동합니다. 박자 숫자를 누르면 1박자만 크게 열립니다.")}
+function closeFocus(){if(FOCUS_M<0)return;FOCUS_M=-1;FOCUS_B=-1;FOCUS_P=0;FOCUS_FULL=true;syncFocusUI();render()}
+function toggleFocusFull(){if(FOCUS_M<0||FOCUS_B>=0)return;FOCUS_FULL=!FOCUS_FULL;if(!FOCUS_FULL)FOCUS_P=0;syncFocusUI();render();score();msg(FOCUS_FULL?(FOCUS_M+1)+"마디 "+focusBeats()+"박 전체 표시입니다.":(FOCUS_M+1)+"마디 2박 표시입니다. 박자 번호를 누르면 1박만 보입니다.")}
 function focusStep(d){if(FOCUS_M<0)return;if(FOCUS_B>=0){const t=FOCUS_M*focusBeats()+FOCUS_B+d;if(t<0||t>=S.m*focusBeats())return;FOCUS_M=Math.floor(t/focusBeats());FOCUS_B=t%focusBeats()}else{const t=FOCUS_M*focusPages()+FOCUS_P+d;if(t<0||t>=S.m*focusPages())return;FOCUS_M=Math.floor(t/focusPages());FOCUS_P=t%focusPages()}syncFocusUI();render();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}}
 const $=id=>document.getElementById(id);
 const msg=t=>{const el=$("msg");if(el)el.textContent=t||HELP_LINE||""};
@@ -1057,7 +1131,7 @@ function gridStrokeStatus(family,id,value){
  const state=!id||!value?"음표 없음":noteKindLabel(id,value);
  addHelpDescription(name+" "+state);
 }
-function normMeasures(){const n=Math.min(MAXM,Math.max(1,parseInt(S.m,10)||1));S.m=n;REP=Array.from(new Set(REP.map(x=>parseInt(x,10)).filter(x=>x>=1&&x<=n))).sort((a,b)=>a-b);playView=[1,2].includes(+playView)?+playView:2;return n}
+function normMeasures(){const n=Math.min(MAXM,Math.max(1,parseInt(S.m,10)||1));S.m=n;REP=Array.from(new Set(REP.map(x=>parseInt(x,10)).filter(x=>x>=1&&x<=n))).sort((a,b)=>a-b);playView=[1,2,3,4].includes(+playView)?+playView:2;return n}
 function rng(){const m=normMeasures();const rawE=parseInt(LE,10);const e=Math.min(rawE>0?rawE:m,m);const rawS=parseInt(LS,10);const s=Math.min(Math.max(1,rawS>0?rawS:1),e);return[s,e]}
 function isMeasureLoop(mNum){normMeasures();return REP.includes(mNum)}
 function isStickingMeasure(mNum){return STICK_MEASURES.includes(mNum)}
@@ -1110,18 +1184,18 @@ function getActiveMeasureNum(pool){
  }
  return pool[0]||1;
 }
-function measuresPerRow(){const box=$("score"),width=box&&box.clientWidth||window.innerWidth;return Math.max(1,Math.min(4,Math.floor((width+10)/340)))}
+function measuresPerRow(){return [1,2,3,4].includes(+playView)?+playView:2}
 function isLandscapePhone(){return window.matchMedia("(pointer:coarse) and (max-height:500px)").matches}
 let LAST_SCROLL_ROW=null,USER_SCROLL_AT=0;
 window.addEventListener("touchmove",()=>{USER_SCROLL_AT=Date.now()},{passive:true});
 window.addEventListener("wheel",()=>{USER_SCROLL_AT=Date.now()},{passive:true});
 function autoScrollToMeasure(mNum){
- if(!playing||!isLandscapePhone())return;
+ if(!playing)return;
  if(Date.now()-USER_SCROLL_AT<4000)return;
  const rows=document.querySelectorAll("#score .msheet[data-measures]");
  for(const row of rows){
   if(row.dataset.measures.split(",").map(Number).includes(mNum)){
-   if(LAST_SCROLL_ROW!==row.dataset.measures){LAST_SCROLL_ROW=row.dataset.measures;row.scrollIntoView({behavior:"smooth",block:"start"})}
+   if(LAST_SCROLL_ROW!==row.dataset.measures){LAST_SCROLL_ROW=row.dataset.measures;const r=row.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)row.scrollIntoView({behavior:"smooth",block:"center"})}
    return;
   }
  }
@@ -1129,15 +1203,8 @@ function autoScrollToMeasure(mNum){
 function getVisibleMeasures(){
  const m=normMeasures();
  if(playMode){
-  const pool=getPlayCandidateMeasures();
-  if(isLandscapePhone())return pool;
-  const pv=Math.min(playView*measuresPerRow(),pool.length);
-  const focus=getActiveMeasureNum(pool);
-  const pos=Math.max(0,pool.indexOf(focus));
-  const blockIdx=Math.floor(pos/pv);
-  const start=blockIdx*pv;
-  const end=Math.min(pool.length,start+pv);
-  return pool.slice(start,end);
+  if(typeof REP_PICK_START!=="undefined"&&REP_PICK_START!==null){const all=[];for(let x=1;x<=m;x++)all.push(x);return all}
+  return getPlayCandidateMeasures();
  }
  const list=[];
  for(let x=1;x<=m;x++)list.push(x);
@@ -1162,7 +1229,7 @@ function syncRangeFromRep(){
  if(REP.length){LS=REP[0];LE=REP[REP.length-1]}
  else{LS=1;LE=m}
 }
-function readDisplayLines(data){const value=Number(data&&data.displayLines);if(value===1||value===2)return value;const old=Number(data&&data.playView);return old>=3?2:(old===1||old===2?1:2)}
+function readDisplayLines(data){const value=Number(data&&data.displayLines);if([1,2,3,4].includes(value))return value;return 2}
 function fillRange(){
  normMeasures();
  const pv=$("playview");
@@ -1213,8 +1280,7 @@ function measureEndIcons(i){
   mk("copy","복사","이 마디를 복사",false,actionCls("copy")),
   mk("pst",CLIP?CLIP.n+"마디 붙여넣기":"붙여넣기","복사한 마디를 이 마디 뒤에 붙여넣기",!CLIP||S.m>=MAXM,actionCls("pst")),
   mk("add","+ 마디","이 마디 뒤에 빈 마디 추가",S.m>=MAXM,actionCls("add")),
-  mk("del",DELK===i?"삭제 확인":"삭제",DELK===i?"한 번 더 누르면 이 마디가 삭제됩니다":"이 마디 삭제",false,DELK===i?"danger":""),
-  mk("rep",isRep?"반복 취소":"반복",isRep?"이 마디 반복 취소":"이 마디를 반복하도록 선택",false,"rep"+(isRep?" active":""))
+  mk("del",DELK===i?"삭제 확인":"삭제",DELK===i?"한 번 더 누르면 이 마디가 삭제됩니다":"이 마디 삭제",false,DELK===i?"danger":"")
  );
  return wrap;
 }
@@ -1260,13 +1326,13 @@ function render(){
  normMeasures();ensureDur();(S.tuplets||[]).forEach(t=>clearBeatNotes(t.m,t.beat,t.lane));rebuildStickings();fillRange();
  const box=$("sheet");if(!box)return;box.innerHTML="";
  for(let m=0;m<S.m;m++){
-  const d=document.createElement("div");d.className="sheet"+(isMeasureLoop(m+1)?" loop":"")+(S.res===32?" res32":"")+(m===FOCUS_M?" focus-measure":"");const R=S.res,pb=R/4,Rlim=S.sig==="2/4"?R/2:(S.sig==="3/4"||S.sig==="6/8")?R*3/4:R;d.style.setProperty("--cw",{4:"64px",8:"44px",16:"30px",32:"19px"}[R]);d.style.setProperty("--focus-cols",Rlim);d.style.setProperty("--beat-cols",pb);d.style.setProperty("--page-cols",pb*Math.min(2,Math.max(1,(S.sig==="2/4"?2:(S.sig==="3/4"||S.sig==="6/8")?3:4)-FOCUS_P*2)));
+  const d=document.createElement("div");d.dataset.measures=String(m+1);d.className="sheet"+(isMeasureLoop(m+1)?" loop":"")+(S.res===32?" res32":"")+(m===FOCUS_M?" focus-measure":"");const R=S.res,pb=R/4,Rlim=S.sig==="2/4"?R/2:(S.sig==="3/4"||S.sig==="6/8")?R*3/4:R;d.style.setProperty("--cw",{4:"64px",8:"44px",16:"30px",32:"19px"}[R]);d.style.setProperty("--focus-cols",Rlim);d.style.setProperty("--beat-cols",pb);d.style.setProperty("--page-cols",pb*Math.min(2,Math.max(1,(S.sig==="2/4"?2:(S.sig==="3/4"||S.sig==="6/8")?3:4)-FOCUS_P*2)));
   const mh=document.createElement("div");mh.className="mhead";
-  const mTitle=document.createElement("b");mTitle.className="mtitle";mTitle.title="눌러서 집중 편집";mTitle.textContent=(m+1)+"마디"+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");mTitle.onclick=()=>openFocus(m);
+  const mTitle=document.createElement("b");mTitle.className="mtitle";mTitle.title="눌러서 집중 편집";mTitle.textContent=(m+1)+"마디/"+S.m+"마디"+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");mTitle.onclick=()=>{if(FOCUS_M===m)toggleFocusFull();else openFocus(m)};
   mh.append(mTitle,measureEndIcons(m));
   d.appendChild(mh);
   const c=document.createElement("div");c.className="cnt";
-  for(let i=0;i<Rlim;i++){const s=document.createElement("span");const q=i%pb,bt=Math.floor(i/pb);s.textContent=q==0?(bt+1):(q===pb/2?"&":(R>=16&&q===pb/4?"e":R>=16&&q===pb*3/4?"a":""));if(q==0)s.classList.add("b");else if(i>0)s.classList.add("q");if(m===FOCUS_M&&bt===FOCUS_B)s.classList.add("beat-cur");if(m===FOCUS_M&&bt>=FOCUS_P*2&&bt<FOCUS_P*2+2)s.classList.add("page-cur");if(q==0){s.classList.add("beat-num");if(m===FOCUS_M&&FOCUS_B<0){s.title="눌러서 박자 집중 편집";s.onclick=()=>{if(canEdit)openBeat(bt)}}}c.appendChild(s)}
+  for(let i=0;i<Rlim;i++){const s=document.createElement("span");const q=i%pb,bt=Math.floor(i/pb);s.textContent=q==0?(bt+1):(q===pb/2?"&":(R>=16&&q===pb/4?"e":R>=16&&q===pb*3/4?"a":""));if(q==0)s.classList.add("b");else if(i>0)s.classList.add("q");if(m===FOCUS_M&&bt===FOCUS_B)s.classList.add("beat-cur");if(m===FOCUS_M&&bt>=FOCUS_P*2&&bt<FOCUS_P*2+2)s.classList.add("page-cur");if(q==0){s.classList.add("beat-num");if(m===FOCUS_M){s.title="눌러서 박자 집중 편집";s.onclick=()=>{if(!canEdit)return;if(FOCUS_B>=0)closeBeat();else openBeat(bt)}}}c.appendChild(s)}
   d.appendChild(c);
   GRID_LANES.forEach(l=>{
    const diddles=diddlePairs(l.id);
@@ -1398,13 +1464,13 @@ function trRead(){
  TR.from=trClamp($("tr-from").value,40,240,60);TR.to=trClamp($("tr-to").value,40,240,100);
  if(!TR.run&&TR.from>TR.to){const x=TR.from;TR.from=TR.to;TR.to=x}
  TR.step=trClamp($("tr-step").value,1,40,5);TR.reps=trClamp($("tr-reps").value,1,32,4);
- TR.end=$("tr-end").value==="stop"?"stop":"keep";TR.click=$("tr-click").checked;TR.cin=$("tr-cin").checked;
+ TR.end=$("tr-end").value==="stop"?"stop":"keep";TR.click=true;TR.cin=$("tr-cin").checked;
  if(!TR.run)$("tr-from").value=TR.from;$("tr-to").value=TR.to;$("tr-step").value=TR.step;$("tr-reps").value=TR.reps;
  $("tr-fields").hidden=!TR.on;trStatus()}
 function trApply(o){
  if(!o||typeof o!=="object")return;
  $("tr-on").checked=!!o.on;$("tr-from").value=o.from;$("tr-to").value=o.to;$("tr-step").value=o.step;$("tr-reps").value=o.reps;
- $("tr-end").value=o.end==="stop"?"stop":"keep";$("tr-click").checked=o.click!==false;$("tr-cin").checked=o.cin!==false;trRead()}
+ $("tr-end").value=o.end==="stop"?"stop":"keep";$("tr-cin").checked=o.cin!==false;trRead()}
 function trStatus(){
  $("tr-on").disabled=TR.run||playing;
  const el=$("tr-status");if(!el)return;
@@ -1504,9 +1570,9 @@ function setEditMode(v,mText){
  if(mText!==undefined)msg(mText);
 }
 function toggle(){
- if(playing){stopPlaybackOnly();enterPlayMode("재생을 일시 정지했습니다. 템포나 표시방식을 조절하거나 '편집' 메뉴를 누르세요.");return}
+ if(playing){stopPlaybackOnly();enterPlayMode("재생을 일시 정지했습니다. 템포나 한줄 마디수를 조절하거나 '편집' 메뉴를 누르세요.");return}
  trStart();
- enterPlayMode("재생 모드입니다. 템포와 표시방식만 표시되며, 다른 편집은 '편집' 메뉴를 누르세요.");
+ enterPlayMode("재생 모드입니다. 템포와 한줄 마디수만 표시되며, 다른 편집은 '편집' 메뉴를 누르세요.");
  const steps=getPlayStepList();
  playing=true;trStatus();cur=steps.length?steps[0]:0;nb=ac().currentTime+.05;trCountIn();tick();timer=setInterval(tick,40);$("play").textContent="■ 정지";applyEditState()}
 function applyLoopChange(mText){
@@ -1516,11 +1582,14 @@ function applyLoopChange(mText){
  if(wasPlaying){playing=true;cur=steps.length?steps[0]:0;nb=ac().currentTime+.05;tick();timer=setInterval(tick,40);$("play").textContent="■ 정지";applyEditState()}
  if(mText!==undefined)msg(mText);
 }
+if($("rep-clear"))$("rep-clear").onclick=()=>{normMeasures();if(REP.length){REP=[];REP_PICK_START=null;syncRangeFromRep();applyLoopChange("반복 구간을 해제했습니다.")}else{REP=[];for(let i=1;i<=S.m;i++)REP.push(i);REP_PICK_START=null;syncRangeFromRep();applyLoopChange("전체 악보를 반복합니다.")}};
+if($("rep-from"))$("rep-from").onchange=applyRepeatRange;
+if($("rep-to"))$("rep-to").onchange=applyRepeatRange;
 $("playview").onchange=()=>{
  if(!canEdit&&!playMode)return;
- playView=[1,2].includes(+$("playview").value)?+$("playview").value:2;
+ playView=[1,2,3,4].includes(+$("playview").value)?+$("playview").value:2;
  score();
- msg("표시방식을 "+playView+"줄보기로 설정했습니다.");
+ msg("한 줄에 "+playView+"마디씩 표시합니다.");
 };
 let WAS_LANDSCAPE=isLandscapePhone();window.addEventListener("resize",()=>{clearTimeout(PLAY_RESIZE_TIMER);PLAY_RESIZE_TIMER=setTimeout(()=>{const land=isLandscapePhone();if(playMode&&(measuresPerRow()!==PLAY_COLS||land!==WAS_LANDSCAPE)){LAST_SCROLL_ROW=null;score()}WAS_LANDSCAPE=land},120)});
 function sync(){S.title=($("title")&&$("title").value.trim())||"제목 없음";S.bpm=Math.min(240,Math.max(40,+($("bpm")&&$("bpm").value)||100))}
@@ -1643,7 +1712,7 @@ function renderSingleMeasureSVG(mIdx,opt){
  const includeHeader=Boolean(opt&&opt.includeHeader);
  const steps=S.sig==="2/4"?16:S.sig==="4/4"?STEPS:24,kq=STEPS/S.res,H=4,pad=Math.max(58,(mIdx==0?56:20)+measureGraceLead(mIdx)-6),sw=416/steps,W=pad+steps*sw+26,showTitle=false,HT=152,y0=92;
  const beatY=showTitle?50:16;
- const beatCrop=(typeof FOCUS_B!=="undefined"&&FOCUS_B>=0&&mIdx===FOCUS_M)?{x:Math.max(0,pad+FOCUS_B*BPB*sw-14),w:BPB*sw+6}:(typeof FOCUS_M!=="undefined"&&FOCUS_M>=0&&mIdx===FOCUS_M)?{x:FOCUS_P===0?0:Math.max(0,pad+FOCUS_P*2*BPB*sw-14),w:(FOCUS_P===0?pad:14)+Math.min(2,focusBeats()-FOCUS_P*2)*BPB*sw+14}:null;
+ const beatCrop=(typeof FOCUS_B!=="undefined"&&FOCUS_B>=0&&mIdx===FOCUS_M)?{x:Math.max(0,pad+FOCUS_B*BPB*sw-14),w:BPB*sw+6}:(typeof FOCUS_M!=="undefined"&&FOCUS_M>=0&&mIdx===FOCUS_M&&!FOCUS_FULL)?{x:FOCUS_P===0?0:Math.max(0,pad+FOCUS_P*2*BPB*sw-14),w:(FOCUS_P===0?pad:14)+Math.min(2,focusBeats()-FOCUS_P*2)*BPB*sw+14}:null;
  let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(beatCrop?beatCrop.x+' 0 '+beatCrop.w+' '+HT:'0 0 '+W+' '+HT)+'" width="'+(beatCrop?beatCrop.w:W)+'" height="'+HT+'" preserveAspectRatio="xMinYMin meet" font-family="Noto Sans KR,sans-serif" data-help="악보의 음표 자리를 눌러 음표를 입력하거나 R/L 운지를 편집합니다."><rect width="100%" height="100%" fill="#fff"/><g stroke="#000" fill="#000" stroke-width="1">';
  if(includeHeader){
   if(showTitle)o+='<text x="'+W/2+'" y="26" text-anchor="middle" font-size="18" font-weight="700" stroke="none">'+esc(S.title)+'</text>';
@@ -1733,7 +1802,7 @@ function scoreSVG(opt){
  const playbackRow=Boolean(opt&&opt.playbackRow),showBpm=Boolean(opt&&opt.showBpm);
  const PER=((opt&&opt.per)|0)||2,MW=(opt&&opt.mw)||340,X0=24,H=4,SYS=138,rows=opt&&Array.isArray(opt.systemRows)?opt.systemRows:scoreSystemRows(PER,false),W=X0+PER*MW+24,ns=rows.length,HT=84+ns*SYS;
  const kq=STEPS/S.res,steps=S.sig==="2/4"?16:(S.sig==="3/4"||S.sig==="6/8")?24:STEPS;
- let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+HT+'" width="'+W+'" height="'+HT+'" font-family="Noto Sans KR,sans-serif" data-help="악보의 음표 자리를 눌러 음표를 입력하거나 R/L 운지를 편집합니다."><rect width="100%" height="100%" fill="#fff"/><g stroke="#000" fill="#000" stroke-width="1">';
+ let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+HT+'" width="'+W+'" height="'+HT+'" font-family="Noto Sans KR,sans-serif" data-help="'+(playbackRow?"마디 번호를 눌러 반복 구간을 정합니다. 길게 누르면 반복이 해제됩니다.":"악보의 음표 자리를 눌러 음표를 입력하거나 R/L 운지를 편집합니다.")+'"><rect width="100%" height="100%" fill="#fff"/><g stroke="#000" fill="#000" stroke-width="1">';
  if(!playbackRow)o+='<text x="'+W/2+'" y="30" text-anchor="middle" font-size="20" font-weight="700" stroke="none">'+esc(S.title)+'</text><text x="'+X0+'" y="56" font-size="10.8" stroke="none">B/M '+S.bpm+'</text>';
  else if(showBpm)o+='<text x="'+X0+'" y="56" font-size="10.8" stroke="none">B/M '+S.bpm+'</text>';
  const stems=(it,dir)=>{let s='';if(!it.length)return s;
@@ -1782,7 +1851,7 @@ it.forEach(a=>{if(a.accent)s+='<text x="'+(sx(a)+6)+'" y="'+(by-7)+'" text-ancho
   if(sy==0&&(!playbackRow||row[0]===0))o+='<text x="'+(X0+38)+'" y="'+(y0+15)+'" text-anchor="middle" font-size="22" font-weight="700" stroke="none">'+(S.sig||"4/4").split("/")[0]+'</text><text x="'+(X0+38)+'" y="'+(y0+31)+'" text-anchor="middle" font-size="22" font-weight="700" stroke="none">'+(S.sig||"4/4").split("/")[1]+'</text>';
   for(let j=0;j<n;j++){
    const m=row[j],mx=X0+j*MW,basePad=j==0?(playbackRow?(row[0]===0?58:36):(sy==0?58:36)):14,boundary=(j==0&&sy==0&&(!playbackRow||row[0]===0))?50:8,pad=Math.max(basePad,boundary+measureGraceLead(m)-6),sw=(MW-pad-14)/steps,X=t=>mx+pad+t*sw+6;
-   if(playbackRow)o+='<text x="'+(mx+MW/2)+'" y="30" text-anchor="middle" font-size="10" fill="#6a7a89" stroke="none">'+(m+1)+'마디'+(S.memos&&S.memos[m]?' · '+esc(S.memos[m]):'')+'</text>';
+   if(playbackRow){const inRep=isMeasureLoop(m+1),isStart=REP.length&&REP[0]===m+1,isEnd=REP.length&&REP[REP.length-1]===m+1&&(typeof REP_PICK_START==='undefined'||REP_PICK_START===null);const mark=(isStart?'|-&gt; ':'')+(m+1)+'마디'+(isEnd?' &lt;-|':'');o+='<text class="rep-num" data-rep-m="'+(m+1)+'" x="'+(mx+MW/2)+'" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="'+(inRep?'#c0432b':'#14509e')+'" stroke="none" style="cursor:pointer;text-decoration:underline">'+mark+(S.memos&&S.memos[m]?' · '+esc(S.memos[m]):'')+'</text>'}
    const loopBar=playbackRow&&isMeasureLoop(m+1);
    o+='<line x1="'+(mx+MW)+'" y1="'+y0+'" x2="'+(mx+MW)+'" y2="'+(y0+32)+'" stroke-width="'+(loopBar||m==S.m-1?3.5:2.4)+'"'+(loopBar?' stroke="#c0432b"':'')+'/>';
    const up=[],dn=[];
@@ -1843,7 +1912,7 @@ async function makePDF(){
   pages.push({jpg,w:pc.width,h:pc.height,pw:W*sc,ph:h*sc});s0=s1}
  return buildPDF(pages,PW,PH)}
 function score(){
- checkHistory();
+ checkHistory();renderRepButtons();
  PDFB=null;const pb=$("pdfb");if(pb)pb.textContent="PDF 저장";updSave();rebuildStickings();
  const box=$("score");if(!box)return;
  try{
@@ -1855,6 +1924,7 @@ function score(){
     wrap.className="msheet playback-row";wrap.dataset.measures=row.map(n=>n+1).join(",");svgBox.innerHTML=scoreSVG({per:Math.max(1,row.length),mw:measureWidth,systemRows:[row],playbackRow:true,showBpm:start===0});
     wrap.append(svgBox);box.append(wrap);
    }
+   requestAnimationFrame(()=>{const sp=document.querySelector(".score-panel");if(sp)sp.classList.toggle("no-scroll",sp.scrollHeight<=sp.clientHeight+24);applyShowMeasure()});
    return;
   }
   vis.forEach((mNum,idx)=>{
@@ -1862,7 +1932,7 @@ function score(){
    const wrap=document.createElement("div");
    wrap.className="msheet"+(isMeasureLoop(mNum)?" loop":"")+(m===FOCUS_M?" focus-measure":"");wrap.dataset.measures=String(mNum);
    const mh=document.createElement("div");mh.className="mhead";
-   const b=document.createElement("b");b.className="mtitle";b.title="눌러서 집중 편집";b.textContent=mNum+"마디"+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");b.onclick=()=>openFocus(m);
+   const b=document.createElement("b");b.className="mtitle";b.title="눌러서 집중 편집";b.textContent=mNum+"마디/"+S.m+"마디"+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");b.onclick=()=>{if(FOCUS_M===m)toggleFocusFull();else openFocus(m)};
    mh.append(b,measureEndIcons(m));
    wrap.append(mh);
    const svgBox=document.createElement("div");
@@ -1870,6 +1940,7 @@ function score(){
    wrap.append(svgBox);
    box.append(wrap);
   });
+  requestAnimationFrame(()=>{const sp=document.querySelector(".score-panel");if(sp)sp.classList.toggle("no-scroll",sp.scrollHeight<=sp.clientHeight+24);applyShowMeasure()});
  }catch(e){
   box.textContent="악보를 그리지 못했습니다.";
   msg("악보 렌더링 오류: "+(e&&(e.message||e)));
@@ -1883,7 +1954,7 @@ function applyMode(){
  $("score").classList.toggle("ro",isGrid||!canEdit);
  $("mode").value=MODE;
 }
-$("mode").onchange=()=>{MODE=$("mode").value;applyMode();msg(MODE=="score"?"편집 방식: 악보":"편집 방식: 격자")};
+$("mode").onchange=()=>{MODE=$("mode").value;applyMode();msg(MODE=="score"?"편집 방식: 악보":"편집 방식: 격자");if(MODE==="grid"&&canEdit&&!playMode&&typeof isPortraitPhone==="function"&&isPortraitPhone()&&FOCUS_M<0)openFocus(0)};
 function hitScoreAt(e){
  if(!canEdit)return;
  if(MODE!="score"){msg("악보에서 편집하려면 편집 방식을 ‘악보 방식’으로 바꿔 주세요.");return}
@@ -1952,6 +2023,43 @@ function hitScoreAt(e){
  const on=g[best][i]?best:null;
  msg(removed?"직전 선택된 "+LANES.find(x=>x.id===removed).n+"을 해제하고 "+LANES.find(x=>x.id===best).n+"을 표시했습니다.":"");render();score();if(on)hit(on,ac().currentTime,g[best][i]);
 }
+function renderRepButtons(){
+ const from=$("rep-from"),to=$("rep-to");if(!from||!to)return;
+ normMeasures();
+ const curFrom=REP.length?REP[0]:1,curTo=REP.length?REP[REP.length-1]:S.m;
+ const fill=(sel,val)=>{sel.innerHTML="";for(let i=1;i<=S.m;i++){const o=document.createElement("option");o.value=i;o.textContent=i+"마디";sel.appendChild(o)}sel.value=String(Math.min(Math.max(1,val),S.m))};
+ fill(from,curFrom);fill(to,curTo);
+ const clearBtn=$("rep-clear");
+ if(clearBtn)clearBtn.textContent=REP.length?"해제":"전체";
+}
+function applyRepeatRange(){
+ let a=+$("rep-from").value||1,b=+$("rep-to").value||S.m;
+ if(a>b)[a,b]=[b,a];
+ REP=[];for(let i=a;i<=b;i++)REP.push(i);
+ syncRangeFromRep();
+ applyLoopChange(a+"마디부터 "+b+"마디까지 반복합니다.");
+}
+let REP_PICK_START=null,SUPPRESS_REP_CLICK=false,REP_HOLD_TIMER=null;
+document.addEventListener("DOMContentLoaded",()=>{});
+$("score").addEventListener("pointerdown",e=>{
+ const hit=e.target.closest&&e.target.closest("[data-rep-m]");
+ if(!hit||!playMode)return;
+ clearTimeout(REP_HOLD_TIMER);
+ REP_HOLD_TIMER=setTimeout(()=>{REP_HOLD_TIMER=null;SUPPRESS_REP_CLICK=true;REP_PICK_START=null;REP=[];syncRangeFromRep();applyLoopChange("반복 구간을 해제했습니다.")},600);
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>$("score").addEventListener(ev,()=>{clearTimeout(REP_HOLD_TIMER);REP_HOLD_TIMER=null}));
+function pickRepeatMeasure(mNum){
+ normMeasures();
+ if(REP_PICK_START===null){
+  REP_PICK_START=mNum;REP=[mNum];syncRangeFromRep();
+  applyLoopChange(mNum+"마디부터 반복합니다. 끝 마디 번호를 누르세요.");
+ }else{
+  const a=Math.min(REP_PICK_START,mNum),b=Math.max(REP_PICK_START,mNum);
+  REP_PICK_START=null;REP=[];for(let i=a;i<=b;i++)REP.push(i);
+  syncRangeFromRep();
+  applyLoopChange(a===b?a+"마디만 반복합니다.":a+"마디부터 "+b+"마디까지 반복합니다.");
+ }
+}
 function toggleMeasureRepeat(mNum){
  normMeasures();
  if(REP.includes(mNum)){
@@ -1975,8 +2083,10 @@ document.addEventListener("pointerup",()=>{clearTimeout(scoreHoldTimer);scoreHol
 document.addEventListener("pointercancel",()=>{clearTimeout(scoreHoldTimer);scoreHoldTimer=null;suppressScoreClick=false},true);
 $("score").addEventListener("click",e=>{
  if(suppressScoreClick){e.preventDefault();e.stopImmediatePropagation();suppressScoreClick=false;return}
+ const repHit=e.target.closest("[data-rep-m]");
+ if(repHit&&playMode){if(SUPPRESS_REP_CLICK){SUPPRESS_REP_CLICK=false;return}pickRepeatMeasure(+repHit.dataset.repM);return}
  const beatHit=e.target.closest("[data-beat]");
- if(beatHit&&FOCUS_M>=0&&FOCUS_B<0&&e.target.closest(".msheet.focus-measure")){openBeat(+beatHit.dataset.beat);return}
+ if(beatHit&&FOCUS_M>=0&&e.target.closest(".msheet.focus-measure")){if(FOCUS_B>=0)closeBeat();else openBeat(+beatHit.dataset.beat);return}
  const mbtn=e.target.closest(".mhead button");
  if(mbtn){
   if(!canEdit||mbtn.disabled)return;
@@ -1989,8 +2099,7 @@ $("score").addEventListener("click",e=>{
  hitScoreAt(e);
 });
 
-$("focus-prev").onclick=()=>focusStep(-1);
-$("focus-next").onclick=()=>focusStep(1);
+if($("focus-title"))$("focus-title").onclick=()=>{if(FOCUS_B>=0)closeBeat();else toggleFocusFull()};
 $("focus-close").onclick=()=>{if(FOCUS_B>=0)closeBeat();else{closeFocus();msg("집중 편집을 닫았습니다.")}};
 $("focus-mode").onclick=()=>{MODE=MODE==="grid"?"score":"grid";applyMode();render();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}};
 $("score").addEventListener("contextmenu",e=>{if(e.target.closest(".msheet svg"))e.preventDefault()});
@@ -2162,8 +2271,8 @@ function showMenu(k){
  }
  if(typeof resetTupletPopup==="function")resetTupletPopup();
  markMenu(k);
- if(k==="practice"){enterPlayMode("재생 메뉴입니다. 시작 버튼을 누르면 연주가 시작됩니다.")}
- else if(k==="edit"){if($("sub-more"))$("sub-more").hidden=false;setEditMode(true,"편집 메뉴입니다. 악보를 만들고 수정할 수 있습니다.");scrollFirstMeasure()}
+ if(k==="practice"){enterPlayMode("재생: 시작·정지, 템포 조절, 한줄 마디수, 반복 구간(마디 번호 선택), 템포 자동 상승을 설정합니다.")}
+ else if(k==="edit"){if($("sub-more"))$("sub-more").hidden=false;setEditMode(true,"편집 메뉴입니다. 악보를 만들고 수정할 수 있습니다.");if(MODE==="grid"&&typeof isPortraitPhone==="function"&&isPortraitPhone()){if(FOCUS_M<0)openFocus(0);else{FOCUS_FULL=true;FOCUS_B=-1;FOCUS_P=0;syncFocusUI();render();score()}}else scrollFirstMeasure()}
  else if(k==="score"){setEditMode(true,"악보 메뉴입니다. 악보를 파일로 저장하거나 저장한 악보를 불러옵니다.")}
  else if(k==="list"){setEditMode(true,"목록 메뉴입니다. 나만의 악보 목록을 관리할 수 있습니다.");libraryFit()}
  else if(k==="rhythm"){setEditMode(true,"학습 메뉴입니다. 다양한 기본 리듬을 선택할 수 있습니다.")}
@@ -2177,6 +2286,7 @@ window.addEventListener("resize",()=>{if(!isLandscapePhone()&&CURMENU==="help"&&
 document.addEventListener("pointerdown",e=>{
  if(!isLandscapePhone()||e.pointerType==="mouse"||e.button!==0)return;
  if(CURMENU!=="practice"){ensureLandscapeEditable();return}
+ if(e.target.closest&&e.target.closest("[data-rep-m]"))return;
  if(landscapeTap)landscapeTap.invalid=true;
  else landscapeTap={id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now(),invalid:false};
  e.stopPropagation();
@@ -2195,6 +2305,7 @@ document.addEventListener("pointerup",e=>{
 document.addEventListener("pointercancel",e=>{if(landscapeTap&&e.pointerId===landscapeTap.id)landscapeTap=null},true);
 document.addEventListener("click",e=>{
  if(!isLandscapePhone())return;
+ if(e.target.closest&&e.target.closest("[data-rep-m]"))return;
  if(CURMENU!=="practice"){ensureLandscapeEditable();return}
  e.preventDefault();e.stopPropagation();
 },true);
@@ -2800,6 +2911,7 @@ libraryRender();
  }
  try{
   render();fillRange();trRead();
+  msg("재생: 시작·정지, 템포 조절, 한줄 마디수, 반복 구간(마디 번호 선택), 템포 자동 상승을 설정합니다.");
  }catch(err2){
   msg("화면 표시 오류: "+(err2&&(err2.message||err2)));
  }
