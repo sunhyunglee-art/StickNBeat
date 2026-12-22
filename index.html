@@ -643,7 +643,7 @@ body.focus-open .msheet.focus-measure svg{width:100%;max-width:none;height:auto}
 body.focus-open .focus-measure .mhead button.mico{min-height:44px!important;padding:8px 12px!important;font-size:.9rem}
 @media (max-width:760px) and (min-height:501px){body.mode-edit .mtitle{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px;padding:6px 2px}}
 /* V4.5: 박자 집중 편집 — 마디 집중 창에서 박자 숫자를 누르면 그 박자만 크게 */
-body.beat-open .focus-measure .mhead{display:none!important}
+
 body.beat-open .sheet.focus-measure .cell{display:none!important}
 body.beat-open .sheet.focus-measure .cell.beat-cur{display:grid!important;width:calc((100vw - 104px)/var(--beat-cols,4))!important;height:72px!important}
 body.beat-open .sheet.focus-measure .cnt span{display:none!important}
@@ -842,6 +842,61 @@ body[data-menu="settings"] .msheet{font:inherit}
 #bpm{width:90px!important}#bpm-slider{width:120px!important}
 body.show-count .cnt-label,body.show-count .beat-count{display:block!important;opacity:1!important;fill:#1d6fb8!important}
 body:not(.hide-beat) rect.ph.np{opacity:.45!important}body.beat-inst rect.ph.has-note.np{opacity:.45!important}
+#bpm-m5,#bpm-p5{display:none}
+#bpm-slider{display:none}
+#score{scroll-snap-type:y mandatory}.msheet{scroll-snap-align:start}
+@media(max-width:760px){#bpm{width:70px!important}.bpm-step{width:44px!important;padding:8px 0!important}}
+@media(min-width:761px){body[data-menu="score"] .menu,body[data-menu="list"] .menu,body[data-menu="rhythm"] .menu{position:sticky;top:0;z-index:100;background:#e8edf2}}
+@media(min-width:761px){body[data-menu="score"] .score-panel,body[data-menu="list"] .score-panel,body[data-menu="rhythm"] .score-panel{max-height:60vh;overflow-y:auto}}
+@media(min-width:761px){body[data-menu="score"] .score-panel,body[data-menu="list"] .score-panel,body[data-menu="rhythm"] .score-panel{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px}}
+@media(min-width:761px){body[data-menu="score"] .msheet,body[data-menu="list"] .msheet,body[data-menu="rhythm"] .msheet{width:100%;height:auto}}
+@media(min-width:761px){body[data-menu="score"] .score-panel,body[data-menu="list"] .score-panel,body[data-menu="rhythm"] .score-panel{height:calc(100vh - 260px);scroll-snap-type:y mandatory}body[data-menu="score"] .msheet,body[data-menu="list"] .msheet,body[data-menu="rhythm"] .msheet{scroll-snap-align:start}}
+@media(min-width:761px){body[data-menu="score"] .score-panel,body[data-menu="list"] .score-panel,body[data-menu="rhythm"] .score-panel{height:calc(100vh - 340px)!important}}
+.score-title-line{position:sticky;top:0;z-index:5;background:#fff;padding:6px 0}
+#score-title{position:sticky;top:0;z-index:6;background:#fff;padding:6px 0;text-align:center}
+#score-title{position:sticky!important;top:0;z-index:10;background:#fff}body[data-menu="score"] .score-panel,body[data-menu="list"] .score-panel,body[data-menu="rhythm"] .score-panel{overflow-y:auto}
+#score-title{margin-bottom:12px}.msheet:first-of-type{margin-top:8px}
+#score{padding-top:48px!important}
+#score-title{position:static!important}#score{padding-top:12px!important}
+#score-title{position:sticky!important;top:0;height:36px;z-index:20;background:#fff}#score{padding-top:0!important}
+#score-title{display:none!important}
+body[data-menu="edit"] #score-name-bar{display:none!important}
+#score-name-bar{font-size:18px}
+#edit-bpm{width:70px!important}#edit-bpm-dn,#edit-bpm-up{width:40px;padding:8px 0}
+@media(max-width:760px){#sub-edit label{width:48%!important;display:inline-block}}
+label:has(#edit-bpm){display:flex!important;flex-direction:row;align-items:center;gap:6px}
+#sub-edit{display:flex;flex-wrap:wrap;gap:10px}#sub-edit>label{flex:1 1 200px}
+@media(max-width:760px){#sub-edit>label{flex:1 1 44%!important;min-width:0}}
+@media(max-width:760px){label:has(#tr-on){display:flex!important;flex-direction:row;align-items:center;gap:8px;white-space:nowrap}}
+@media(max-width:760px){#sub-play{display:flex;flex-wrap:wrap;gap:10px}#sub-play>*{flex:1 1 44%;min-width:0}}
+@media(max-width:760px) and (orientation:portrait){label:has(#bpm),label:has(#play-view){flex:1 1 44%!important}}
+@media(max-width:760px) and (orientation:portrait){#sub-edit>label{flex:1 1 44%!important}}
+@media(max-width:760px) and (orientation:portrait){label:has(#tsig){flex:0 1 38%!important}}
+@media(max-width:760px) and (orientation:portrait){label:has(#tsig){flex:0 1 30%!important}}
+@media(max-width:760px) and (orientation:portrait){#score-name-bar{position:sticky;top:0;z-index:30}.score-panel{scroll-snap-type:y mandatory}.msheet{scroll-snap-align:start}}
+@media(max-width:760px) and (orientation:portrait){.score-panel{height:55vh;overflow-y:auto}}
+@media(max-width:760px){body[data-menu="edit"] #tr-status{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:1.4em}}
+#tr-status{min-height:1.4em}
+body[data-menu="help"] #score-name-bar{display:none!important}
+.focus .sheet,.focus .score-panel{max-height:var(--focus-h,420px);overflow-y:auto}
+label:has(#note-scale),label:has(#focus-height){display:inline-block;width:48%;vertical-align:top}
+.sheet{max-height:var(--grid-h,420px);overflow-y:auto}
+label:has(#note-scale),label:has(#grid-height){display:inline-flex!important;align-items:center;gap:8px;width:48%}
+rect.ph.np{fill:#facc15!important}rect.ph.np[data-div="4"]{fill:#ef4444!important}
+label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#metro-on){display:inline-flex!important;align-items:center;gap:6px;font-size:16px;margin-right:14px}
+label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#metro-on){border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;background:#fff;cursor:pointer}label:has(#inst-sound) input,label:has(#kct-voice) input,label:has(#count-voice) input,label:has(#metro-on) input{display:none}
+label:has(#inst-sound:checked),label:has(#kct-voice:checked),label:has(#count-voice:checked),label:has(#metro-on:checked){background:#2563eb!important;color:#fff!important}
+label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#metro-on){min-width:110px;justify-content:center;text-align:center}
+label:has(#inst-sound){opacity:1!important;color:#111827!important;font-weight:400}
+label:has(#note-scale),label:has(#grid-height){display:none!important}body.show-edit-settings label:has(#note-scale),body.show-edit-settings label:has(#grid-height){display:inline-flex!important}
+label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#metro-on){vertical-align:top;align-items:flex-start}
+label:has(#metro-div){display:inline-flex!important;align-items:center;gap:6px;vertical-align:top;margin-left:10px}
+@media(max-width:760px){label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#metro-on){width:44%!important;margin:4px}}
+label:has(#kct-show),label:has(#count-show),label:has(#stick-show),label:has(#beat-show){display:inline-flex!important;align-items:center;justify-content:center;min-width:110px;border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;background:#fff;cursor:pointer;margin-right:10px}label:has(#kct-show) input,label:has(#count-show) input,label:has(#stick-show) input,label:has(#beat-show) input{display:none}label:has(#kct-show:checked),label:has(#count-show:checked),label:has(#stick-show:checked),label:has(#beat-show:checked){background:#2563eb!important;color:#fff!important}@media(max-width:760px){label:has(#kct-show),label:has(#count-show),label:has(#stick-show),label:has(#beat-show){width:44%!important;margin:4px}}
+select{border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px}
+label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#metro-on),label:has(#kct-show),label:has(#count-show),label:has(#stick-show),label:has(#beat-show){border:none!important;background:none!important;color:inherit!important;min-width:auto!important;width:auto!important;padding:6px!important}label:has(#inst-sound) input,label:has(#kct-voice) input,label:has(#count-voice) input,label:has(#metro-on) input,label:has(#kct-show) input,label:has(#count-show) input,label:has(#stick-show) input,label:has(#beat-show) input{display:inline-block!important}
+label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#metro-on),label:has(#kct-show),label:has(#count-show),label:has(#stick-show),label:has(#beat-show){display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px;margin:6px 14px 6px 0!important}label:has(#count-voice:checked){background:none!important;color:inherit!important}
+label:has(:checked){background:none!important;color:inherit!important}
 </style><body class="hide-sub mode-play">
 <main>
 
@@ -865,7 +920,7 @@ body:not(.hide-beat) rect.ph.np{opacity:.45!important}body.beat-inst rect.ph.has
 </div>
 <div class="tr-row">
 <label class="edit-only play-keep play-mode-ctrl" data-help="한 줄에 표시할 마디 수를 선택합니다. 마디 너비는 화면 너비에 맞춰 늘어납니다.">화면 마디수<select id="playview"><option value="1" selected="">1마디</option><option value="2">2마디</option><option value="3">3마디</option><option value="4">4마디</option></select></label>
-<span class="adv" style="font-weight:700">소리: 악기·쿵치따치 음성·1e&a 음성 중 하나, 메트로놈은 동시 가능</span><label class="tr-chk adv" data-help="반복할 때마다 템포를 자동으로 올리는 연습을 설정합니다."><input type="checkbox" id="tr-on"> 템포 자동 상승</label><label class="tr-chk adv" data-help="악기 소리 대신 쿵·치·따를 음성으로 읽습니다."><input type="checkbox" id="kct-voice"> 쿵치따치 음성</label><label class="tr-chk adv" data-help="악기 소리 대신 1 e &amp; a 형식으로 박자를 읽습니다."><input type="checkbox" id="count-voice"> 1e&amp;a 음성</label><label class="tr-chk adv" data-help="박자마다 파란색으로 표시하고 메트로놈 소리를 냅니다."><input type="checkbox" id="metro-on"> 메트로놈</label><label class="adv" data-help="메트로놈 간격입니다. 4비트는 박마다 한 번(1·2·3·4), 8비트는 박마다 두 번(1·&·2·&), 16비트는 박마다 네 번(1·e·&·a) 표시하고 소리 냅니다.">메트로놈 간격<select id="metro-div"><option value="4">4비트</option><option value="8">8비트</option><option value="16">16비트</option></select></label><span class="adv" style="font-weight:700">화면 표시: 글자·막대·운지 동시 가능, 간격 4·8·16비트</span><label class="tr-chk adv" data-help="악보 아래에 쿵·치·따 글자를 표시합니다. 소리와 별개입니다."><input type="checkbox" id="kct-show"> 쿵치따치 표시</label><label class="tr-chk adv" data-help="악보에 1 e & a 글자를 표시합니다. 소리와 별개입니다."><input type="checkbox" id="count-show"> 박자 글자</label><label class="tr-chk adv" data-help="재생 악보에 R/L 운지를 표시할지 고릅니다."><input type="checkbox" id="stick-show"> 운지 표시</label><label class="tr-chk adv" data-help="재생 중 노란색 박자 표시를 켜거나 끕니다."><input type="checkbox" id="beat-show"> 박자 막대</label><label class="adv" data-help="박자 표시 방식입니다. 비트별은 노란 막대, 악기별은 지금 치는 악기 음표만 빨갛게 표시합니다.">표시 방식<select id="beat-mode"><option value="beat">비트별</option><option value="inst">악기별</option></select></label><label class="adv" data-help="박자 표시 간격입니다. 4비트는 박마다, 8비트는 박마다 두 번, 16비트는 박마다 네 번 표시합니다.">박자 간격<select id="beat-div"><option value="4">4비트</option><option value="8">8비트</option><option value="16" selected="">16비트</option></select></label>
+<span class="adv" style="font-weight:700">소리</span><label class="tr-chk adv" data-help="반복할 때마다 템포를 자동으로 올리는 연습을 설정합니다."><input type="checkbox" id="tr-on"> 템포 자동 상승</label><label class="tr-chk adv" data-help="악기 소리 대신 쿵·치·따를 음성으로 읽습니다."><input type="checkbox" id="kct-voice"> 쿵치따치</label><label class="tr-chk adv" data-help="악기 소리 대신 1 e &amp; a 형식으로 박자를 읽습니다."><input type="checkbox" id="count-voice"> 1e&amp;a</label><label class="tr-chk adv" data-help="박자마다 파란색으로 표시하고 메트로놈 소리를 냅니다."><input type="checkbox" id="metro-on"> 메트로놈</label><label class="adv" data-help="메트로놈 간격입니다. 4비트는 박마다 한 번(1·2·3·4), 8비트는 박마다 두 번(1·&·2·&), 16비트는 박마다 네 번(1·e·&·a) 표시하고 소리 냅니다.">메트로놈 간격<select id="metro-div"><option value="4">4비트</option><option value="8">8비트</option><option value="16">16비트</option></select></label><span class="adv" style="font-weight:700">화면</span><label class="tr-chk adv" data-help="악보 아래에 쿵·치·따 글자를 표시합니다. 소리와 별개입니다."><input type="checkbox" id="kct-show"> 쿵치따치</label><label class="tr-chk adv" data-help="악보에 1 e & a 글자를 표시합니다. 소리와 별개입니다."><input type="checkbox" id="count-show"> 1e&a</label><label class="tr-chk adv" data-help="재생 악보에 R/L 운지를 표시할지 고릅니다."><input type="checkbox" id="stick-show"> R/L</label><label class="tr-chk adv" data-help="재생 중 노란색 박자 표시를 켜거나 끕니다."><input type="checkbox" id="beat-show"> 메트로놈</label><label class="adv" data-help="박자 표시 방식입니다. 비트별은 노란 막대, 악기별은 지금 치는 악기 음표만 빨갛게 표시합니다.">표시 방식<select id="beat-mode"><option value="beat">비트별</option><option value="inst">악기별</option></select></label><label class="adv" data-help="박자 표시 간격입니다. 4비트는 박마다, 8비트는 박마다 두 번, 16비트는 박마다 네 번 표시합니다.">메트로놈 간격<select id="beat-div"><option value="4">4비트</option><option value="8">8비트</option><option value="16" selected="">16비트</option></select></label>
 </div>
 <div class="rep-pick adv" data-help="반복 재생할 마디 구간을 고릅니다. 전체를 누르면 전체 악보를 반복합니다."><span class="rep-pick-label">반복 구간</span><span class="rep-controls"><select id="rep-from" aria-label="반복 시작 마디"></select><span>~</span><select id="rep-to" aria-label="반복 끝 마디"></select><button type="button" id="rep-clear">전체</button></span></div>
 <details class="tr-more adv" id="tr-more" open="">
@@ -912,11 +967,11 @@ body:not(.hide-beat) rect.ph.np{opacity:.45!important}body.beat-inst rect.ph.has
 <div class="title-bar"><label style="display:contents" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label><label class="mode-pick" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다. 어느 메뉴에서든 바꿀 수 있습니다.">편집 방식<select id="mode"><option value="score">악보</option><option value="grid" selected="">격자</option></select></label><span class="undo-pick"><button type="button" class="undo-btn" data-help="직전 편집 상태로 되돌립니다. PC에서는 Ctrl+Z를 눌러도 됩니다." disabled>↩<span class="undo-txt"> 되돌리기</span></button><button type="button" class="redo-btn" data-help="되돌린 편집을 다시 적용합니다. PC에서는 Ctrl+Y를 눌러도 됩니다." disabled>↪<span class="undo-txt"> 다시하기</span></button></span></div>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><div id="score-title" style="font-weight:700;font-size:1.1rem;margin-bottom:6px"></div><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V24.9</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V47.7</span></h2>
 <nav class="help-toc" aria-label="도움말 목차"><button type="button" onclick="showHelpSection('help-notation',this)">표시 기능</button><button type="button" onclick="showHelpSection('help-play',this)">재생</button><button type="button" onclick="showHelpSection('help-edit',this)">편집</button><button type="button" onclick="showHelpSection('help-score',this)">악보</button><button type="button" onclick="showHelpSection('help-list',this)">목록</button><button type="button" onclick="showHelpSection('help-learn',this)">학습</button></nav><button type="button" class="help-all" onclick="showHelpSection('all',this)">전체</button>
 <h3 id="help-basic">기본 기능 / 고급 기능</h3>
 <p><b>기본 기능</b>은 쉬운 모드에서 바로 쓰는 기능입니다. 재생·정지, 템포 조절, 화면 마디수, 격자·악보 편집, 악보 저장·읽기·악보공유, 목록 추가·삭제·백업·목록공유, 학습의 기본리듬·장르·루디먼트 선택이 여기에 들어갑니다.</p>
-<p><b>고급 기능</b>은 설정에서 고급 모드를 켜면 나타납니다. 템포 자동 상승, 쿵치따치 음성, 1e&a 음성, 메트로놈과 메트로놈 간격(4비트·8비트·16비트), 운지 표시, 반복 구간이 여기에 들어갑니다.</p>
+<p><b>고급 기능</b>은 설정에서 고급 모드를 켜면 나타납니다. 템포 자동 상승, 쿵치따치, 1e&a, 메트로놈과 메트로놈 간격(4비트·8비트·16비트), 운지, 반복 구간이 여기에 들어갑니다.</p>
 <p>아래부터는 메뉴별 상세 기능 설명입니다.</p>
 <h3 id="help-notation">이 앱으로 표시할 수 있는 드럼 악보</h3>
 <p>격자 방식과 표준 악보 방식으로 같은 악보를 표시하고 편집할 수 있습니다.</p>
@@ -1046,7 +1101,7 @@ body:not(.hide-beat) rect.ph.np{opacity:.45!important}body.beat-inst rect.ph.has
 </div>
 </main>
 <script>window.INIT={"title":"새악보","bpm":50,"tr":{"on":false,"from":60,"to":100,"step":5,"reps":4,"end":"keep","click":true,"cin":true},"m":1,"res":16,"g":{"cr":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rd":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rb":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"hh":[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],"oh":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"hf":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],"ft":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"kd":[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]},"ls":1,"le":0,"rep":[],"playView":4,"displayLines":1,"stickMeasures":[],"stickHands":{"cr":["","","","","","","","","","","","","","","",""],"rd":["","","","","","","","","","","","","","","",""],"rb":["","","","","","","","","","","","","","","",""],"hh":["","","","","","","","","","","","","","","",""],"oh":["","","","","","","","","","","","","","","",""],"hf":["","","","","","","","","","","","","","","",""],"t1":["","","","","","","","","","","","","","","",""],"t2":["","","","","","","","","","","","","","","",""],"sn":["","","","","","","","","","","","","","","",""],"ft":["","","","","","","","","","","","","","","",""],"kd":["","","","","","","","","","","","","","","",""]},"lastSelected":["","","","","","","","","","","","","","","",""]}</script><script id="app">
-function showHelpSection(id,btn){var panel=document.getElementById('help-panel');if(!panel)return;var body=panel.querySelector('.help-body');if(!body){body=document.createElement('div');body.className='help-body';Array.prototype.slice.call(panel.children).forEach(function(el){if(!el.classList.contains('help-toc')&&!el.classList.contains('help-all')&&el.tagName!=='H2')body.appendChild(el)});panel.appendChild(body)}panel=body;var cur='';Array.prototype.forEach.call(panel.children,function(el){if(el.classList.contains('help-toc')||el.classList.contains('help-all')){el.style.display='';return}if(id==='none'){el.style.display='none';return}if(el.tagName==='H2'||el.classList.contains('help-top')){el.style.display='';return}if(el.tagName==='H3')cur=el.id||'';el.style.display=(id==='all'||cur===id)?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#help-panel .help-toc button,#help-panel .help-all'),function(b){b.classList.toggle('on',b===btn)});if(id!=='none'){panel.scrollTop=0;window.scrollTo(0,0)}}
+function showHelpSection(id,btn){var panel=document.getElementById('help-panel');if(!panel)return;var body=panel.querySelector('.help-body');if(!body){body=document.createElement('div');body.className='help-body';Array.prototype.slice.call(panel.children).forEach(function(el){if(!el.classList.contains('help-toc')&&!el.classList.contains('help-all')&&el.tagName!=='H2')body.appendChild(el)});panel.appendChild(body)}panel=body;var cur='';Array.prototype.forEach.call(panel.children,function(el){if(el.classList.contains('help-toc')||el.classList.contains('help-all')){el.style.display='';return}if(id==='none'){el.style.display='none';return}if(el.tagName==='H2'||el.classList.contains('help-top')){el.style.display='';return}if(el.tagName==='H3')cur=el.id||'';el.style.display=(id==='all'||cur===id)?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#help-panel .help-toc button,#help-panel .help-all'),function(b){b.classList.toggle('on',id!=='none'&&b===btn);b.style.setProperty('background',id!=='none'&&b===btn?'#2563eb':'#fff','important');b.style.color=id!=='none'&&b===btn?'#fff':'#111'});if(id!=='none'){panel.scrollTop=0;window.scrollTo(0,0)}}
 showHelpSection('none');
 
 const APP_SNAP="<!DOCTYPE html>"+document.documentElement.outerHTML;
@@ -1093,7 +1148,7 @@ document.addEventListener("touchend",e=>{
   if(next!==SHOW_M){SHOW_M=next;render();score();msg((SHOW_M+1)+"마디/"+S.m+"마디입니다. 위로 쓸면 다음 마디, 아래로 쓸면 이전 마디입니다.")}
  }
 },{passive:true});
-function openFocus(m){if(!canEdit||playMode||FOCUS_M>=0||!isPortraitPhone())return;FOCUS_M=m;FOCUS_P=0;FOCUS_B=-1;FOCUS_FULL=true;syncFocusUI();render();score();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}msg((m+1)+"마디 집중 편집입니다. 처음에는 "+focusBeats()+"박 전체가 보이며, 마디 번호를 누르면 2박씩, 다시 누르면 전체로 돌아갑니다. 좌우로 쓸면 박자, 위아래로 쓸면 마디가 이동합니다. 박자 숫자를 누르면 1박자만 크게 열립니다.")}
+function openFocus(m){if(!canEdit||playMode||FOCUS_M>=0||!isPortraitPhone())return;MODE="grid";if($("mode"))$("mode").value="grid";applyMode();FOCUS_M=m;FOCUS_P=0;FOCUS_B=-1;FOCUS_FULL=true;syncFocusUI();render();score();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}msg("편집 메뉴입니다. 악보를 만들고 수정할 수 있습니다.")}
 function closeFocus(){if(FOCUS_M<0)return;FOCUS_M=-1;FOCUS_B=-1;FOCUS_P=0;FOCUS_FULL=true;syncFocusUI();render()}
 function toggleFocusFull(){if(FOCUS_M<0||FOCUS_B>=0)return;FOCUS_FULL=!FOCUS_FULL;if(!FOCUS_FULL)FOCUS_P=0;syncFocusUI();render();score();msg(FOCUS_FULL?(FOCUS_M+1)+"마디 "+focusBeats()+"박 전체 표시입니다.":(FOCUS_M+1)+"마디 2박 표시입니다. 박자 번호를 누르면 1박만 보입니다.")}
 function focusStep(d){if(FOCUS_M<0)return;if(FOCUS_B>=0){const t=FOCUS_M*focusBeats()+FOCUS_B+d;if(t<0||t>=S.m*focusBeats())return;FOCUS_M=Math.floor(t/focusBeats());FOCUS_B=t%focusBeats()}else{const t=FOCUS_M*focusPages()+FOCUS_P+d;if(t<0||t>=S.m*focusPages())return;FOCUS_M=Math.floor(t/focusPages());FOCUS_P=t%focusPages()}syncFocusUI();render();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}}
@@ -1269,13 +1324,10 @@ window.addEventListener("touchmove",()=>{USER_SCROLL_AT=Date.now()},{passive:tru
 window.addEventListener("wheel",()=>{USER_SCROLL_AT=Date.now()},{passive:true});
 function autoScrollToMeasure(mNum){
  if(!playing)return;
- if(Date.now()-USER_SCROLL_AT<4000)return;
  const rows=document.querySelectorAll("#score .msheet[data-measures]");
  for(const row of rows){
-  if(row.dataset.measures.split(",").map(Number).includes(mNum)){
-   if(LAST_SCROLL_ROW!==row.dataset.measures){LAST_SCROLL_ROW=row.dataset.measures;row.scrollIntoView({behavior:"auto",block:"start"})}
-   return;
-  }
+  const cur=row.dataset.measures.split(",").map(Number).includes(mNum);
+  row.style.display=cur?"":"none";
  }
 }
 function getVisibleMeasures(){
@@ -1335,9 +1387,9 @@ function rebuildStickings(){
 }
 function stickingSvg(laneId,i,x,y,pdfMode,minX){
  if(laneId==="kd"||laneId==="hf")return "";
- if(!isStickingMeasure(Math.floor(i/STEPS)+1)&&!(typeof playMode!=="undefined"&&playMode))return "";
+ if(STICK_MEASURES.length&&!isStickingMeasure(Math.floor(i/STEPS)+1))return "";if(!isStickingMeasure(Math.floor(i/STEPS)+1)&&!(typeof playMode!=="undefined"&&playMode)&&!document.getElementById("stick-show")?.checked)return "";
  let hand=stickingHandAt(laneId,i);
- if(!hand&&typeof playMode!=="undefined"&&playMode){let c=0;for(let j=0;j<=i;j++){if(["cr","rd","rb","hh","oh","t1","t2","sn","ft"].some(id=>S.g[id]&&S.g[id][j]))c++}hand=c%2?"R":"L"}
+ if(!hand&&((typeof playMode!=="undefined"&&playMode)||document.getElementById("stick-show")?.checked)){let c=0;for(let j=0;j<=i;j++){if(["cr","rd","rb","hh","oh","t1","t2","sn","ft"].some(id=>S.g[id]&&S.g[id][j]))c++}hand=c%2?"R":"L"}
  const labelY=y+(pdfMode&&laneId==="cr"?10:3);
  const gl=graceLayout(laneId,S.g[laneId][i],x,minX),off=gl.gc?14:9;return hand?'<text data-stick-lane="'+laneId+'" data-stick-index="'+i+'" x="'+(x+off)+'" y="'+labelY+'" text-anchor="middle" font-size="9" font-weight="700" fill="#c0432b" stroke="none">'+hand+'</text>':"";
 }
@@ -1408,7 +1460,7 @@ function render(){
  for(let m=0;m<S.m;m++){
   const d=document.createElement("div");d.dataset.measures=String(m+1);d.className="sheet"+(isMeasureLoop(m+1)?" loop":"")+(S.res===32?" res32":"")+(m===FOCUS_M?" focus-measure":"");const R=S.res,pb=R/4,Rlim=S.sig==="2/4"?R/2:(S.sig==="3/4"||S.sig==="6/8")?R*3/4:R;d.style.setProperty("--cw",{4:"64px",8:"44px",16:"30px",32:"19px"}[R]);d.style.setProperty("--focus-cols",Rlim);d.style.setProperty("--beat-cols",pb);d.style.setProperty("--page-cols",pb*Math.min(2,Math.max(1,(S.sig==="2/4"?2:(S.sig==="3/4"||S.sig==="6/8")?3:4)-FOCUS_P*2)));
   const mh=document.createElement("div");mh.className="mhead";
-  const mTitle=document.createElement("b");mTitle.className="mtitle";mTitle.title="눌러서 집중 편집";mTitle.textContent=(m+1)+"마디"+(document.body.dataset.menu==="settings"?"":"/"+S.m+"마디")+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");mTitle.onclick=()=>{if(FOCUS_M===m)toggleFocusFull();else openFocus(m)};
+  const mTitle=document.createElement("b");mTitle.className="mtitle";mTitle.title="눌러서 집중 편집";mTitle.textContent=(m+1)+"마디"+(document.body.dataset.menu==="settings"||FOCUS_M>=0?"":"/"+S.m+"마디")+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");mTitle.onclick=()=>{if(FOCUS_M===m){FOCUS_B=-1;FOCUS_FULL=true;FOCUS_P=0;syncFocusUI();render();score()}else openFocus(m)};
   mh.append(mTitle,measureEndIcons(m));
   d.appendChild(mh);
   const c=document.createElement("div");c.className="cnt";
@@ -1592,7 +1644,7 @@ function tick(){
  if(c.state!=="running")return;if(nb<c.currentTime)nb=c.currentTime+.03;
  while(nb<c.currentTime+.15){
   const i=steps[idxPos],at=nb;
-  if(!KCT_VOICE&&!COUNT_VOICE)LANES.forEach(l=>{const v=S.g[l.id][i];if(v)hit(l.id,at,v,noteDur(l.id,i)?noteDur(l.id,i)*60/S.bpm/BPB:0)});
+  if(!KCT_VOICE&&!COUNT_VOICE&&!METRO)LANES.forEach(l=>{const v=S.g[l.id][i];if(v)hit(l.id,at,v,noteDur(l.id,i)?noteDur(l.id,i)*60/S.bpm/BPB:0)});
   if(i%BPB===0)(S.tuplets||[]).filter(t=>t.m===Math.floor(i/STEPS)&&t.beat===(i%STEPS)/BPB).forEach(t=>{t.steps.forEach((on,k)=>{if(on){const p=tupletStrokeParts(t.lane,on);hit(p.lane,at+k/t.n*60/S.bpm,p.value)}})});
   if(((TR.on&&TR.click)&&i%BPB===0)||(METRO&&i%(BPB*4/METRO_DIV)===0))clickSnd(c,at,i%STEPS===0);
   setTimeout(()=>mark(i),Math.max(0,(at-c.currentTime)*1000));
@@ -1634,7 +1686,7 @@ function applyEditState(){
  else $("score").classList.toggle("ro",MODE!="score");
 }
 function stopPlaybackOnly(){
- if(playing){playing=false;clearInterval(timer);timer=null;LAST_SCROLL_ROW=null;mark(-1);$("play").textContent="▶ 시작";trStatus();if(TR.run){TR.run=false;TR.halt=false;S.bpm=TR.base;$("bpm").value=S.bpm;trStatus();score()}}
+ if(playing){playing=false;clearInterval(timer);timer=null;LAST_SCROLL_ROW=null;document.querySelectorAll("#score .msheet").forEach(r=>r.style.display="");mark(-1);$("play").textContent="▶ 시작";trStatus();if(TR.run){TR.run=false;TR.halt=false;S.bpm=TR.base;$("bpm").value=S.bpm;trStatus();score()}}
 }
 function enterPlayMode(mText){
  if(FOCUS_M>=0){FOCUS_M=-1;FOCUS_B=-1;FOCUS_P=0;syncFocusUI()}
@@ -1675,7 +1727,7 @@ $("playview").onchange=()=>{
 };
 let WAS_LANDSCAPE=isLandscapePhone();window.addEventListener("resize",()=>{clearTimeout(PLAY_RESIZE_TIMER);PLAY_RESIZE_TIMER=setTimeout(()=>{const land=isLandscapePhone();if(playMode&&(measuresPerRow()!==PLAY_COLS||land!==WAS_LANDSCAPE)){LAST_SCROLL_ROW=null;score()}WAS_LANDSCAPE=land},120)});
 function sync(){S.title=($("title")&&$("title").value.trim())||"제목 없음";S.bpm=Math.min(240,Math.max(40,+($("bpm")&&$("bpm").value)||100))}
-$("bpm").oninput=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();if($("edit-bpm"))$("edit-bpm").value=S.bpm;score()};$("title").oninput=()=>{sync();score()};
+$("bpm").oninput=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();if($("edit-bpm"))$("edit-bpm").value=S.bpm;clearTimeout(window._bpmT);window._bpmT=setTimeout(score,300)};$("title").oninput=()=>{sync();score()};
 $("bpm").onchange=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();$("bpm").value=S.bpm;score()};$("title").onchange=()=>{sync();score()};
 $("play").onclick=()=>{sync();toggle()};
 document.addEventListener("keydown",e=>{
@@ -1937,7 +1989,7 @@ it.forEach(a=>{if(a.accent)s+='<text x="'+(sx(a)+6)+'" y="'+(by-7)+'" text-ancho
    o+='<line x1="'+(mx+MW)+'" y1="'+y0+'" x2="'+(mx+MW)+'" y2="'+(y0+32)+'" stroke-width="'+(loopBar||m==S.m-1?3.5:2.4)+'"'+(loopBar?' stroke="#c0432b"':'')+'/>';
    const up=[],dn=[];
    for(let t=0;t<steps;t++){const i=m*STEPS+t,hs=[];
-    o+='<rect class="ph'+(LANES.some(l=>S.g[l.id]&&S.g[l.id][i])?' has-note':'')+'" data-div="'+(t%BPB===0?4:t%4===0?8:16)+'" data-i="'+i+'" x="'+(X(t)-sw/2)+'" y="'+(y0-38)+'" width="'+sw+'" height="98" fill="#f3c14a" opacity="0" stroke="none"/>';if(t%2===0)o+='<rect class="metro" data-div="'+(t%BPB===0?4:t%4===0?8:16)+'" data-i="'+i+'" x="'+(X(t)-sw/2)+'" y="'+(y0-38)+'" width="'+sw+'" height="98" fill="#2b7fff" opacity="0" stroke="none"/>';
+    o+='<rect class="ph'+(LANES.some(l=>S.g[l.id]&&S.g[l.id][i])?' has-note':'')+'" data-div="'+(t%BPB===0?4:t%4===0?8:16)+'" data-i="'+i+'" x="'+(X(t)-sw/2)+'" y="'+(y0-38)+'" width="'+sw+'" height="98" fill="#f3c14a" opacity="0" stroke="none"/>';if(t%2===0)o+='<rect class="metro-on" data-div="'+(t%BPB===0?4:t%4===0?8:16)+'" data-i="'+i+'" x="'+(X(t)-sw/2)+'" y="'+(y0-38)+'" width="'+sw+'" height="98" fill="#2b7fff" opacity="0" stroke="none"/>';
     if(t%kq==0){
      const q=t%BPB,lbl=q==0?(Math.floor(t/BPB)+1):(q===4?"&amp;":S.res>=16&&q===2?"e":S.res>=16&&q===6?"a":"");
      if(!pdfMode)o+='<text class="beat-count" x="'+X(t)+'" y="42" text-anchor="middle" font-size="11" font-weight="'+(q==0?"700":"500")+'" fill="'+(q==0?"#1c2b3a":"#6a7a89")+'" stroke="none">'+lbl+'</text>';
@@ -2015,7 +2067,7 @@ function score(){if($("score-title"))$("score-title").innerHTML='<span style="fl
    const wrap=document.createElement("div");
    wrap.className="msheet"+(isMeasureLoop(mNum)?" loop":"")+(m===FOCUS_M?" focus-measure":"");wrap.dataset.measures=String(mNum);
    const mh=document.createElement("div");mh.className="mhead";
-   const b=document.createElement("b");b.className="mtitle";b.title="눌러서 집중 편집";b.textContent=mNum+"마디"+(document.body.dataset.menu==="settings"?"":"/"+S.m+"마디")+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");b.onclick=()=>{if(FOCUS_M===m)toggleFocusFull();else openFocus(m)};
+   const b=document.createElement("b");b.className="mtitle";b.title="눌러서 집중 편집";b.textContent=mNum+"마디"+(document.body.dataset.menu==="settings"||FOCUS_M>=0?"":"/"+S.m+"마디")+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");b.onclick=()=>{if(FOCUS_M===m)toggleFocusFull();else openFocus(m)};
    mh.append(b,measureEndIcons(m));
    wrap.append(mh);
    const svgBox=document.createElement("div");
@@ -2183,7 +2235,7 @@ $("score").addEventListener("click",e=>{
 });
 
 if($("focus-title"))$("focus-title").onclick=()=>{if(FOCUS_B>=0)closeBeat();else toggleFocusFull()};
-$("focus-close").onclick=()=>{if(FOCUS_B>=0)closeBeat();else{closeFocus();msg("집중 편집을 닫았습니다.")}};
+$("focus-close").onclick=()=>{closeFocus();msg("집중 편집을 닫았습니다.")};
 $("focus-mode").onclick=()=>{MODE=MODE==="grid"?"score":"grid";applyMode();render();const box=MODE==="grid"?$("sheet"):document.querySelector(".score-panel");if(box){box.scrollTop=0;box.scrollLeft=0}};
 $("score").addEventListener("contextmenu",e=>{if(e.target.closest(".msheet svg"))e.preventDefault()});
 function shiftRepForInsert(atMeasure1Based){
@@ -2330,7 +2382,7 @@ $("pdfb").onclick=async()=>{sync();const b=$("pdfb");
 ["tr-on","tr-from","tr-to","tr-step","tr-reps","tr-end","tr-click","tr-cin","kct-voice"].forEach(id=>{const e=$(id);if(e)e.addEventListener("change",()=>{if(TR.run&&(id==="tr-from"||id==="tr-on")){if(id==="tr-on")$(id).checked=true;else $(id).value=TR.from;return}trRead()})});
 if($("kct-voice"))$("kct-voice").addEventListener("change",e=>{KCT_VOICE=e.target.checked;if(KCT_VOICE&&$("count-voice")){$("count-voice").checked=false;COUNT_VOICE=false}document.body.classList.toggle("kct-voice",KCT_VOICE||COUNT_VOICE);document.body.classList.toggle("count-voice",COUNT_VOICE);score()});
 if($("count-voice"))$("count-voice").addEventListener("change",e=>{COUNT_VOICE=e.target.checked;if(COUNT_VOICE&&$("kct-voice")){$("kct-voice").checked=false;KCT_VOICE=false}document.body.classList.toggle("kct-voice",KCT_VOICE||COUNT_VOICE);document.body.classList.toggle("count-voice",COUNT_VOICE);score()});
-if($("metro-on"))$("metro-on").addEventListener("change",e=>{METRO=e.target.checked;document.body.classList.toggle("metro",METRO);score()});
+if($("metro-on"))$("metro-on").addEventListener("change",e=>{METRO=e.target.checked;document.body.classList.toggle("metro-on",METRO);score()});
 if($("metro-div"))$("metro-div").addEventListener("change",e=>{METRO_DIV=+e.target.value;document.body.dataset.metroDiv=String(METRO_DIV);score()});document.body.dataset.metroDiv="4";
 if($("stick-show"))$("stick-show").addEventListener("change",e=>{document.body.classList.toggle("hide-sticking",!e.target.checked);score()});
 if($("note-scale")){$("note-scale").value=NOTE_SCALE;document.documentElement.style.setProperty("--score-scale",NOTE_SCALE);$("note-scale").addEventListener("change",e=>{NOTE_SCALE=Math.max(50,Math.min(200,+e.target.value||130));e.target.value=NOTE_SCALE;localStorage.setItem("sticknbeatScoreScale",String(NOTE_SCALE));document.documentElement.style.setProperty("--score-scale",NOTE_SCALE);render();score()})}
@@ -2352,7 +2404,7 @@ if($("count-show"))$("count-show").addEventListener("change",e=>document.body.cl
 {const sp=$("settings-panel");[...sp.children].forEach(el=>{if(el.tagName!=="BUTTON"&&el.textContent!=="▶ 미리보기"&&!el.querySelector("button"))el.style.display="none"})}
 {const sp=$("settings-panel");const adv=$("adv-mode");if(adv){const lab=adv.closest("label");lab.style.display="";sp.insertBefore(lab,sp.children[1]||null)}}
 {const sp=$("settings-panel");const prev=[...sp.querySelectorAll("button")].find(b=>b.textContent.includes("미리보기"));const adv=$("adv-mode");if(prev&&adv){const row=document.createElement("div");row.style.cssText="display:flex;gap:8px;align-items:center";prev.style.width="50%";row.appendChild(prev);row.appendChild(adv.closest("label"));sp.prepend(row)}}
-{const sel=$("adv-mode");if(sel){sel.style.display="none";const mk=(v,t)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.style.cssText="padding:8px 14px;font-weight:700";b.addEventListener("click",()=>{sel.value=v;sel.dispatchEvent(new Event("change"));upd()});sel.parentNode.appendChild(b);return b};const b0=mk("0","초보자"),b1=mk("1","숙련자");const upd=()=>{b0.style.opacity=sel.value==="0"?"1":".5";b1.style.opacity=sel.value==="1"?"1":".5"};upd()}}
+{const sel=$("adv-mode");if(sel){sel.style.display="none";const mk=(v,t)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.style.cssText="padding:8px 14px;font-weight:700";b.addEventListener("click",()=>{sel.value=v;sel.dispatchEvent(new Event("change"));upd()});sel.parentNode.appendChild(b);return b};const b0=mk("0","초보자"),b1=mk("1","숙련자");const upd=()=>{b0.style.opacity="1";b1.style.opacity="1";b0.style.background=sel.value==="0"?"#2563eb":"#fff";b0.style.color=sel.value==="0"?"#fff":"#111";b1.style.background=sel.value==="1"?"#2563eb":"#fff";b1.style.color=sel.value==="1"?"#fff":"#111"};upd()}}
 {const t=$("title");if(t&&!$("edit-bpm")){const lab=document.createElement("label");lab.innerHTML='템포<input type="number" id="edit-bpm" min="40" max="240" value="50" style="width:80px">';const res=$("res");res.closest("label").before(lab);lab.querySelector("input").addEventListener("input",e=>setBpm(e.target.value))}}
 {const bpm=$("bpm");if(bpm){const wrap=document.createElement("span");wrap.innerHTML='<button type="button" id="bpm-m5">-5</button><input type="range" id="bpm-slider" min="40" max="240" value="50" style="width:140px;vertical-align:middle"><button type="button" id="bpm-p5">+5</button>';bpm.after(wrap);const set=v=>{bpm.value=Math.min(240,Math.max(40,v));wrap.querySelector("#bpm-slider").value=bpm.value;bpm.dispatchEvent(new Event("input"))};wrap.querySelector("#bpm-m5").onclick=()=>set(+bpm.value-5);wrap.querySelector("#bpm-p5").onclick=()=>set(+bpm.value+5);wrap.querySelector("#bpm-slider").oninput=e=>set(+e.target.value)}}
 let CURMENU="practice";
@@ -2456,7 +2508,7 @@ function holdRepeat(btn,d){
  if(!btn)return;
  let t1=null,t2=null;
  const stop=()=>{clearTimeout(t1);clearInterval(t2);t1=t2=null};
- btn.addEventListener("pointerdown",e=>{e.preventDefault();stop();bpmStep(d);t1=setTimeout(()=>{t2=setInterval(()=>bpmStep(d),70)},420)});
+ btn.addEventListener("pointerdown",e=>{e.preventDefault();stop();bpmStep(d);t1=setTimeout(()=>{let iv=160;const tick=()=>{bpmStep(d*10);iv=Math.max(17,iv*0.775);t2=setTimeout(tick,iv)};tick()},420)});
  ["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,stop));
  btn.addEventListener("contextmenu",e=>e.preventDefault());
  btn.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();bpmStep(d)}});
@@ -3066,4 +3118,143 @@ window.addEventListener("hashchange",()=>{loadSharedScoreFromHash();loadSharedLi
  if(window.MutationObserver){new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:["class","hidden"],subtree:true,childList:true});}
  schedule();setTimeout(schedule,300);
 })();
-</script></body></html>
+</script><script>
+(function(){const bar=document.createElement("div");bar.id="score-name-bar";bar.style.cssText="display:flex;justify-content:space-between;padding:8px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;margin:6px 0;font-weight:800";const st=document.querySelector(".score-panel");if(st)st.before(bar);setInterval(()=>{const t=document.getElementById("title");const b=document.getElementById("bpm");bar.innerHTML="<span style=\"flex:1\">♩ = "+(b?b.value:"")+"</span><span style=\"flex:2;text-align:center\">"+(t?t.value:"")+"</span><span style=\"flex:1\"></span>"},500)})();
+</script>
+<script>
+(function(){const i=document.getElementById("edit-bpm");if(!i||document.getElementById("edit-bpm-dn"))return;const mk=(id,txt,d)=>{const b=document.createElement("button");b.type="button";b.id=id;b.textContent=txt;let t;const step=n=>{i.value=Math.min(240,Math.max(40,(parseInt(i.value,10)||50)+n));i.dispatchEvent(new Event("input",{bubbles:true}))};b.addEventListener("pointerdown",e=>{e.preventDefault();step(d);t=setTimeout(()=>{const iv=setInterval(()=>step(d*10),120);b.addEventListener("pointerup",()=>clearInterval(iv),{once:true})},420)});b.addEventListener("pointerup",()=>clearTimeout(t));return b};i.before(mk("edit-bpm-dn","−",-1));i.after(mk("edit-bpm-up","＋",1))})();
+</script>
+<script>
+setInterval(()=>{if(document.body.classList.contains("focus")){const e=document.getElementById("tr-status");if(e)e.textContent="집중편집창에서는 상태창에 “집중편집창입니다.”가 표시됩니다. 집중편집창입니다."}},100);
+</script>
+<script>
+setInterval(()=>{const e=document.getElementById("tr-status");if(e&&document.body.dataset.menu==="edit"&&!document.body.classList.contains("focus"))e.textContent="편집 메뉴입니다. 악보를 만들고 수정할 수 있습니다."},100);
+</script>
+<script>
+document.querySelectorAll(".menu-btn").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.a!=="edit"&&typeof FOCUS_M!=="undefined"&&FOCUS_M>=0){FOCUS_M=-1;FOCUS_B=-1;if(window.syncFocusUI)syncFocusUI();if(window.render)render();if(window.score)score()}}));
+</script>
+<script>
+(function(){const sc=document.getElementById("note-scale");if(!sc||document.getElementById("grid-height"))return;const l=document.createElement("label");l.innerHTML='격자 높이<input type="number" id="grid-height" min="200" max="900" value="420" style="width:80px">';sc.closest("label").after(l);l.querySelector("input").addEventListener("input",e=>{document.documentElement.style.setProperty("--grid-h",e.target.value+"px")})})();
+</script>
+<script>
+document.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const hide=b.textContent.trim()==="재생";["note-scale","grid-height"].forEach(id=>{const e=document.getElementById(id);if(e)e.closest("label").style.setProperty("display",hide?"none":"inline-flex","important")})}));
+</script>
+<script>
+(function(){if(document.getElementById("inst-sound"))return;const h=[...document.querySelectorAll("h3,span,div")].find(e=>e.textContent.trim()==="소리");if(!h)return;const l=document.createElement("label");l.innerHTML='<input type="checkbox" id="inst-sound" checked> 악기';h.after(l)})();
+</script>
+<script>
+["inst-sound","kct-voice","count-voice","metro-on"].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener("change",()=>{if(e.checked)["inst-sound","kct-voice","count-voice","metro-on"].forEach(o=>{if(o!==id){const x=document.getElementById(o);if(x){x.checked=false;x.dispatchEvent(new Event("change",{bubbles:true}))}}})})});
+</script>
+<script>
+(function(){const m=document.getElementById("metro-on"),d=document.getElementById("metro-div");if(!m||!d)return;const f=()=>{d.disabled=!m.checked;d.style.opacity=m.checked?"1":".4"};m.addEventListener("change",f);f()})();
+</script>
+<script>
+["note-scale","grid-height"].forEach(id=>{const e=document.getElementById(id);if(e)e.closest("label").style.setProperty("display","none","important")});
+</script>
+<script>
+document.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(b.textContent.trim()==="편집")document.body.classList.toggle("show-edit-settings");if(b.textContent.trim()==="재생")document.body.classList.remove("show-edit-settings")}));
+</script>
+<script>
+setInterval(()=>{if(!document.body.classList.contains("show-edit-settings"))["note-scale","grid-height"].forEach(id=>{const e=document.getElementById(id);if(e)e.closest("label").style.setProperty("display","none","important")})},50);
+</script>
+<script>
+(function(){const m=document.getElementById("metro-on"),d=document.getElementById("metro-div");if(m&&d)m.closest("label").after(d.closest("label")||d)})();
+</script>
+<script>
+(function(){const ids=["inst-sound","kct-voice","count-voice","metro-on"];const i=document.getElementById("inst-sound");if(i&&!ids.some(id=>document.getElementById(id)?.checked))i.checked=true;ids.forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener("click",ev=>{if(!e.checked){ev.preventDefault();e.checked=true}})})})();
+</script>
+<style>label:has(:checked){background:none!important;color:inherit!important;border:none!important}</style>
+<style>label:has(#kct-show:checked),label:has(#count-show:checked),label:has(#stick-show:checked),label:has(#beat-show:checked){background:none!important;color:inherit!important;border:none!important}</style>
+<style>label:has(#metro-on:checked){background:none!important;color:inherit!important;border:none!important}</style>
+<style>label:has(#inst-sound:checked),label:has(#kct-voice:checked),label:has(#count-voice:checked),label:has(#metro-on:checked){background:#2563eb!important;color:#fff!important;border:1px solid #2563eb!important;border-radius:10px;padding:8px 12px!important}</style>
+<style>body:not(.hide-sticking) .stick,body:not(.hide-sticking) text.stick{opacity:1!important;display:block!important}</style>
+<script>setInterval(()=>{const e=document.getElementById("stick-show");if(e)document.body.classList.toggle("hide-sticking",!e.checked)},300)</script>
+<style>body.show-count .cnt-label.np{font-size:22px!important}body.show-count .beat-count.np{font-size:22px!important}</style>
+<style>.beat-count{display:none!important}</style>
+<style>.beat-count{display:block!important}.cnt-label.np{opacity:0!important}</style>
+<style>.beat-count.np{opacity:0!important}.cnt-label.np{opacity:1!important}</style>
+<style>.beat-count{display:none!important}body.show-count .cnt-label{opacity:.7!important;font-size:13px!important}body.show-count .cnt-label.np{opacity:1!important;font-size:26px!important;fill:#c0432b!important;font-weight:700}</style>
+<style>body.show-count .cnt-label{opacity:.55!important;font-size:15px!important}body.show-count .cnt-label.np{opacity:1!important;font-size:30px!important;fill:#c0432b!important}</style>
+<style>.cnt-label{display:none!important}body.show-count .beat-count{display:block!important;opacity:.55!important;font-size:15px!important}body.show-count .beat-count.np{opacity:1!important;font-size:30px!important;fill:#c0432b!important}</style>
+<style>body.show-count .beat-count{font-family:inherit!important;font-weight:700!important;fill:#1d6fb8!important}</style>
+<style>body.kct-voice.show-count .beat-count{display:block!important;opacity:.55!important}body.kct-voice.show-count .beat-count.np{opacity:1!important}</style>
+<script>setInterval(()=>{const e=document.getElementById("count-show");if(e)document.body.classList.toggle("show-count",e.checked)},300)</script>
+<style>body.show-count .beat-count{display:block!important;opacity:.55!important}body.show-count .beat-count.np{opacity:1!important}</style>
+<style>body.show-count #score .beat-count{display:block!important;opacity:.55!important}body.show-count #score .beat-count.np{opacity:1!important}</style>
+<style>body:not(.hide-beat) #score rect.ph.np{opacity:.45!important}</style>
+<style>body:not(.hide-beat) #score rect.ph.np{fill:#facc15!important;opacity:.45!important}body:not(.hide-beat) #score rect.ph.np[data-div="4"]{fill:#2563eb!important}</style>
+<style>#score rect.ph{stroke:none!important}</style>
+<style>#score rect.ph.np{stroke:none!important;stroke-width:0!important}</style>
+<style>body.mode-edit #score text[data-stick-lane]{display:block!important}</style>
+<style>label:has(#kct-show:checked),label:has(#count-show:checked),label:has(#stick-show:checked),label:has(#beat-show:checked){background:#2563eb!important;color:#fff!important;border:1px solid #2563eb!important;border-radius:10px;padding:8px 12px!important}</style>
+<style>label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#metro-on),label:has(#kct-show),label:has(#count-show),label:has(#stick-show),label:has(#beat-show){font-size:16px!important}</style>
+<style>label:has(#beat-mode){display:none!important}</style>
+<script>(function(){const m=document.getElementById("beat-show"),d=document.getElementById("beat-div");if(!m||!d)return;const f=()=>{d.disabled=!m.checked;d.style.opacity=m.checked?"1":".4"};m.addEventListener("change",f);f()})()</script>
+<script>(function(){const m=document.getElementById("beat-show"),d=document.getElementById("beat-div");if(m&&d)m.closest("label").after(d.closest("label"))})()</script>
+<style>label:has(#beat-div),label:has(#metro-div){display:inline-flex!important;flex-direction:column;align-items:flex-start;gap:4px;vertical-align:top;margin-left:10px}label:has(#beat-div) select,label:has(#metro-div) select{width:110px}</style>
+<style>label:has(#inst-sound){display:none!important}</style>
+<script>(function(){const i=document.getElementById("inst-sound");if(i)i.checked=false;["kct-voice","count-voice","metro-on"].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener("click",()=>{if(!e.checked)setTimeout(()=>{if(!["kct-voice","count-voice","metro-on"].some(x=>document.getElementById(x)?.checked)&&i)i.checked=true},0)})})})()</script>
+<script>(function(){const m=document.getElementById("stick-show"),d=document.getElementById("beat-div");if(m&&d)d.closest("label").after(m.closest("label"))})()</script>
+<style>body[data-menu="play"] .mbtns{display:inline-flex!important}body[data-menu="play"] .mbtns button{display:none!important}body[data-menu="play"] .mbtns button.stick{display:inline-block!important}</style>
+<style>body[data-menu="play"] .msheet{position:relative}body[data-menu="play"] .mbtns{position:absolute;top:8px;right:8px;z-index:5}</style>
+<script>
+setInterval(()=>{document.querySelectorAll(".msheet").forEach((sh,idx)=>{if(sh.querySelector(".play-rl"))return;const b=document.createElement("button");b.className="play-rl";b.textContent="R/L";b.style.cssText="position:absolute;top:8px;right:8px;z-index:5";b.onclick=()=>{const e=document.getElementById("stick-show");if(e){e.checked=!e.checked;document.body.classList.toggle("hide-sticking",!e.checked)}};sh.style.position="relative";sh.appendChild(b)})},100);
+</script>
+<style>label:has(#stick-show){display:none!important}</style>
+<style>.play-rl{font:inherit;padding:6px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}</style>
+<style>.play-rl{padding:10px 18px!important;font-size:18px!important;border-radius:10px!important}</style>
+<style>.play-rl{height:52px!important;padding:0 22px!important}</style>
+<script>
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!["편집","재생"].includes(b.textContent.trim()))return;document.querySelectorAll("button").forEach(x=>{if(["편집","재생"].includes(x.textContent.trim())){x.style.background=x===b?"#2563eb":"#fff";x.style.color=x===b?"#fff":"#111"}})});
+</script>
+<script>
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.closest("#help-panel"))return;b.parentNode.querySelectorAll("button").forEach(x=>{x.style.background=x===b?"#2563eb":"#fff";x.style.color=x===b?"#fff":"#111"})});
+</script>
+<script>
+(function(){const b=document.querySelector(".help-all");if(!b)return;let on=false;b.addEventListener("click",()=>{on=!on;if(!on){showHelpSection("none");b.style.background="#fff";b.style.color="#111"}})})();
+</script>
+<script>
+document.addEventListener("click",e=>{if(e.target.closest(".help-toc button")){const b=document.querySelector(".help-all");if(b){b.style.background="#fff";b.style.color="#111"}}});
+</script>
+<script>document.querySelectorAll("button").forEach(b=>{if(b.textContent.trim()==="맨 위로")b.remove()})</script>
+<script>
+(function(){const b=document.querySelector(".help-all");if(!b)return;let on=false;b.addEventListener("click",()=>{on=!on;b.classList.remove("on");b.style.setProperty("background",on?"#2563eb":"#fff","important");b.style.color=on?"#fff":"#111"})})();
+</script>
+<script>
+(function(){let cur=null;document.querySelectorAll(".help-toc button").forEach(b=>{b.addEventListener("click",()=>{if(cur===b){cur=null;showHelpSection("none");b.style.setProperty("background","#fff","important");b.style.color="#111"}else cur=b})})})();
+</script>
+<script>
+(function(){let cur=null;document.querySelectorAll(".help-toc button,.help-all").forEach(b=>{b.addEventListener("click",e=>{if(cur===b){e.stopImmediatePropagation();e.preventDefault();cur=null;showHelpSection("none")}else cur=b},true)})})();
+</script>
+<script>
+(function(){let cur=null;document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!["편집","재생"].includes(b.textContent.trim())||b.closest(".menu"))return;if(cur===b){cur=null;setTimeout(()=>{b.style.background="#fff";b.style.color="#111"},0)}else cur=b},true)})();
+</script>
+<script>
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!/미리보기|정지/.test(b.textContent))return;setTimeout(()=>{const on=/정지/.test(b.textContent);b.style.background=on?"#2563eb":"#fff";b.style.color=on?"#fff":"#111"},0)});
+</script>
+<style>.cell{height:calc(var(--grid-h,420px)/14)!important}</style>
+<style>.sheet{max-height:calc(100vh - 260px)!important;overflow:hidden!important}.cell{height:calc((100vh - 320px)/14)!important;min-height:18px}</style>
+<style>body.focus-open .cell{height:calc((100vh - 420px)/14)!important;min-height:14px}</style>
+<style>.cell{height:30px!important}body.focus-open .cell{height:26px!important;min-height:26px!important}</style>
+<style>body.focus-open .sheet.focus-measure .row{height:34px!important}</style>
+<style>.row{align-items:center!important}.row .lname{align-self:center!important}</style>
+<style>.row .lname{transform:translateY(8px)}</style>
+<style>body.focus-open .mbtns{display:none!important}</style>
+<style>.cell.on::after{width:12px!important;height:12px!important}.cell{overflow:hidden}</style>
+<style>.cell.on::after{background:#fff!important;border-radius:50%}</style>
+<style>body.focus-open .sheet.focus-measure .row{height:48px!important}.cell{height:48px!important}</style>
+<style>body.focus-open #score{padding-top:90px!important}</style>
+<style>body.mode-edit .play-rl{display:none!important}</style>
+<style>#focus-mode{display:none!important}</style>
+<style>#focus-title{display:none!important}</style>
+<style>body.beat-open .mtitle{display:block!important;visibility:visible!important}</style>
+<style>.beat-mnum{font-size:1.2rem!important;padding:10px!important}</style>
+<style>.beat-mnum{text-decoration:underline dotted;cursor:pointer}</style>
+<style>body.beat-open .sheet.focus-measure .row{height:48px!important}body.beat-open .mtitle{font-size:1.2rem!important}</style>
+<style>body.focus-open .focus-measure .mhead{height:34px!important;min-height:34px!important}</style>
+<style>body.beat-open .mtitle{font-size:1.35rem!important}</style>
+<style>.cnt{margin-bottom:0!important}</style>
+<style>body.beat-open .row{height:48px!important}body.beat-open .cnt{height:30px!important;margin-bottom:0!important}</style>
+<style>body.focus-open .focus-measure .mhead{height:52px!important;min-height:52px!important}body.focus-open .sheet.focus-measure .cnt{height:46px!important;margin-bottom:0!important;align-items:center!important}</style>
+<style>body.focus-open .sheet.focus-measure .row{height:48px!important;min-height:48px!important;max-height:48px!important}body.focus-open .sheet.focus-measure .cell,body.focus-open .sheet.focus-measure .cell.page-cur,body.focus-open .sheet.focus-measure .cell.beat-cur{height:48px!important;min-height:48px!important;max-height:48px!important}body.focus-open .sheet.focus-measure .cells{height:48px!important;box-sizing:border-box!important}</style>
+</body></html>
