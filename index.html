@@ -910,7 +910,7 @@ body[data-menu="settings"] .msheet{font:inherit}
 <div class="title-bar"><label style="display:contents" data-help="지금 악보의 이름입니다. 악보 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다.">악보 이름<input type="text" id="title" value="새악보" placeholder="악보 이름"></label><label class="mode-pick" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다. 어느 메뉴에서든 바꿀 수 있습니다.">편집 방식<select id="mode"><option value="score">악보</option><option value="grid" selected="">격자</option></select></label><span class="undo-pick"><button type="button" class="undo-btn" data-help="직전 편집 상태로 되돌립니다. PC에서는 Ctrl+Z를 눌러도 됩니다." disabled>↩<span class="undo-txt"> 되돌리기</span></button><button type="button" class="redo-btn" data-help="되돌린 편집을 다시 적용합니다. PC에서는 Ctrl+Y를 눌러도 됩니다." disabled>↪<span class="undo-txt"> 다시하기</span></button></span></div>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><div id="score-title" style="font-weight:700;font-size:1.1rem;margin-bottom:6px"></div><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V24.6</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V24.7</span></h2>
 <nav class="help-toc" aria-label="도움말 목차"><button type="button" onclick="showHelpSection('help-notation',this)">표시 기능</button><button type="button" onclick="showHelpSection('help-play',this)">재생</button><button type="button" onclick="showHelpSection('help-edit',this)">편집</button><button type="button" onclick="showHelpSection('help-score',this)">악보</button><button type="button" onclick="showHelpSection('help-list',this)">목록</button><button type="button" onclick="showHelpSection('help-learn',this)">학습</button></nav><button type="button" class="help-all" onclick="showHelpSection('all',this)">전체</button>
 <h3 id="help-basic">기본 기능 / 고급 기능</h3>
 <p><b>기본 기능</b>은 쉬운 모드에서 바로 쓰는 기능입니다. 재생·정지, 템포 조절, 화면 마디수, 격자·악보 편집, 악보 저장·읽기·악보공유, 목록 추가·삭제·백업·목록공유, 학습의 기본리듬·장르·루디먼트 선택이 여기에 들어갑니다.</p>
@@ -1602,7 +1602,7 @@ function tick(){
 function mark(i){
  const prevM=playing?Math.floor(cur/STEPS): -1;
  const nextM=playing&&i>=0?Math.floor(i/STEPS): -1;
- if(playing&&playMode&&prevM!==nextM){score();LAST_SCROLL_ROW=null}
+ 
  document.querySelectorAll("#score .np").forEach(e=>e.classList.remove("np"));
  if(playing)document.querySelectorAll('#score [data-i="'+i+'"]').forEach(e=>e.classList.add("np"));
  document.querySelectorAll(".cell.now").forEach(e=>e.classList.remove("now"));
