@@ -263,7 +263,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.5</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.6</span></h2>
 <p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴의 “제목 · 저장 · 읽기”와 재생 메뉴의 “자동 상승 설정값”은 눌러서 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 메뉴가 화면 오른쪽에 표시되고 악보는 왼쪽에 크게 보입니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
@@ -279,8 +279,8 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
  <ol>
   <li>해당 박자 칸이나 악보 위치를 선택해 음표를 입력합니다.</li>
   <li>일반 악기는 <b>정박 입력 → 지움</b> 순서로 바뀝니다.</li>
-  <li>하이햇 행에서는 닫힌 하이햇, 오픈 하이햇, 하이햇 풋을 선택합니다. 각 종류는 정박으로 입력됩니다.</li>
-  <li>라이드 행에서는 라이드와 라이드 벨을 선택합니다. 각 종류는 정박으로 입력됩니다.</li>
+  <li>하이햇 행에서는 한 번 누르면 정박 기호가 입력되고, 다시 누르면 삭제됩니다.</li>
+  <li>라이드 행에서는 한 번 누르면 정박 기호가 입력되고, 다시 누르면 삭제됩니다.</li>
   <li>스네어는 <b>정박 입력 → 지움</b> 순서로 바뀝니다.</li>
     <li>악보방식은 음표가 없는 곳에 쉼표를 자동으로 표시합니다.</li>
   <li>음표를 길게 누르면 해당 음표를 삭제합니다.</li>
@@ -354,19 +354,7 @@ function blankStickingHands(m){const h={};LANES.forEach(l=>h[l.id]=Array(m*STEPS
 function normalizedStickingHands(m,src){const h=blankStickingHands(m);LANES.forEach(l=>{const a=src&&Array.isArray(src[l.id])?src[l.id]:[];for(let i=0;i<Math.min(a.length,m*STEPS);i++)if(a[i]==="R"||a[i]==="L"||a[i]==="D")h[l.id][i]=a[i]});return h}
 function normalizedLastSelected(m,src){const a=Array(m*STEPS).fill("");if(Array.isArray(src))for(let i=0;i<Math.min(a.length,src.length);i++)if(src[i]&&src[i]!=="kd"&&LANES.some(l=>l.id===src[i]))a[i]=src[i];return a}
 function activeHandLanes(i){return LANES.filter(l=>l.id!=="kd"&&S.g[l.id][i]).map(l=>l.id)}
-function enforceHandLimit(i,laneId,previous){
- if(laneId==="kd")return "";
- let active=activeHandLanes(i),removed="",recent=previous;
- while(active.length>2){
-  const drop=active.includes(recent)&&recent!==laneId?recent:active.filter(id=>id!==laneId).slice(-1)[0];
-  if(!drop)break;
-  S.g[drop][i]=0;if(STICK_HANDS[drop])STICK_HANDS[drop][i]="";
-  if(!removed)removed=drop;
-  recent="";active=activeHandLanes(i);
- }
- LAST_SELECTED[i]=laneId;
- return removed;
-}
+function enforceHandLimit(i,laneId,previous){LAST_SELECTED[i]=laneId;return ""}
 function forgetLastSelected(i,laneId){if(LAST_SELECTED[i]===laneId)LAST_SELECTED[i]=activeHandLanes(i).slice(-1)[0]||""}
 function stickingHandAt(laneId,i){const saved=STICK_HANDS[laneId]&&STICK_HANDS[laneId][i];if(saved==="D")return "";if(saved==="R"||saved==="L")return saved;return STICKS[laneId]&&STICKS[laneId][i]||""}
 function cycleStickingHand(laneId,i){if(!STICK_HANDS[laneId])STICK_HANDS=blankStickingHands(S.m);const current=stickingHandAt(laneId,i),next=current==="R"?"L":current==="L"?"D":"R";STICK_HANDS[laneId][i]=next;LAST_SELECTED[i]=laneId;render();msg(next==="D"?"음표의 R/L 표기를 삭제했습니다.":"음표 운지를 "+next+"로 변경했습니다.")}
@@ -576,7 +564,7 @@ function render(){
      if(swallowHoldClick){swallowHoldClick=false;return}
      const selected=l.id==="hh"?(S.g.hh[idx]?"hh":S.g.oh[idx]?"oh":S.g.hf[idx]?"hf":""):l.id==="rd"?(S.g.rd[idx]?"rd":S.g.rb[idx]?"rb":""):l.id;
      const handLane=selected||l.id,hasNote=l.id==="hh"?Boolean(S.g.hh[idx]||S.g.oh[idx]||S.g.hf[idx]):l.id==="rd"?Boolean(S.g.rd[idx]||S.g.rb[idx]):Boolean(S.g[l.id][idx]);
-     if(isStickingMeasure(m+1)){if(hasNote&&l.id!=="kd")cycleStickingHand(handLane,idx);return}
+     
      if(l.id==="hh"){
       const previous=LAST_SELECTED[idx];
       const nextState=cycleHihatAt(idx);
@@ -1423,18 +1411,6 @@ $("tr-on").addEventListener("change",()=>{if(isMobileLayout()&&$("tr-on").checke
  setInterval(()=>{try{localStorage.setItem("sticknbeatAutosave",JSON.stringify(S))}catch(e){}},1000);
 })();
 </script>
-<script>
-(function(){
- let suppressUntil=0;
- document.addEventListener("pointerdown",e=>{
-  if(!e.target.closest(".cell"))return;
-  setTimeout(()=>{suppressUntil=Date.now()+900},600);
- },true);
- document.addEventListener("click",e=>{
-  if(Date.now()<suppressUntil){e.stopImmediatePropagation();e.preventDefault();suppressUntil=0}
- },true);
-})();
-</script>
 <style>
 #focus-bar{display:none;justify-content:flex-end;margin-bottom:8px}
 #focus-close{padding:8px 16px;font-weight:700}
@@ -1458,4 +1434,5 @@ body.focus-open .sheet.focus-measure .cell{flex:1 1 0;width:auto;height:48px;min
  normalize();setInterval(normalize,1000);
 })();
 </script>
+<style>@media(max-width:760px){body{padding-bottom:180px!important}.measure{margin-bottom:24px}}</style>
 </body></html>
