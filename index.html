@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>StickNBeat</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>(function(){function mem(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){var ok=false;try{var st=window[n];st.setItem("__snb_test__","1");st.removeItem("__snb_test__");ok=true}catch(e){}if(!ok){try{Object.defineProperty(window,n,{value:mem(),configurable:true})}catch(e){}}})})();</script><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><script>(function(){function show(m){var d=document.getElementById("errbar");if(!d){d=document.createElement("div");d.id="errbar";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00020;color:#fff;font:12px/1.4 sans-serif;padding:8px 10px;white-space:pre-wrap;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+=m+"\n"}window.addEventListener("error",function(e){var m=String(e.message||"");if(m.indexOf("ResizeObserver loop")===0)return;if(m==="Script error."&&!e.filename&&!e.lineno)return;if(!m)return;show("오류: "+m+(e.lineno?" ("+e.lineno+"줄)":""))});window.addEventListener("unhandledrejection",function(e){show("오류: "+(e.reason&&e.reason.message||e.reason))})})()</script>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>StickNBeatF</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>(function(){function mem(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){var ok=false;try{var st=window[n];st.setItem("__snb_test__","1");st.removeItem("__snb_test__");ok=true}catch(e){}if(!ok){try{Object.defineProperty(window,n,{value:mem(),configurable:true})}catch(e){}}})})();</script><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><script>(function(){function show(m){var d=document.getElementById("errbar");if(!d){d=document.createElement("div");d.id="errbar";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00020;color:#fff;font:12px/1.4 sans-serif;padding:8px 10px;white-space:pre-wrap;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+=m+"\n"}window.addEventListener("error",function(e){var m=String(e.message||"");if(m.indexOf("ResizeObserver loop")===0)return;if(m==="Script error."&&!e.filename&&!e.lineno)return;if(!m)return;show("오류: "+m+(e.lineno?" ("+e.lineno+"줄)":""))});window.addEventListener("unhandledrejection",function(e){show("오류: "+(e.reason&&e.reason.message||e.reason))})})()</script>
 <style id="appcss">
 :root{--bg:#e8edf1;--panel:#fff;--ink:#1c2b3a;--mute:#6a7a89;--line:#c4ced8;--beat:#8d9cab;--on:#1c2b3a;--acc:#c0432b;--play:#f3c14a55;--play-blue:#2563eb;--play-blue-border:#1d4ed8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16212c;--panel:#1f2d3b;--ink:#e6edf3;--mute:#93a3b3;--line:#35465a;--beat:#5d7186;--on:#e6edf3;--acc:#ff7b5c;--play:#f3c14a40;--play-blue:#3b82f6;--play-blue-border:#2563eb}}
@@ -904,7 +904,7 @@ label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#
 <div class="tr-main">
 <button id="play" data-help="재생을 시작하거나 멈춥니다.">▶ 시작</button>
 <div class="bpm-box">
-<button type="button" class="bpm-step" id="bpm-dn" aria-label="템포 내리기" data-help="템포를 1 내립니다. 누르고 있으면 계속 내려갑니다.">−</button>
+<button type="button" class="bpm-step" id="bpm-dn" aria-label="템포 내리기" data-help="템포를 1 내립니다. 누르고 있으면 계속 내려갑니다.">－</button>
 <label class="edit-only play-keep play-mode-ctrl" data-help="템포(BPM)를 조절합니다.">템포<input type="number" id="bpm" min="40" max="240" value="50" inputmode="numeric"></label>
 <button type="button" class="bpm-step" id="bpm-up" aria-label="템포 올리기" data-help="템포를 1 올립니다. 누르고 있으면 계속 올라갑니다.">＋</button>
 </div>
@@ -1056,7 +1056,7 @@ label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#
 <p>설정은 <b>화면 · 재생 · 악보 · 메뉴</b> 네 버튼으로 구성되어 있습니다. 버튼을 한 번 누르면 그 설정창이 펼쳐지고, 다시 누르면 접힙니다. 바꾼 설정은 이 브라우저에 저장되어 다음에 열 때도 그대로 적용됩니다. 메뉴설정에서 항목을 모두 끄면 그 설정 탭은 비어 보이며, 메뉴 탭의 메뉴설정에서 해당 항목을 체크하면 다시 표시됩니다. 악보 탭의 스트로크 선택도 마찬가지입니다.</p>
 <ol>
 <li><b>화면</b>: 상태창 보이기와 화면크기설정이 들어 있습니다. 상태창 보이기는 기본이 꺼짐이며, 켜면 기능을 누르거나 작업 결과가 있을 때 상태창이 악보창 위쪽에 잠깐 표시되고, 끄면 표시되지 않습니다. 상태창의 닫기를 누르면 바로 닫힙니다. 화면크기설정은 <b>악보</b>(악보 크기·악보·격자 글자 크기·마디번호 크기), <b>글자</b>(메뉴 글자 크기·제목·상태 글자 크기·본문·도움말 글자 크기), <b>버튼</b>(마디 버튼 크기·마디 버튼 글자 크기·버튼·입력 글자 크기) 세 그룹으로 묶여 있으며, 모두 %로 조절하고 예시로 바뀐 크기를 바로 확인할 수 있습니다. 메뉴 글자 크기는 현재값 100%가 기본입니다.</li>
-<li><b>재생</b>: 미리보기로 지금 설정으로 기본 악보를 바로 들어볼 수 있습니다. 다시 누르면 정지합니다. <b>음원</b>에서는 드럼 소리를 기본 음원과 고급 음원 중에서 고릅니다. 기본은 단순한 합성 소리, 고급은 실제 드럼 녹음 샘플이라 소리 차이가 크게 나며, 고스트·일반·액센트마다 다른 세기의 녹음이 재생되고 닫힌 하이햇이 오픈햇 울림을 끊습니다. 샘플을 불러오지 못하면 합성 소리로 대신 재생됩니다. 고른 음원은 이 브라우저에 저장됩니다. <b>소리</b>에서는 쿵치따치, 1e&amp;a, 메트로놈, 악기 중 재생할 소리를 고릅니다. 한 번 누르면 선택되고 다시 누르면 해제되며, 아무것도 고르지 않으면 기본 악기 소리로 재생됩니다. 메트로놈을 켜면 간격(4비트·8비트·16비트)을 고르는 창이 뜹니다. 간격은 박마다 몇 번 소리 낼지를 정하는 것으로, 4비트는 박마다 한 번, 8비트는 박마다 두 번, 16비트는 박마다 네 번 소리 냅니다. <b>표시</b>에서는 재생 중 악보에 쿵치따치 글자, 1 e &amp; a 글자, 메트로놈 박자 표시를 보일지 각각 켜고 끕니다. 메트로놈 표시를 켜면 간격을 고르는 창이 뜨며, 간격은 박마다 몇 번 표시할지를 정하는 것으로 4비트는 박마다 한 번, 8비트는 박마다 두 번, 16비트는 박마다 네 번 표시합니다.</li>
+<li><b>재생</b>: 미리보기로 지금 설정으로 기본 악보를 바로 들어볼 수 있습니다. 다시 누르면 정지합니다. <b>소리</b> 그룹에서는 쿵치따치, 1e&amp;a, 메트로놈, 악기 중 재생할 소리를 고릅니다. 한 번 누르면 선택되고 다시 누르면 해제되며, 아무것도 고르지 않으면 기본 악기 소리로 재생됩니다. 메트로놈을 켜면 간격(4비트·8비트·16비트)을 고르는 창이 뜹니다. 간격은 박마다 몇 번 소리 낼지를 정하는 것으로, 4비트는 박마다 한 번, 8비트는 박마다 두 번, 16비트는 박마다 네 번 소리 냅니다. 소리 그룹 안에는 <b>음원</b>과 <b>악기별 소리 설정</b>도 들어 있습니다. 음원에서는 드럼 소리를 기본 음원과 고급 음원 중에서 고릅니다. 음원 선택과 악기별 소리 설정은 설정 메뉴설정의 설정·재생에서 켜고 끌 수 있고, 위 소리 그룹에서 악기를 골랐을 때만 활성화됩니다. 쿵치따치·1e&amp;a·메트로놈을 고르면 흐려져서 바꿀 수 없습니다. 기본은 단순한 합성 소리, 고급은 악기마다 몸통·어택·배음을 겹치고 룸 울림(리버브)과 좌우 배치까지 넣은 합성 소리로, 베이스는 울림이 길게 남도록 만들었습니다. 악기별 소리 설정을 펼치면 악기마다 음원(전체 따름·기본 합성·고급 합성·원음 녹음)과 음량(0~150%)을 따로 정할 수 있고, 바꾸면 그 악기 소리를 바로 들려줍니다. 베이스 원음은 큰 울림·짧은 울림·단단한 울림·마칭 네 가지 중에서 고를 수 있습니다. 악기별 설정과 고른 음원은 이 브라우저에 저장됩니다. <b>표시</b> 그룹에서는 재생 중 악보에 쿵치따치 글자, 1 e &amp; a 글자, 메트로놈 박자 표시를 보일지 각각 켜고 끕니다. 메트로놈 표시를 켜면 간격을 고르는 창이 뜨며, 간격은 박마다 몇 번 표시할지를 정하는 것으로 4비트는 박마다 한 번, 8비트는 박마다 두 번, 16비트는 박마다 네 번 표시합니다.</li>
 <li><b>악보</b>: 스트로크 선택이 들어 있습니다. 악기를 고르고 그 악기에서 편집할 때 쓸 스트로크만 체크하면, 체크한 스트로크만 격자·악보 칸을 누를 때의 순환과 스트로크 선택창, 연음 칸에 나옵니다. 악기마다 따로 정할 수 있고, 일반(스네어는 정박)은 필수라 끌 수 없습니다. 스트로크 선택은 사용자모드와 연동되어, 무료·초급은 기본 스트로크(일반·정박)만, 중급은 사이드스틱·고스트·액센트·플램까지, 고급은 드래그·러프·버즈 롤까지, 유료는 꾸밈음 액센트까지 전체 스트로크가 켜집니다. 그 뒤 직접 체크를 바꾸면 사용자모드가 맞춤으로 표시됩니다. 체크를 풀어도 이미 찍힌 음표는 그대로 남고, 그 음표를 누르면 다음에 켜진 스트로크로 넘어갑니다. 각 사용자모드의 스트로크 구성은 이 브라우저에 따로 저장됩니다.</li>
 <li><b>메뉴</b>: 메뉴설정이 들어 있습니다. 무료·유료·초급·중급·고급·맞춤 사용자모드는 설정 메뉴 최상단에 있어 화면·재생·악보·메뉴 어느 탭에서든 바꿀 수 있고, 도움말의 사용자모드에서도 바꿀 수 있습니다. 처음 앱을 열면 초급 기본값으로 시작합니다. 각 모드에서 켜지는 항목은 도움말 사용자모드에 정리되어 있습니다. 메뉴설정에서 직접 체크를 바꾸면 사용자모드가 맞춤으로 표시됩니다. 메뉴설정에서 메뉴 버튼(파일·편집·재생·목록·학습·설정·도움말)을 고르면 그 메뉴의 하부메뉴가 체크박스로 표시됩니다. 설정 항목은 설정 탭과 같은 화면·재생·악보·메뉴 그룹으로, 편집 항목 중 마디 위 버튼들은 마디편집 그룹으로 묶여 표시되고, 악보 그룹의 스트로크 선택을 끄면 설정 악보 탭에서 스트로크 선택이 숨겨집니다. 체크한 하부메뉴만 보이고 체크를 풀면 숨겨집니다. 시작·템포·저장처럼 꼭 필요한 항목은 ‘필수’로 고정되어 끌 수 없습니다. 설정의 화면·재생·악보·메뉴 버튼과 도움말 목차 버튼은 메뉴설정에서 무엇을 끄든 항상 보입니다. 각 사용자모드 구성은 이 브라우저에 따로 저장되어, 모드를 바꿨다 돌아오면 그 모드의 메뉴설정과 스트로크 선택이 그대로 복원됩니다.</li>
 </ol>
@@ -1083,14 +1083,6 @@ label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#
 <button type="button" class="help-top" onclick="var b=document.querySelector('#help-panel .help-body');if(b)b.scrollTo({top:0,behavior:'smooth'})">맨 위로</button>
 </section>
 
-<div id="tuplet-popup" hidden="" role="dialog" aria-label="연음 편집">
-<button type="button" class="tuplet-close" id="tuplet-popup-close">닫기</button>
-<b id="tuplet-popup-title">연음 편집</b>
-<div id="tuplet-popup-beat" hidden=""></div>
-<div class="tuplet-popup-row" id="tuplet-popup-n"></div>
-<div class="tuplet-cells" id="tuplet-popup-cells"></div>
-<hr class="tuplet-sep"><button type="button" id="tuplet-popup-delete">선택한 연음 삭제</button>
-</div>
 <div id="memo-popup" hidden="" role="dialog" aria-label="마디 메모">
 <button type="button" class="tuplet-close" id="memo-popup-close">닫기</button>
 <b id="memo-popup-title">마디 메모</b>
@@ -1126,7 +1118,6 @@ let NOTE_SCALE=+(localStorage.getItem("sticknbeatScoreScale")||100);let KCT_VOIC
 let HELP_LINE="";
 let FOCUS_M=-1,FOCUS_B=-1,FOCUS_P=0,SHOW_M=0,FOCUS_FULL=true;
 function isPortraitPhone(){try{return window.matchMedia("(max-width:760px) and (min-height:501px)").matches}catch(e){return false}}
-function canOpenTupletByName(){try{return isPortraitPhone()||window.matchMedia("(min-width:761px) and (min-height:501px)").matches}catch(e){return false}}
 function focusBeats(){return S.sig==="2/4"?2:(S.sig==="3/4"||S.sig==="6/8")?3:4}
 function focusPages(){return Math.ceil(focusBeats()/2)}
 function focusPageBeats(){return Math.min(2,focusBeats()-FOCUS_P*2)}
@@ -1425,7 +1416,7 @@ function measureEndIcons(i){
  const mk=(act,sym,title,dis,extraCls)=>{
   const e=document.createElement("button");
   e.type="button";e.className="mico"+(extraCls?" "+extraCls:"");e.textContent=sym;e.title=(i+1)+"마디: "+title;e.setAttribute("aria-label",(i+1)+"마디 "+title);
-  const help={sel:isSel?"이 마디 선택을 해제합니다.":"복사·삭제할 마디로 선택합니다. 여러 마디를 체크할 수 있습니다. 선택한 마디가 있는 동안에는 복사·삭제만 활성화됩니다.",memo:selN?"선택한 마디가 있는 동안에는 메모를 쓸 수 없습니다. 선택을 모두 해제하면 활성화됩니다.":"이 마디에 메모를 남깁니다.",stick:selN?"선택한 마디가 있는 동안에는 R/L을 바꿀 수 없습니다. 선택을 모두 해제하면 활성화됩니다.":"이 마디의 R/L 운지 편집을 켜거나 끕니다.",copy:selN?"선택한 "+selN+"마디를 복사합니다.":"이 마디의 악보를 복사합니다. 여러 마디를 체크하면 함께 복사됩니다.",pst:"복사한 마디를 이 마디 뒤에 붙여넣습니다. 붙여넣으면 선택 표시가 사라집니다.",add:"이 마디 뒤에 빈 마디를 추가합니다.",del:selN?"선택한 "+selN+"마디를 삭제합니다.":"이 마디를 삭제합니다. 여러 마디를 체크하면 함께 삭제됩니다.",delall:selN?"선택한 마디가 있는 동안에는 악보삭제를 쓸 수 없습니다. 선택을 모두 해제하면 활성화됩니다.":"모든 마디를 지우고 빈 1마디만 남깁니다.",radd:selN?"선택한 마디가 있는 동안에는 리듬추가를 쓸 수 없습니다. 선택을 모두 해제하면 활성화됩니다.":"파일·목록·학습 중에서 골라 이 마디 뒤 한 곳에만 리듬을 넣습니다.",rep:"이 마디를 반복 재생하도록 선택하거나 해제합니다."};
+  const help={sel:isSel?"이 마디 선택을 해제합니다.":"복사·삭제할 마디로 선택합니다. 여러 마디를 체크할 수 있습니다. 선택한 마디가 있는 동안에는 복사·삭제만 활성화됩니다.",memo:selN?"선택한 마디가 있는 동안에는 메모를 쓸 수 없습니다. 선택을 모두 해제하면 활성화됩니다.":"이 마디에 메모를 남깁니다.",stick:selN?"선택한 마디가 있는 동안에는 R/L을 바꿀 수 없습니다. 선택을 모두 해제하면 활성화됩니다.":"이 마디의 R/L 운지 편집을 켜거나 끕니다.",copy:selN?"선택한 "+selN+"마디를 복사합니다.":"이 마디의 악보를 복사합니다. 여러 마디를 체크하면 함께 복사됩니다.",pst:"복사한 마디를 이 마디 뒤에 붙여넣습니다. 붙여넣으면 선택 표시가 사라집니다.",add:"이 마디 뒤에 빈 마디를 추가합니다.",del:selN?"선택한 "+selN+"마디를 삭제합니다.":"이 마디를 삭제합니다. 여러 마디를 체크하면 함께 삭제됩니다.",delall:selN?"선택한 마디가 있는 동안에는 악보삭제를 쓸 수 없습니다. 선택을 모두 해제하면 활성화됩니다.":"모든 마디를 지우고 빈 1마디만 남깁니다.",radd:selN?"선택한 마디가 있는 동안에는 리듬추가를 쓸 수 없습니다. 선택을 모두 해제하면 활성화됩니다.":"파일·학습 중에서 골라 이 마디 뒤 한 곳에만 리듬을 넣습니다.",rep:"이 마디를 반복 재생하도록 선택하거나 해제합니다."};
   e.dataset.a=act;e.dataset.i=i;e.dataset.help=help[act]||title;e.disabled=Boolean(dis);return e;
  };
  const selBtn=mk("sel",isSel?"☑ 선택":"☐ 선택",isSel?"이 마디 선택 해제":"복사·삭제할 마디로 선택 (여러 마디 가능)",false,"sel-check"+(isSel?" active":""));
@@ -1436,7 +1427,6 @@ function measureEndIcons(i){
   mk("memo",(S.memos&&S.memos[i])?"메모 ●":"메모","이 마디 메모",selN>0,(S.memos&&S.memos[i])?"active":""),
   mk("stick","R/L",isStick?"클릭하여 이 마디의 R/L 표시 끄기":"클릭하여 이 마디의 R/L 표시 켜기",selN>0,"stick"+(isStick?" active":"")),
   CLIP?mk("pst","붙여넣기"+(clipN>1?"("+clipN+")":""),(CLIP.label||CLIP.n+"마디")+"를 이 마디 뒤에 붙여넣기",S.m+clipN>MAXM,actionCls("copy")+(selN?" sel-active":"")):mk("copy","복사"+(selN?"("+selN+")":""),selN?"선택한 "+selLabel(sel)+" 복사":"이 마디를 복사",false,actionCls("copy")+(selN?" sel-active":"")),
-  mk("radd","리듬추가","리듬추가 — 파일·목록·학습에서 골라 이 마디 뒤 한 곳에만 넣기",selN>0||S.m>=MAXM,"rhythm-add"),
   mk("del",delConfirm?"삭제 확인":"삭제"+(selN?"("+selN+")":""),delConfirm?"한 번 더 누르면 "+(selN?"선택한 "+selLabel(sel):"이 마디")+"가 삭제됩니다":selN?"선택한 "+selLabel(sel)+" 삭제":"이 마디 삭제",false,(delConfirm?"danger":"")+(selN?" sel-active":""))
  );
  if(i===0)wrap.append(mk("delall",DELALL?"악보삭제 확인":"악보삭제",DELALL?"한 번 더 누르면 악보 전체가 삭제됩니다":"악보 전체 삭제",selN>0,DELALL?"danger":""));
@@ -1495,8 +1485,7 @@ function render(){
   GRID_LANES.forEach(l=>{
    const diddles=diddlePairs(l.id);
    const r=document.createElement("div");r.className="row";
-   r.innerHTML='<div class="name" title="눌러서 연음 편집">'+l.n+'</div>';
-   const nameEl=r.querySelector(".name");nameEl.title=canOpenTupletByName()?"눌러서 연음 편집":"";nameEl.onclick=()=>{if(!canEdit||!canOpenTupletByName())return;const beat=(FOCUS_M>=0&&m===FOCUS_M)?(FOCUS_B>=0?FOCUS_B:FOCUS_P*2):0;if(openTupletPopup(m,beat,l.id))msg("연음 창이 열렸습니다. 박자를 먼저 선택하세요.")};
+   r.innerHTML='<div class="name">'+l.n+'</div>';
    const cs=document.createElement("div");cs.className="cells";
    for(let i=0;i<Rlim;i++){
     const idx=m*STEPS+i*(STEPS/R),b=document.createElement("button");
@@ -1506,7 +1495,7 @@ function render(){
     syncGhostBrackets(b,isGhostNote(state,v));
     b.dataset.l=l.id;b.dataset.i=idx;
     const tup=(S.tuplets||[]).find(t=>t.m===m&&t.lane===l.id&&Math.floor((idx%STEPS)/BPB)===t.beat);
-    if(tup){b.title="눌러서 연음 편집 · "+tup.steps.map((v,k)=>(k+1)+" "+tupletStrokeLabel(tup.lane,v)).join(", ");b.classList.add("tuplet-cell");if(idx%BPB===0)b.classList.add("tuplet-first");if(idx%BPB===BPB-1)b.classList.add("tuplet-last");if(idx%BPB===0){const tm=document.createElement("span");tm.className="tuplet-mark";const syms=tup.steps.map(v=>tupletStrokeSymbol(tup.lane,v));tm.textContent=tup.n+"연음"+(tup.steps.some(v=>v&&v!==1)?" "+syms.join(" "):"");b.appendChild(tm)}}
+    if(tup){b.title=tup.n+"연음 · "+tup.steps.map((v,k)=>(k+1)+" "+tupletStrokeLabel(tup.lane,v)).join(", ");b.classList.add("tuplet-cell");if(idx%BPB===0)b.classList.add("tuplet-first");if(idx%BPB===BPB-1)b.classList.add("tuplet-last");if(idx%BPB===0){const tm=document.createElement("span");tm.className="tuplet-mark";const syms=tup.steps.map(v=>tupletStrokeSymbol(tup.lane,v));tm.textContent=tup.n+"연음"+(tup.steps.some(v=>v&&v!==1)?" "+syms.join(" "):"");b.appendChild(tm)}}
     const stickLane=state||l.id,hand=!playMode&&isStickingMeasure(m+1)?stickingHandAt(stickLane,idx):"";
     const noteExists=Boolean(v);
     b.dataset.help=isStickingMeasure(m+1)?!noteExists?"운지 편집 중에는 빈 칸에 음표를 입력할 수 없습니다.":l.id==="kd"?"베이스 음표는 R/L 운지 편집 대상이 아닙니다.":"클릭은 R/L 운지 변경, 길게 누르기는 음표 삭제입니다. 음표 종류를 바꾸려면 R/L 표시를 끄세요.":l.id==="sn"?"정박·사이드스틱·플램·드래그·고스트·액센트·러프·버즈 롤·플램/드래그/러프 액센트를 순환합니다.":l.id==="hh"?"닫힌 하이햇·오픈 하이햇·하이햇 풋을 고릅니다. 하이햇은 일반·고스트·액센트·플램·드래그·러프·버즈 롤·꾸밈음 액센트를 순환합니다.":l.id==="rd"?"라이드·라이드 벨을 고르고 각각 일반·고스트·액센트·플램·드래그·러프·버즈 롤·꾸밈음 액센트를 순환합니다.":"일반·고스트·액센트·플램·드래그·러프·버즈 롤·꾸밈음 액센트를 순환하고 음표를 지웁니다.";
@@ -1519,14 +1508,13 @@ function render(){
     const nd=v?noteDur(state,idx):0;
     if(nd){const ll=document.createElement("span");ll.className="long-line";ll.setAttribute("aria-hidden","true");ll.style.width="calc(100% * "+(nd/(STEPS/R)-0.5)+")";b.appendChild(ll);b.setAttribute("aria-label",b.getAttribute("aria-label")+" "+durLabel(nd))}
     let holdTimer=null,swallowHoldClick=false;
-    b.onpointerdown=e=>{if(!canEdit||e.button!==0)return;clearTimeout(holdTimer);swallowHoldClick=false;holdTimer=setTimeout(()=>{holdTimer=null;swallowHoldClick=true;if(tup){if(openTupletPopup(m,tup.beat,tup.lane))msg("연음 창이 열렸습니다. 박자를 먼저 선택하세요.");return}const active=l.id==="hh"?(S.g.hh[idx]?"hh":S.g.oh[idx]?"oh":S.g.hf[idx]?"hf":""):l.id==="rd"?(S.g.rd[idx]?"rd":S.g.rb[idx]?"rb":""):l.id;if(!active||!S.g[active][idx]){if(!isStickingMeasure(m+1))openStrokePopup(l.id,idx,m);return}S.g[active][idx]=0;clearNoteDur(active,idx);if(STICK_HANDS[active])STICK_HANDS[active][idx]="";forgetLastSelected(idx,active);render();score();msg("음표를 삭제했습니다.")},600)};
+    b.onpointerdown=e=>{if(!canEdit||e.button!==0)return;clearTimeout(holdTimer);swallowHoldClick=false;holdTimer=setTimeout(()=>{holdTimer=null;swallowHoldClick=true;const active=l.id==="hh"?(S.g.hh[idx]?"hh":S.g.oh[idx]?"oh":S.g.hf[idx]?"hf":""):l.id==="rd"?(S.g.rd[idx]?"rd":S.g.rb[idx]?"rb":""):l.id;if(!active||!S.g[active][idx]){if(!isStickingMeasure(m+1))openStrokePopup(l.id,idx,m);return}S.g[active][idx]=0;clearNoteDur(active,idx);if(STICK_HANDS[active])STICK_HANDS[active][idx]="";forgetLastSelected(idx,active);render();score();msg("음표를 삭제했습니다.")},600)};
     b.onpointerup=()=>{clearTimeout(holdTimer);holdTimer=null;if(swallowHoldClick)setTimeout(()=>{swallowHoldClick=false},700)};
     b.onpointerleave=()=>{clearTimeout(holdTimer);holdTimer=null};
     b.onpointercancel=()=>{clearTimeout(holdTimer);holdTimer=null;swallowHoldClick=false};
     b.onclick=()=>{
      if(!canEdit)return;
      if(swallowHoldClick){swallowHoldClick=false;return}
-     if(tup){if(openTupletPopup(m,tup.beat,tup.lane))msg("연음 창이 열렸습니다. 박자를 먼저 선택하세요.");return}
      const selected=l.id==="hh"?(S.g.hh[idx]?"hh":S.g.oh[idx]?"oh":S.g.hf[idx]?"hf":""):l.id==="rd"?(S.g.rd[idx]?"rd":S.g.rb[idx]?"rb":""):l.id;
      const handLane=selected||l.id,hasNote=l.id==="hh"?Boolean(S.g.hh[idx]||S.g.oh[idx]||S.g.hf[idx]):l.id==="rd"?Boolean(S.g.rd[idx]||S.g.rb[idx]):Boolean(S.g[l.id][idx]);
      if(isStickingMeasure(m+1)){if(hasNote&&l.id!=="kd")cycleStickingHand(handLane,idx);return}
@@ -1589,51 +1577,81 @@ function render(){
 }
 function ac(){if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}ctx=new (window.AudioContext||window.webkitAudioContext)()}if(ctx.state!=="running"){try{const p=ctx.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}}return ctx}
 let PLAY_GEN=0;
-/* 음원 선택: 기본(단순 합성) / 고급(몸통·어택·배음 겹침). 설정 재생 탭에서 고르고 브라우저에 저장됨 */
-let SOUND_BANK="pro";
-try{SOUND_BANK=localStorage.getItem("sticknbeatSoundBank")==="basic"?"basic":"pro"}catch(e){}
-/* 고급 음원: 실제 드럼 녹음 샘플(Virtuosity Drums, CC0 공개 녹음)을 악기·세기별로
-   assets/drums/에 넣어 재생한다. 고스트·일반·액센트마다 다른 세기의 녹음을 골라
-   기본 합성 음원과 차이가 크게 나고, 닫힌 하이햇·풋이 오픈햇 울림을 끊는다.
-   샘플을 불러오지 못하면(파일만 따로 연 경우 등) 기존 합성 소리로 대신 재생한다. */
-const SAMPLE_LAYERS={kd:[0,1,2],sn:[0,1,2],snx:[1],hh:[0,1,2],oh:[1,2],hf:[1,2],cr:[1,2],rd:[1,2],rb:[1,2],t1:[0,1,2],lt:[0,1,2]};
-const SAMPLE_GAIN={kd:1,sn:1,snx:.95,hh:.9,oh:.9,hf:.85,cr:.95,rd:.85,rb:.9,t1:.95,lt:.95};
-let SAMPLE_BUFS={},SAMPLE_LOADING=null;
-function loadSamples(){
- if(SAMPLE_LOADING)return SAMPLE_LOADING;
- const c=ac(),jobs=[];
- Object.keys(SAMPLE_LAYERS).forEach(name=>SAMPLE_LAYERS[name].forEach(layer=>{
-  jobs.push(fetch("assets/drums/"+name+layer+".mp3").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()})
-   .then(ab=>new Promise((res,rej)=>{const pr=c.decodeAudioData(ab,res,rej);if(pr&&pr.catch)pr.catch(rej)}))
-   .then(buf=>{SAMPLE_BUFS[name+layer]=buf}).catch(()=>{}));
- }));
- SAMPLE_LOADING=Promise.all(jobs).then(()=>{const ok=Object.keys(SAMPLE_BUFS).length>0;if(!ok)SAMPLE_LOADING=null;return ok});
- return SAMPLE_LOADING;
+/* StickNBeatF 무료앱 음원: 기본 음원(단순 합성)으로 고정. 예전에 저장된 고급·원음 선택은 적용하지 않음 */
+let SOUND_BANK="basic";
+/* 악기별 소리 설정: 악기마다 음원(전체 따름/기본 합성/고급 합성/원음 녹음)과 음량(0~150%)을
+   따로 정할 수 있고 브라우저에 저장됨. 베이스 원음은 후보 4종(큰 울림·짧은 울림·단단한 울림·마칭),
+   나머지 악기 원음은 Big Rusty Drums 녹음. 원음은 모두 Karoryfer Samples의 CC0 공개 녹음이며
+   assets/drums/에 세기별(고스트/일반/액센트) MP3로 들어 있고, 고른 악기 것만 불러온다.
+   불러오지 못하면 고급 합성 소리로 대신 재생한다. */
+const INST_IDS=["kd","sn","hh","oh","hf","t1","t2","ft","cr","rd","rb"];
+let INST_SOUND={};
+try{INST_SOUND=JSON.parse(localStorage.getItem("sticknbeatInstSound")||"{}")||{}}catch(e){INST_SOUND={}}
+INST_IDS.forEach(id=>{const o=INST_SOUND[id]||{};INST_SOUND[id]={bank:"basic",vol:Math.min(150,Math.max(0,isFinite(+o.vol)&&o.vol!==undefined?+o.vol:100))}});
+function saveInstSound(){try{localStorage.setItem("sticknbeatInstSound",JSON.stringify(INST_SOUND))}catch(e){}}
+function bankFor(id){return "basic"}
+function instVol(id){const v=(INST_SOUND[id]||{}).vol;return (isFinite(+v)?+v:100)/100}
+const SAMPLE_LAYERS={kdbr:[0,1,2],kdshort:[0,1,2],kdgz:[0,1,2],kdun:[0,1,2],sn:[0,1,2],snx:[1],hh:[0,1,2],oh:[1,2],hf:[1,2],cr:[1,2],rd:[1,2],rb:[1,2],t1:[0,1,2],t2:[0,1,2],ft:[0,1,2]};
+const SAMPLE_GAIN={kdbr:.95,kdshort:.95,kdgz:.95,kdun:.95,sn:1,snx:.9,hh:.75,oh:.85,hf:.75,cr:.9,rd:.8,rb:.85,t1:.95,t2:.95,ft:.95};
+let SAMPLE_BUFS={},SAMPLE_JOBS={};
+function ensureSamples(name){
+ if(!SAMPLE_LAYERS[name])return Promise.resolve(false);
+ if(SAMPLE_JOBS[name])return SAMPLE_JOBS[name];
+ const c=ac();
+ SAMPLE_JOBS[name]=Promise.all(SAMPLE_LAYERS[name].map(layer=>
+  fetch("assets/drums/"+name+layer+".mp3").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()})
+  .then(ab=>new Promise((res,rej)=>{const pr=c.decodeAudioData(ab,res,rej);if(pr&&pr.catch)pr.catch(rej)}))
+  .then(buf=>{SAMPLE_BUFS[name+layer]=buf}).catch(()=>{})))
+ .then(()=>Object.keys(SAMPLE_BUFS).some(k=>k.indexOf(name)===0));
+ return SAMPLE_JOBS[name];
 }
 let SAMPLE_VOICES={oh:[]};
 function chokeSample(name,t){
  (SAMPLE_VOICES[name]||[]).forEach(v=>{try{v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.linearRampToValueAtTime(.0001,t+.035);v.src.stop(t+.06)}catch(e){}});
  SAMPLE_VOICES[name]=[];
 }
-function playSample(name,t,vel,rate){
+function playSample(name,t,vel,gainScale){
  const layer=vel<.35?0:vel>.85?2:1;
- let buf=SAMPLE_BUFS[name+layer]||SAMPLE_BUFS[name+1]||SAMPLE_BUFS[name+2]||SAMPLE_BUFS[name+0];
- if(!buf){loadSamples();return false}
+ const buf=SAMPLE_BUFS[name+layer]||SAMPLE_BUFS[name+1]||SAMPLE_BUFS[name+2]||SAMPLE_BUFS[name+0];
+ if(!buf){ensureSamples(name);return false}
  const c=ac(),src=c.createBufferSource();src.buffer=buf;
- src.playbackRate.value=(rate||1)*(.996+Math.random()*.008);
- const g=c.createGain();g.gain.value=(SAMPLE_GAIN[name]||1)*(.22+.78*Math.min(1,Math.max(0,vel)));
- src.connect(g);g.connect(master(c));
+ src.playbackRate.value=.996+Math.random()*.008;
+ const g=c.createGain();g.gain.value=(SAMPLE_GAIN[name]||1)*(.22+.78*Math.min(1,Math.max(0,vel)))*(gainScale||1);
+ src.connect(g);g.connect(fxOut(c));
  src.start(Math.max(c.currentTime,t));
  if(name==="oh"){SAMPLE_VOICES.oh.push({src:src,g:g});src.onended=()=>{SAMPLE_VOICES.oh=SAMPLE_VOICES.oh.filter(v=>v.src!==src)}}
  return true;
 }
-if(SOUND_BANK==="pro")loadSamples();
+function sampleNameFor(id,bank){
+ if(id==="kd")return bank==="orig-short"?"kdshort":bank==="orig-gz"?"kdgz":bank==="orig-un"?"kdun":"kdbr";
+ return id;
+}
+/* 원음으로 정한 악기는 미리 불러둠 */
+INST_IDS.forEach(id=>{const b=bankFor(id);if(b.indexOf("orig")===0){ensureSamples(sampleNameFor(id,b));if(id==="sn")ensureSamples("snx")}});
 /* 재생 버튼을 누른 순간(사용자 조작 안)에 브라우저 소리 기능을 깨움.
    브라우저는 사용자 조작 없이 만든/멈춘 소리 장치(AudioContext)를 suspended·interrupted
    상태로 두어 소리가 나지 않으므로, 시작을 누를 때마다 다시 시작(resume)하고
-   무음 버퍼를 한 번 재생해 잠금을 푼 뒤, 깨어난 것을 확인하고 나서 연주를 시작한다. */
+   무음 버퍼를 한 번 재생해 잠금을 푼 뒤, 깨어난 것을 확인하고 나서 연주를 시작한다.
+   아이폰은 무음 스위치가 켜져 있으면 웹 오디오 소리를 막으므로, 무음 오디오 파일을
+   함께 재생해 소리 세션을 재생 모드로 바꿔 무음 모드에서도 소리가 나게 한다.
+   재생 중이 아니면 잠시 뒤 무음 재생을 멈춘다. */
+let SILENT_EL=null,SILENT_TIMER=null;
+function startSilentAudio(){
+ try{
+  if(!SILENT_EL){
+   SILENT_EL=new Audio("data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+   SILENT_EL.loop=true;SILENT_EL.preload="auto";
+   SILENT_EL.setAttribute("playsinline","");
+  }
+  const p=SILENT_EL.play();if(p&&p.catch)p.catch(()=>{});
+  clearTimeout(SILENT_TIMER);
+  SILENT_TIMER=setTimeout(()=>{if(typeof playing==="undefined"||!playing)stopSilentAudio()},4000);
+ }catch(e){}
+}
+function stopSilentAudio(){try{if(SILENT_EL)SILENT_EL.pause()}catch(e){}}
 function wakeAudio(){
  try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+ startSilentAudio();
  const c=ac();
  try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}
  if(c.state==="running")return Promise.resolve(c);
@@ -1641,15 +1659,53 @@ function wakeAudio(){
  return Promise.resolve(c);
 }
 ["pointerdown","touchend","click"].forEach(ev=>document.addEventListener(ev,()=>{try{const c=ac();const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}},{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&typeof playing!=="undefined"&&playing)wakeAudio()});
+window.addEventListener("pageshow",()=>{if(typeof playing!=="undefined"&&playing)wakeAudio()});
 /* 고급 음원: 악기마다 몸통·어택·금속 배음을 겹쳐 합성하고, 마스터 컴프레서로 모아
    액센트나 여러 악기가 겹쳐도 소리가 찌그러지지 않게 한다. */
 function master(c){
  if(c._snbMaster)return c._snbMaster;
  const g=c.createGain();g.gain.value=.9;
  let out=g;
- try{const comp=c.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=5;comp.attack.value=.002;comp.release.value=.22;g.connect(comp);out=comp}catch(e){}
+ try{
+  const comp=c.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=5;comp.attack.value=.002;comp.release.value=.22;
+  const lim=c.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.12;
+  g.connect(comp);comp.connect(lim);out=lim;c._snbComp=comp;
+ }catch(e){}
  out.connect(c.destination);
  c._snbMaster=g;return g;
+}
+/* 룸 울림(리버브): 짧은 스튜디오 룸 임펄스를 만들어 컨볼버로 재생.
+   개러지밴드처럼 악기가 방 안에서 울리는 느낌을 주고, 악기마다 보내는 양과
+   좌우 위치(팬)를 달리해 킷 전체가 스테레오로 들리게 한다. 기본 음원은 건조하게 유지. */
+function reverbIn(c){
+ if(c._snbVerb)return c._snbVerb;
+ const dur=1.7,n=Math.floor(c.sampleRate*dur),b=c.createBuffer(2,n,c.sampleRate);
+ for(let ch=0;ch<2;ch++){
+  const d=b.getChannelData(ch);let lp=0;
+  for(let i=0;i<n;i++){
+   const t=i/c.sampleRate,decay=Math.exp(-3.2*t)*(t<.012?t/.012:1);
+   lp+=.32*((Math.random()*2-1)-lp);
+   d[i]=lp*decay;
+  }
+ }
+ const conv=c.createConvolver();conv.buffer=b;
+ const wet=c.createGain();wet.gain.value=.55;
+ const hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=220;
+ conv.connect(hp);hp.connect(wet);
+ master(c);wet.connect(c._snbComp||c.destination);
+ c._snbVerb=conv;return conv;
+}
+let FX={send:0,pan:0};
+const INST_FX={kd:{send:.05,pan:0},sn:{send:.34,pan:0},hh:{send:.1,pan:-.28},oh:{send:.18,pan:-.28},hf:{send:.07,pan:-.22},t1:{send:.3,pan:-.32},t2:{send:.3,pan:.08},ft:{send:.32,pan:.34},cr:{send:.38,pan:-.42},rd:{send:.24,pan:.42},rb:{send:.24,pan:.42}};
+function fxOut(c){
+ const input=c.createGain();let out=input;
+ try{
+  if(c.createStereoPanner&&FX.pan){const p=c.createStereoPanner();p.pan.value=FX.pan;input.connect(p);out=p}
+ }catch(e){}
+ out.connect(master(c));
+ if(FX.send>0){try{const sg=c.createGain();sg.gain.value=FX.send;out.connect(sg);sg.connect(reverbIn(c))}catch(e){}}
+ return input;
 }
 function noiseBuf(c){
  if(c._snbNoise)return c._snbNoise;
@@ -1657,7 +1713,7 @@ function noiseBuf(c){
  for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
  c._snbNoise=b;return b;
 }
-function env(c,t,vol,dur){const g=c.createGain();g.gain.setValueAtTime(Math.max(vol,.0001),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);g.connect(master(c));return g}
+function env(c,t,vol,dur){const g=c.createGain();g.gain.setValueAtTime(Math.max(vol,.0001),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);g.connect(fxOut(c));return g}
 function noiseHit(c,t,dur,type,freq,q,vol){
  const s=c.createBufferSource();s.buffer=noiseBuf(c);s.loop=true;
  const f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;if(q)f.Q.value=q;
@@ -1678,54 +1734,77 @@ function metal(c,t,dur,vol,hp){
  f.connect(env(c,t,vol,dur));
  METAL_FREQS.forEach(fr=>{const o=c.createOscillator();o.type="square";o.frequency.value=fr;o.connect(f);o.start(t);o.stop(t+dur+.05)});
 }
-function kick(c,t,s){
- if(SOUND_BANK==="basic"){tone(c,t,150,45,.25,1*s);return}
- tone(c,t,165,46,.30,1.15*s);
- tone(c,t,330,95,.06,.18*s,"triangle");
- noiseHit(c,t,.025,"highpass",3500,.7,.22*s);
+/* 울림 톤: 보통 env보다 천천히 줄어들어 몸통 울림이 길게 남음 */
+function toneRes(c,t,f0,f1,dur,vol){
+ const o=c.createOscillator();o.type="sine";
+ o.frequency.setValueAtTime(f0,t);
+ o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ const g=c.createGain();
+ g.gain.setValueAtTime(Math.max(vol,.0001),t);
+ g.gain.exponentialRampToValueAtTime(Math.max(vol*.02,.0001),t+dur);
+ g.gain.linearRampToValueAtTime(.0001,t+dur+.06);
+ o.connect(g);g.connect(fxOut(c));o.start(t);o.stop(t+dur+.1);
 }
-function snareStroke(c,t,s){
- if(SOUND_BANK==="basic"){noise(c,t,.15,1500,.6*s);tone(c,t,220,120,.1,.5*s,"triangle");return}
+function kick(c,t,s,bank){
+ if(bank==="basic"){tone(c,t,150,45,.25,1*s);return}
+ /* 고급 합성 베이스: 어택(음정 낙하) + 몸통 + 길게 남는 울림(기본음·배음) + 비터 클릭 */
+ tone(c,t,165,52,.16,.9*s);
+ tone(c,t,110,58,.38,.45*s);
+ toneRes(c,t,57,48,.95,.42*s);
+ toneRes(c,t,114,96,.6,.15*s);
+ tone(c,t,330,120,.05,.16*s,"triangle");
+ noiseHit(c,t,.02,"highpass",3500,.7,.18*s);
+}
+function snareStroke(c,t,s,bank){
+ if(bank==="basic"){noise(c,t,.15,1500,.6*s);tone(c,t,220,120,.1,.5*s,"triangle");return}
  noiseHit(c,t,.19,"bandpass",1900,.65,.75*s);
  noiseHit(c,t,.09,"highpass",5200,.7,.34*s);
+ noiseHit(c,t,.32,"bandpass",3400,.5,.16*s);
  tone(c,t,196,138,.11,.5*s,"triangle");
  tone(c,t,392,300,.05,.14*s,"sine");
+ toneRes(c,t,185,172,.28,.16*s);
 }
 function tom(c,t,s,f0,f1,dur){
  tone(c,t,f0,f1,dur,.95*s);
  tone(c,t,f0*1.5,f1*1.5,dur*.45,.2*s,"sine");
  noiseHit(c,t,.03,"bandpass",1400,.8,.13*s);
 }
-function hit(id,t,v,durSec,velOverride){const c=ac(),volume=isGhostNote(id,v)?0.12:isAccentNote(id,v)?2:0.5;
+function hit(id,t,v,durSec,velOverride){const c=ac();
+ let volume=(isGhostNote(id,v)?0.12:isAccentNote(id,v)?2:0.5)*instVol(id);
  const vel=velOverride!==undefined?velOverride:isGhostNote(id,v)?.18:isAccentNote(id,v)?1:.65;
+ let bank=bankFor(id);
+ FX=bank==="basic"?{send:0,pan:0}:(INST_FX[id]||{send:.15,pan:0});
+ if(bank!=="basic")volume*=.96+Math.random()*.08;
  if(id!=="sn"&&graceCount(id,v)){const n=graceCount(id,v),offs=n===1?[.035]:n===2?[.065,.032]:[.095,.064,.032];offs.forEach((o,k)=>hit(id,Math.max(0,t-o),1,0,.28+.06*k));v=isAccentNote(id,v)?3:1}
  if(id!=="sn"&&isBuzzNote(id,v)){const n=durSec?Math.min(200,Math.max(6,Math.floor(durSec/.028))):6;for(let k=1;k<=n;k++)hit(id,t+k*.028,1,0,.45);v=1}
- /* 고급 음원: 실제 녹음 샘플을 먼저 시도하고, 아직 못 불러왔으면 아래 합성 소리로 재생 */
- if(SOUND_BANK==="pro"&&id!=="sn"){
-  if(id==="hh"||id==="hf")chokeSample("oh",t);
-  const name=id==="t2"||id==="ft"?"lt":id,rate=id==="t2"?1.16:id==="ft"?.92:1;
-  if(playSample(name,t,vel,rate))return;
+ if(id==="hh"||id==="hf")chokeSample("oh",t);
+ if(bank.indexOf("orig")===0&&id!=="sn"){
+  if(playSample(sampleNameFor(id,bank),t,vel,instVol(id)))return;
+  bank="pro"; /* 원음을 아직 못 불러왔으면 고급 합성으로 대신 재생 */
  }
- if(id=="kd")kick(c,t,volume);
+ if(id=="kd")kick(c,t,volume,bank);
  else if(id=="sn"){
-  if(SOUND_BANK==="pro"&&v===2&&playSample("snx",t,.65))return;
-  if(SOUND_BANK==="pro"&&v!==2&&graceCount(id,v)){const offs=graceCount(id,v)===1?[.035]:graceCount(id,v)===2?[.065,.032]:[.095,.064,.032];let ok=true;offs.forEach((o,k)=>{if(!playSample("sn",Math.max(0,t-o),.3+.06*k))ok=false});if(ok&&playSample("sn",t,vel))return}
-  if(SOUND_BANK==="pro"&&isBuzzNote(id,v)){const n=durSec?Math.min(200,Math.max(6,Math.floor(durSec/.028))):6;let ok=true;for(let k=0;k<=n;k++){if(!playSample("sn",t+k*.028,k===0?.8:.45))ok=false}if(ok)return}
-  if(SOUND_BANK==="pro"&&v!==2&&!graceCount(id,v)&&!isBuzzNote(id,v)&&playSample("sn",t,vel))return;
-  if(v===2){if(SOUND_BANK==="basic"){noise(c,t,.04,2400,.45*volume);tone(c,t,480,260,.045,.55*volume,"triangle")}else{noiseHit(c,t,.05,"bandpass",2700,5,.5*volume);tone(c,t,690,540,.05,.32*volume,"sine");noiseHit(c,t,.02,"highpass",6000,.7,.12*volume)}}
-  else if(graceCount(id,v)){const offs=graceCount(id,v)===1?[.035]:graceCount(id,v)===2?[.065,.032]:[.095,.064,.032];offs.forEach((o,k)=>snareStroke(c,Math.max(0,t-o),(.35+.07*k)*volume));snareStroke(c,t,1*volume)}
-  else if(isBuzzNote(id,v)){const n=durSec?Math.min(200,Math.max(6,Math.floor(durSec/.028))):6;for(let k=0;k<=n;k++)snareStroke(c,t+k*.028,(k===0?1:.55)*volume)}
-  else{snareStroke(c,t,1*volume)}
+  if(bank.indexOf("orig")===0){
+   if(v===2){if(playSample("snx",t,.65,instVol(id)))return}
+   else if(graceCount(id,v)){const offs=graceCount(id,v)===1?[.035]:graceCount(id,v)===2?[.065,.032]:[.095,.064,.032];let ok=true;offs.forEach((o,k)=>{if(!playSample("sn",Math.max(0,t-o),.3+.06*k,instVol(id)))ok=false});if(ok&&playSample("sn",t,vel,instVol(id)))return}
+   else if(isBuzzNote(id,v)){const n=durSec?Math.min(200,Math.max(6,Math.floor(durSec/.028))):6;let ok=true;for(let k=0;k<=n;k++){if(!playSample("sn",t+k*.028,k===0?.8:.45,instVol(id)))ok=false}if(ok)return}
+   else if(playSample("sn",t,vel,instVol(id)))return;
+   bank="pro";
+  }
+  if(v===2){if(bank==="basic"){noise(c,t,.04,2400,.45*volume);tone(c,t,480,260,.045,.55*volume,"triangle")}else{noiseHit(c,t,.05,"bandpass",2700,5,.5*volume);tone(c,t,690,540,.05,.32*volume,"sine");noiseHit(c,t,.02,"highpass",6000,.7,.12*volume)}}
+  else if(graceCount(id,v)){const offs=graceCount(id,v)===1?[.035]:graceCount(id,v)===2?[.065,.032]:[.095,.064,.032];offs.forEach((o,k)=>snareStroke(c,Math.max(0,t-o),(.35+.07*k)*volume,bank));snareStroke(c,t,1*volume,bank)}
+  else if(isBuzzNote(id,v)){const n=durSec?Math.min(200,Math.max(6,Math.floor(durSec/.028))):6;for(let k=0;k<=n;k++)snareStroke(c,t+k*.028,(k===0?1:.55)*volume,bank)}
+  else{snareStroke(c,t,1*volume,bank)}
  }
- else if(id=="hh"){if(SOUND_BANK==="basic")noise(c,t,.05,7000,.35*volume);else{metal(c,t,.055,.20*volume,7500);noiseHit(c,t,.045,"highpass",8500,.7,.16*volume)}}
- else if(id=="oh"){if(SOUND_BANK==="basic")noise(c,t,.35,6000,.3*volume);else{metal(c,t,.5,.20*volume,7000);noiseHit(c,t,.45,"highpass",7500,.7,.18*volume)}}
- else if(id=="hf"){if(SOUND_BANK==="basic")noise(c,t,.055,2800,.28*volume);else{metal(c,t,.07,.16*volume,6500);noiseHit(c,t,.06,"bandpass",5200,1,.2*volume)}}
- else if(id=="cr"){if(SOUND_BANK==="basic")noise(c,t,1.1,5000,.4*volume);else{metal(c,t,1.7,.26*volume,4800);noiseHit(c,t,1.9,"highpass",4200,.7,.42*volume);noiseHit(c,t,1.2,"bandpass",9500,.8,.16*volume)}}
- else if(id=="rd"){if(SOUND_BANK==="basic")noise(c,t,.6,8000,.25*volume);else{metal(c,t,.75,.13*volume,6200);noiseHit(c,t,.3,"highpass",8800,.7,.12*volume);tone(c,t,5120,4980,.28,.05*volume,"sine");tone(c,t,7430,7200,.18,.03*volume,"sine")}}
- else if(id=="rb"){if(SOUND_BANK==="basic"){noise(c,t,.45,6500,.22*volume);tone(c,t,2450,2100,.32,.14*volume,"sine");tone(c,t,3370,2900,.28,.10*volume,"sine")}else{tone(c,t,1320,1240,.55,.22*volume,"sine");tone(c,t,1980,1870,.42,.14*volume,"sine");tone(c,t,2860,2700,.3,.08*volume,"sine");metal(c,t,.35,.10*volume,6500);noiseHit(c,t,.12,"highpass",7000,.7,.10*volume)}}
- else if(id=="t1"){if(SOUND_BANK==="basic")tone(c,t,260,150,.22,.8*volume);else tom(c,t,volume,215,122,.34)}
- else if(id=="t2"){if(SOUND_BANK==="basic")tone(c,t,200,115,.25,.85*volume);else tom(c,t,volume,178,100,.4)}
- else if(id=="ft"){if(SOUND_BANK==="basic")tone(c,t,150,80,.3,.9*volume);else tom(c,t,volume,142,72,.52)}}
+ else if(id=="hh"){if(bank==="basic")noise(c,t,.05,7000,.35*volume);else{metal(c,t,.055,.20*volume,7500);noiseHit(c,t,.045,"highpass",8500,.7,.16*volume)}}
+ else if(id=="oh"){if(bank==="basic")noise(c,t,.35,6000,.3*volume);else{metal(c,t,.5,.20*volume,7000);noiseHit(c,t,.45,"highpass",7500,.7,.18*volume)}}
+ else if(id=="hf"){if(bank==="basic")noise(c,t,.055,2800,.28*volume);else{metal(c,t,.07,.16*volume,6500);noiseHit(c,t,.06,"bandpass",5200,1,.2*volume)}}
+ else if(id=="cr"){if(bank==="basic")noise(c,t,1.1,5000,.4*volume);else{metal(c,t,1.7,.26*volume,4800);noiseHit(c,t,1.9,"highpass",4200,.7,.42*volume);noiseHit(c,t,1.2,"bandpass",9500,.8,.16*volume);noiseHit(c,t,2.6,"bandpass",6800,.4,.13*volume)}}
+ else if(id=="rd"){if(bank==="basic")noise(c,t,.6,8000,.25*volume);else{metal(c,t,.75,.13*volume,6200);noiseHit(c,t,.3,"highpass",8800,.7,.12*volume);tone(c,t,5120,4980,.28,.05*volume,"sine");tone(c,t,7430,7200,.18,.03*volume,"sine")}}
+ else if(id=="rb"){if(bank==="basic"){noise(c,t,.45,6500,.22*volume);tone(c,t,2450,2100,.32,.14*volume,"sine");tone(c,t,3370,2900,.28,.10*volume,"sine")}else{tone(c,t,1320,1240,.55,.22*volume,"sine");tone(c,t,1980,1870,.42,.14*volume,"sine");tone(c,t,2860,2700,.3,.08*volume,"sine");metal(c,t,.35,.10*volume,6500);noiseHit(c,t,.12,"highpass",7000,.7,.10*volume)}}
+ else if(id=="t1"){if(bank==="basic")tone(c,t,260,150,.22,.8*volume);else tom(c,t,volume,215,122,.34)}
+ else if(id=="t2"){if(bank==="basic")tone(c,t,200,115,.25,.85*volume);else tom(c,t,volume,178,100,.4)}
+ else if(id=="ft"){if(bank==="basic")tone(c,t,150,80,.3,.9*volume);else tom(c,t,volume,142,72,.52)}}
 const TR={on:false,from:60,to:100,step:5,reps:4,end:"keep",click:true,cin:true,run:false,halt:false,n:0,base:100,shown:0};
 const trClamp=(v,a,b,d)=>{v=parseInt(v,10);return isNaN(v)?d:Math.min(b,Math.max(a,v))};
 function trRead(){
@@ -1746,7 +1825,7 @@ function trStatus(){
  if(TR.run){el.className="tr-status run";el.textContent="재생 중 · 현재 "+S.bpm+" BPM → 목표 "+TR.to+" BPM · "+(TR.n+1)+"/"+TR.reps+"번째 반복";return}
  el.className="tr-status";
  el.textContent=TR.on?TR.from+" BPM에서 시작해 "+TR.reps+"번 반복할 때마다 "+TR.step+"씩 올려 "+TR.to+" BPM까지 재생합니다. 정지하면 원래 템포("+(S.bpm||100)+")로 돌아갑니다.":""}
-function clickSnd(c,t,acc){tone(c,t,acc?1800:1200,acc?1700:1100,.03,acc?.35:.22,"sine")}
+function clickSnd(c,t,acc){FX={send:0,pan:0};tone(c,t,acc?1800:1200,acc?1700:1100,.03,acc?.35:.22,"sine")}
 function trStart(){
  if(!TR.on)return;trRead();
  TR.base=S.bpm;S.bpm=TR.from;$("bpm").value=S.bpm;
@@ -1778,7 +1857,7 @@ function tick(){
  if(!steps.length)return;
  let idxPos=steps.indexOf(cur);
  if(idxPos<0){idxPos=0;cur=steps[0]}
- if(c.state!=="running")return;if(nb<c.currentTime)nb=c.currentTime+.03;
+ if(c.state!=="running"){try{const p=c.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}return}if(nb<c.currentTime)nb=c.currentTime+.03;
  while(nb<c.currentTime+.15){
   const i=steps[idxPos],at=nb;
   if(!KCT_VOICE&&!COUNT_VOICE&&!METRO)LANES.forEach(l=>{const v=S.g[l.id][i];if(v)hit(l.id,at,v,noteDur(l.id,i)?noteDur(l.id,i)*60/S.bpm/BPB:0)});
@@ -1823,7 +1902,7 @@ function applyEditState(){
  else $("score").classList.toggle("ro",MODE!="score");
 }
 function stopPlaybackOnly(){
- if(playing){PLAY_GEN++;playing=false;clearInterval(timer);timer=null;LAST_SCROLL_ROW=null;document.querySelectorAll("#score .msheet").forEach(r=>r.style.display="");mark(-1);$("play").textContent="▶ 시작";trStatus();if(TR.run){TR.run=false;TR.halt=false;S.bpm=TR.base;$("bpm").value=S.bpm;trStatus();score()}}
+ if(playing){PLAY_GEN++;playing=false;stopSilentAudio();clearInterval(timer);timer=null;LAST_SCROLL_ROW=null;document.querySelectorAll("#score .msheet").forEach(r=>r.style.display="");mark(-1);$("play").textContent="▶ 시작";trStatus();if(TR.run){TR.run=false;TR.halt=false;S.bpm=TR.base;$("bpm").value=S.bpm;trStatus();score()}}
 }
 function enterPlayMode(mText){
  if(FOCUS_M>=0){FOCUS_M=-1;FOCUS_B=-1;FOCUS_P=0;syncFocusUI()}
@@ -1853,9 +1932,7 @@ function toggle(){
     그 사이 정지를 누르면 PLAY_GEN이 바뀌어 시작이 취소된다. */
  let begun=false;
  const begin=()=>{if(begun||gen!==PLAY_GEN||!playing)return;begun=true;nb=ac().currentTime+.15;trCountIn();tick();if(!timer)timer=setInterval(tick,40)};
- /* 고급 음원이면 샘플이 준비된 뒤 첫 음을 내되, 오래 걸리면 일단 시작한다 */
- const ready=SOUND_BANK==="pro"?Promise.race([loadSamples(),new Promise(r=>setTimeout(r,1500))]):Promise.resolve();
- Promise.all([wake,ready]).then(begin,begin);setTimeout(begin,SOUND_BANK==="pro"?1800:350)}
+ wake.then(begin,begin);setTimeout(begin,350)}
 function applyLoopChange(mText){
  const wasPlaying=playing,steps=getPlayStepList();
  if(wasPlaying){PLAY_GEN++;clearInterval(timer);timer=null;playing=false}
@@ -2603,7 +2680,7 @@ function showMenu(k){
  else if(k==="list"){setEditMode(false,"목록 메뉴입니다. 나만의 악보 목록을 관리할 수 있습니다.");libraryFit()}
  else if(k==="rhythm"){setEditMode(false,"학습 메뉴입니다. 다양한 기본 리듬을 선택할 수 있습니다.")}
  else if(k==="settings"){setEditMode(false,"설정 메뉴입니다.")}
- else if(k==="help"){showHelpSection('all');stopPlaybackOnly();enterPlayMode("도움말: 재생·편집·파일·목록·학습·설정 메뉴에서 기능을 선택하면 한 줄 설명이 항상 표시됩니다.")}
+ else if(k==="help"){showHelpSection('all');stopPlaybackOnly();enterPlayMode("도움말: 재생·편집·파일·학습·도움말 메뉴에서 기능을 선택하면 한 줄 설명이 항상 표시됩니다.")}
 }
 document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.onclick=()=>showMenu(b.dataset.menu)});
 let landscapeTap=null;
@@ -2829,88 +2906,8 @@ if($("edit-bpm-up"))$("edit-bpm-up").onclick=()=>setBpm(S.bpm+1);
 
 function clearTupletAt(m,beat,lane){if(Array.isArray(S.tuplets))S.tuplets=S.tuplets.filter(t=>!(t.m===m&&t.beat===beat&&t.lane===lane))}
 function clearBeatNotes(m,beat,lane){const lanes=lane==="hh"||lane==="oh"||lane==="hf"?["hh","oh","hf"]:lane==="rd"||lane==="rb"?["rd","rb"]:[lane];lanes.forEach(L=>{for(let k=0;k<BPB;k++){const i=m*STEPS+beat*BPB+k;if(S.g[L])S.g[L][i]=0;clearNoteDur(L,i);if(STICK_HANDS[L])STICK_HANDS[L][i]=""}})}
-let TUP_EDIT=null;
-function resetTupletPopup(){TUP_EDIT=null;const el=$("tuplet-popup");if(el)el.hidden=true}
-const MAX_TUPLET_NON_BASS=2;
-function tupletLaneSet(m,beat){return new Set((S.tuplets||[]).filter(t=>t.m===m&&t.beat===beat).map(t=>t.lane))}
-function tupletLanesOk(lanes){return [...new Set(lanes)].filter(id=>id!=="kd").length<=MAX_TUPLET_NON_BASS}
-function canAddTupletLane(m,beat,lane){const set=tupletLaneSet(m,beat);if(set.has(lane))return true;set.add(lane);return tupletLanesOk([...set])}
-function tupletBeatInfo(m,beat,lane){const set=tupletLaneSet(m,beat),names=[...set].map(id=>(LANES.find(l=>l.id===id)||{}).n||id);const has=set.has(lane),can=canAddTupletLane(m,beat,lane);const nonBass=[...set].filter(id=>id!=="kd").length,hasBass=set.has("kd");const full=nonBass>=MAX_TUPLET_NON_BASS&&hasBass;const label=nonBass+"/"+MAX_TUPLET_NON_BASS+"선택, "+(hasBass?"베이스 있음":"베이스 가능");return{count:set.size,nonBass,hasBass,names,has,can,label}}
-function applyTupletSelection(){
- if(!TUP_EDIT||!TUP_EDIT.lanes.length)return true;
- const {m,beats,lanes,n,steps}=TUP_EDIT;let blocked=false;const blockedBeats=[];
- if(!Array.isArray(S.tuplets))S.tuplets=[];
- beats.forEach(beat=>{lanes.forEach(lane=>{
-  const existing=S.tuplets.some(t=>t.m===m&&t.beat===beat&&t.lane===lane);
-  if(!existing&&!canAddTupletLane(m,beat,lane)){blocked=true;if(!blockedBeats.includes(beat))blockedBeats.push(beat);return}
-  S.tuplets=S.tuplets.filter(x=>!(x.m===m&&x.beat===beat&&x.lane===lane));
-  if(steps.some(Boolean)){S.tuplets.push({m,beat,n,lane,steps:steps.map(v=>convertTupletStroke(lanes[0],lane,v))});clearBeatNotes(m,beat,lane)}
- })});
- if(blocked)msg(blockedBeats.map(b=>b+1).join("·")+"박은 같은 박자 제한(베이스 제외 최대 2개, 베이스 포함 최대 3개)에 걸려 적용되지 않았습니다. 다른 박자는 제한이 없습니다.");
- return !blocked;
-}
-function openTupletPopup(m,beat,presetLane){
- const lane=presetLane||"sn";
- const existing=(S.tuplets||[]).find(t=>t.m===m&&t.beat===beat&&t.lane===lane);
- TUP_EDIT={m,beats:[],lanes:[lane],n:existing?existing.n:3,steps:existing?Array.from({length:existing.n},(_,k)=>tupletStrokeValue(lane,existing.steps[k])):[1,1,1]};
- $("tuplet-popup").hidden=false;
- renderTupletPopup();
- return true;
-}
-function renderTupletPopup(){
- if(!TUP_EDIT)return;
- const {m,beats,lanes,n,steps}=TUP_EDIT;
- const beatRow=$("tuplet-popup-beat");
- beatRow.hidden=false;
- const lane0info=lanes[0]||"sn";
- beatRow.innerHTML=Array.from({length:focusBeats()},(_,b)=>{const info=tupletBeatInfo(m,b,lane0info);const title=info.names.length?(b+1)+"박 연음 악기: "+info.names.join(", "):(b+1)+"박 연음 없음";return '<button type="button" data-tup-beat="'+b+'" title="'+title+'" class="'+(beats.includes(b)?"on":"")+(!info.can&&!beats.includes(b)?" blocked":"")+'">'+(b+1)+'박<small>'+info.label+'</small></button>'}).join("");
- beatRow.querySelectorAll("[data-tup-beat]").forEach(btn=>btn.onclick=()=>{
-  const b=+btn.dataset.tupBeat;
-  if(TUP_EDIT.beats.includes(b)){
-   TUP_EDIT.beats=TUP_EDIT.beats.filter(x=>x!==b);
-   S.tuplets=(S.tuplets||[]).filter(t=>!(t.m===TUP_EDIT.m&&t.beat===b&&TUP_EDIT.lanes.includes(t.lane)));
-   render();score();
-  }else{
-   TUP_EDIT.beats=[...TUP_EDIT.beats,b].sort((a,c)=>a-c);
-   if(!applyTupletSelection())TUP_EDIT.beats=TUP_EDIT.beats.filter(x=>x!==b);
-   render();score();
-  }
-  renderTupletPopup();
- });
- const has=lanes.length>0&&beats.length>0;
- $("tuplet-popup-n").hidden=!has;$("tuplet-popup-cells").hidden=!has;$("tuplet-popup-delete").hidden=!has;
- if(!has){$("tuplet-popup-title").textContent=(m+1)+"마디 "+lanes.map(id=>((LANES.find(l=>l.id===id)||{}).n||"")).join("·")+" 연음";return}
- $("tuplet-popup-title").textContent=(m+1)+"마디 "+beats.map(b=>b+1).join("·")+"박 "+lanes.map(id=>((LANES.find(l=>l.id===id)||{}).n||"")).join("·")+" 연음";
- $("tuplet-popup-n").innerHTML=[3,5,6,7].map(v=>'<button type="button" data-tup-n="'+v+'" class="'+(v===n?"on":"")+'">'+v+'연음</button>').join("");
- $("tuplet-popup-n").querySelectorAll("[data-tup-n]").forEach(b=>b.onclick=()=>{
-  TUP_EDIT.n=+b.dataset.tupN;
-  TUP_EDIT.steps=Array(TUP_EDIT.n).fill(1);
-  applyTupletSelection();
-  render();score();renderTupletPopup();
- });
- const cells=$("tuplet-popup-cells");
- cells.style.gridTemplateColumns="repeat("+n+",1fr)";
- const lane0=lanes[0];
- cells.innerHTML=Array.from({length:n},(_,k)=>'<button type="button" data-tup-k="'+k+'" class="'+(steps[k]?"on":"")+'" title="눌러서 스트로크 변경, 길게 눌러서 삭제">'+(k+1)+"\n"+tupletStrokeLabel(lane0,steps[k])+'</button>').join("");
- cells.querySelectorAll("[data-tup-k]").forEach(b=>{
-  let hold=null,swallow=false;
-  b.onpointerdown=e=>{if(e.button!==undefined&&e.button!==0)return;swallow=false;clearTimeout(hold);hold=setTimeout(()=>{hold=null;swallow=true;const k=+b.dataset.tupK;if(TUP_EDIT.steps[k]){TUP_EDIT.steps[k]=0;applyTupletSelection();render();score();renderTupletPopup();msg((k+1)+"번 연음 칸을 삭제했습니다.")}},600)};
-  const cancel=()=>{clearTimeout(hold);hold=null};
-  b.onpointerup=cancel;b.onpointerleave=cancel;b.onpointercancel=cancel;
-  b.oncontextmenu=e=>e.preventDefault();
-  b.onclick=()=>{
-   if(swallow){swallow=false;return}
-   const k=+b.dataset.tupK;
-   TUP_EDIT.steps[k]=nextTupletStroke(lane0,TUP_EDIT.steps[k]);
-   applyTupletSelection();
-   render();score();renderTupletPopup();
-   {const p=tupletStrokeParts(lane0,TUP_EDIT.steps[k]);hit(p.lane,ac().currentTime,p.value)}
-   msg((k+1)+"번 연음 칸: "+tupletStrokeLabel(lane0,TUP_EDIT.steps[k])+" (길게 누르면 삭제)");
-  };
- });
-}
-if($("tuplet-popup-close"))$("tuplet-popup-close").onclick=()=>{$("tuplet-popup").hidden=true;TUP_EDIT=null;msg("연음 편집창을 닫았습니다.")};
-if($("tuplet-popup-delete"))$("tuplet-popup-delete").onclick=()=>{if(!TUP_EDIT)return;const {m,beats,lanes}=TUP_EDIT;S.tuplets=(S.tuplets||[]).filter(t=>!(t.m===m&&beats.includes(t.beat)&&lanes.includes(t.lane)));TUP_EDIT.beats=[];render();score();renderTupletPopup();msg("선택한 연음을 삭제했습니다. 창은 닫기로 닫으세요.")};
+/* 연음 편집 삭제(무료앱): 편집창이 없으므로 초기화는 할 일이 없음. 기존 호출처 유지용 */
+function resetTupletPopup(){}
 
 
 let STROKE_EDIT=null;
@@ -4380,6 +4377,8 @@ body.snb-off-list-share #library-share-link-btn,
 body.snb-off-list-share #library-share-link-wrap,
 body.snb-off-rhythm-cat #sub-rhythm label:has(#preset-cat),
 body.snb-off-set-preview #snb-settings-preview,
+body.snb-off-set-sound-bank #settings-panel label:has(#sound-bank),
+body.snb-off-set-inst-sound #inst-sound-settings,
 body.snb-off-set-size #settings-panel label:has(#note-scale),
 body.snb-off-set-size #settings-panel label.edit-size-setting,
 body.snb-off-set-msg #msg-show-row,
@@ -4446,6 +4445,8 @@ body.snb-off-set-view-kct.snb-off-set-view-count.snb-off-set-view-rl.snb-off-set
   ["set-sound-kct","settings","소리 · 쿵치따치",0,0,"재생"],
   ["set-sound-count","settings","소리 · 1e&a",0,0,"재생"],
   ["set-sound-metro","settings","소리 · 메트로놈",0,0,"재생"],
+  ["set-sound-bank","settings","음원 선택",0,0,"재생"],
+  ["set-inst-sound","settings","악기별 소리 설정",0,0,"재생"],
   ["set-view-kct","settings","표시 · 쿵치따치 글자",0,0,"재생"],
   ["set-view-count","settings","표시 · 1e&a 글자",0,0,"재생"],
   ["set-view-rl","settings","표시 · R/L",0,0,"재생"],
@@ -4747,7 +4748,7 @@ body.mode-play #score .playback-row svg{width:calc(var(--play-line-scale,var(--s
 #snb-set-sec-menu #menu-config{margin:0}
 .snb-set-empty{display:none;margin:4px 0 8px;color:var(--mute);font-size:calc((.85rem)*var(--font-body-scale));line-height:1.5}
 body.snb-off-set-size.snb-off-set-msg #snb-set-sec-screen .snb-set-empty{display:block}
-body.snb-off-set-preview.snb-off-set-sound-inst.snb-off-set-sound-kct.snb-off-set-sound-count.snb-off-set-sound-metro.snb-off-set-view-kct.snb-off-set-view-count.snb-off-set-view-rl.snb-off-set-view-metro #snb-set-sec-play .snb-set-empty{display:block}
+body.snb-off-set-preview.snb-off-set-sound-bank.snb-off-set-inst-sound.snb-off-set-sound-inst.snb-off-set-sound-kct.snb-off-set-sound-count.snb-off-set-sound-metro.snb-off-set-view-kct.snb-off-set-view-count.snb-off-set-view-rl.snb-off-set-view-metro #snb-set-sec-play .snb-set-empty{display:block}
 </style>
 <script>
 (function(){
@@ -5432,7 +5433,7 @@ body.snb-off-set-preview.snb-off-set-sound-inst.snb-off-set-sound-kct.snb-off-se
  var strokeBox=document.getElementById("stroke-config");
  if(!adv||!menuBox||typeof LANES==="undefined"||typeof strokeEnabled!=="function")return;
  var STORE_KEY="sticknbeatUserModeCfgs";
- var MENU_IDS=["play-start","play-tempo","play-view","play-lines","play-tr","play-rep","edit-title","edit-mode","edit-undo","edit-tempo","edit-res","edit-sig","edit-notelen","edit-mbtn-sel","edit-mbtn-memo","edit-mbtn-stick","edit-mbtn-copy","edit-mbtn-radd","edit-mbtn-del","edit-mbtn-delall","score-format","score-save","score-read","score-share","list-select","list-name","list-add","list-del","list-read","list-backup","list-share","rhythm-cat","rhythm-select","set-preview","set-preset","set-menu","set-size","set-msg","set-sound-inst","set-sound-kct","set-sound-count","set-sound-metro","set-view-kct","set-view-count","set-view-rl","set-view-metro","set-stroke","help-toc"];
+ var MENU_IDS=["play-start","play-tempo","play-view","play-lines","play-tr","play-rep","edit-title","edit-mode","edit-undo","edit-tempo","edit-res","edit-sig","edit-notelen","edit-mbtn-sel","edit-mbtn-memo","edit-mbtn-stick","edit-mbtn-copy","edit-mbtn-radd","edit-mbtn-del","edit-mbtn-delall","score-format","score-save","score-read","score-share","list-select","list-name","list-add","list-del","list-read","list-backup","list-share","rhythm-cat","rhythm-select","set-preview","set-sound-bank","set-inst-sound","set-preset","set-menu","set-size","set-msg","set-sound-inst","set-sound-kct","set-sound-count","set-sound-metro","set-view-kct","set-view-count","set-view-rl","set-view-metro","set-stroke","help-toc"];
  var BEGINNER_ON={"play-start":1,"play-tempo":1,"play-lines":1,"edit-title":1,"edit-mbtn-sel":1,"edit-mbtn-memo":1,"edit-mbtn-stick":1,"edit-mbtn-copy":1,"edit-mbtn-radd":1,"edit-mbtn-del":1,"edit-mbtn-delall":1,"score-save":1,"list-select":1,"rhythm-select":1,"set-preset":1,"set-menu":1,"set-stroke":1,"help-toc":1};
  var NAMES={beginner:"초보자",advanced:"숙련자",custom:"맞춤"};
  function menuPreset(beginner){
@@ -5477,6 +5478,10 @@ body.snb-off-set-preview.snb-off-set-sound-inst.snb-off-set-sound-kct.snb-off-se
   var old=store[k].menu["edit-mbtns"];
   ["edit-mbtn-sel","edit-mbtn-memo","edit-mbtn-stick","edit-mbtn-copy","edit-mbtn-radd","edit-mbtn-del","edit-mbtn-delall"].forEach(function(id){
    if(typeof store[k].menu[id]!=="boolean")store[k].menu[id]=typeof old==="boolean"?old:true;
+  });
+  /* 음원 선택 항목이 생기기 전에 저장된 구성은 초보자만 끄고 나머지는 켜진 상태로 채움 */
+  ["set-sound-bank","set-inst-sound"].forEach(function(id){
+   if(typeof store[k].menu[id]!=="boolean")store[k].menu[id]=k!=="beginner";
   });
  });
  var curMode=null;
@@ -5609,7 +5614,7 @@ body.snb-off-set-preview.snb-off-set-sound-inst.snb-off-set-sound-kct.snb-off-se
 })();
 </script>
 <!-- v0.987: 도움말 맨 아래 정보에 이름 표기 — 이름 : StickNBeat -->
-<!-- 버전 표기: V0.9.51 -->
+<!-- 버전 표기: V0.9.60 -->
 <style>
 #help-panel .help-info{flex:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:calc((.82rem)*var(--font-body-scale));line-height:1.7;color:var(--mute)}
 #help-panel .help-info b{color:var(--ink)}
@@ -5621,7 +5626,7 @@ body.snb-off-set-preview.snb-off-set-sound-inst.snb-off-set-sound-kct.snb-off-se
  if(!panel||panel.querySelector(".help-info"))return;
  var info=document.createElement("div");
  info.className="help-info";
- info.innerHTML="이름 : <b>StickNBeat</b><span class=\"help-info-sep\">·</span>버전 : <b>V0.9.51</b><br>기획 : <b>오래된정원을찾아서</b><span class=\"help-info-sep\">·</span>개발도구 : <b>Made by MUSE AI</b>";
+ info.innerHTML="이름 : <b>StickNBeat</b><span class=\"help-info-sep\">·</span>버전 : <b>V0.9.60</b><br>기획 : <b>오래된정원을찾아서</b><span class=\"help-info-sep\">·</span>개발도구 : <b>Made by MUSE AI</b>";
  panel.appendChild(info);
  var h=document.getElementById("help-help");
  var ol=h?h.parentNode.querySelectorAll("ol"):null;
@@ -6153,7 +6158,7 @@ body.focus-open .focus-measure .mbtns button.rhythm-add{flex:none}
   fillLearn(true);
   update();
   pop.hidden=false;
-  msg("리듬추가: 파일·목록·학습 중에서 고르면 "+at+"마디 뒤에 들어갑니다.");
+  msg("리듬추가: 파일·학습 중에서 고르면 "+at+"마디 뒤에 들어갑니다.");
  };
 })();
 </script>
@@ -6217,13 +6222,13 @@ body.snb-off-edit-mbtn-delall .mhead .mbtns button[data-a="delall"]{display:none
   ["custom","맞춤","메뉴설정과 스트로크 선택에서 직접 고른 구성을 사용합니다."]
  ];
  var NAMES={};MODES.forEach(function(m){NAMES[m[0]]=m[1]});
- var MENU_IDS=["play-start","play-tempo","play-view","play-lines","play-tr","play-rep","edit-title","edit-mode","edit-undo","edit-tempo","edit-res","edit-sig","edit-notelen","edit-mbtn-sel","edit-mbtn-memo","edit-mbtn-stick","edit-mbtn-copy","edit-mbtn-radd","edit-mbtn-del","edit-mbtn-delall","score-format","score-save","score-read","score-share","list-select","list-name","list-add","list-del","list-read","list-backup","list-share","rhythm-cat","rhythm-select","set-preview","set-preset","set-menu","set-size","set-msg","set-sound-inst","set-sound-kct","set-sound-count","set-sound-metro","set-view-kct","set-view-count","set-view-rl","set-view-metro","set-stroke","help-toc"];
+ var MENU_IDS=["play-start","play-tempo","play-view","play-lines","play-tr","play-rep","edit-title","edit-mode","edit-undo","edit-tempo","edit-res","edit-sig","edit-notelen","edit-mbtn-sel","edit-mbtn-memo","edit-mbtn-stick","edit-mbtn-copy","edit-mbtn-radd","edit-mbtn-del","edit-mbtn-delall","score-format","score-save","score-read","score-share","list-select","list-name","list-add","list-del","list-read","list-backup","list-share","rhythm-cat","rhythm-select","set-preview","set-sound-bank","set-inst-sound","set-preset","set-menu","set-size","set-msg","set-sound-inst","set-sound-kct","set-sound-count","set-sound-metro","set-view-kct","set-view-count","set-view-rl","set-view-metro","set-stroke","help-toc"];
  var REQUIRED=["play-start","play-tempo","edit-title","score-save","list-select","rhythm-select","set-preset","set-menu","help-toc"];
  var ON={
   free:REQUIRED.concat(["edit-mbtn-sel","edit-mbtn-copy","edit-mbtn-del","set-stroke"]),
   basic:REQUIRED.concat(["play-lines","edit-mbtn-sel","edit-mbtn-memo","edit-mbtn-stick","edit-mbtn-copy","edit-mbtn-radd","edit-mbtn-del","edit-mbtn-delall","set-stroke"]),
-  mid:REQUIRED.concat(["play-view","play-lines","play-tr","play-rep","edit-mode","edit-undo","edit-tempo","edit-res","edit-sig","edit-mbtn-sel","edit-mbtn-memo","edit-mbtn-stick","edit-mbtn-copy","edit-mbtn-radd","edit-mbtn-del","edit-mbtn-delall","list-add","list-del","rhythm-cat","set-preview","set-sound-inst","set-sound-metro","set-view-kct","set-view-count","set-view-rl","set-view-metro","set-stroke"]),
-  high:REQUIRED.concat(["play-view","play-lines","play-tr","play-rep","edit-mode","edit-undo","edit-tempo","edit-res","edit-sig","edit-notelen","edit-mbtn-sel","edit-mbtn-memo","edit-mbtn-stick","edit-mbtn-copy","edit-mbtn-radd","edit-mbtn-del","edit-mbtn-delall","score-format","score-read","list-name","list-add","list-del","list-read","list-backup","rhythm-cat","set-size","set-msg","set-preview","set-sound-inst","set-sound-kct","set-sound-count","set-sound-metro","set-view-kct","set-view-count","set-view-rl","set-view-metro","set-stroke"]),
+  mid:REQUIRED.concat(["play-view","play-lines","play-tr","play-rep","edit-mode","edit-undo","edit-tempo","edit-res","edit-sig","edit-mbtn-sel","edit-mbtn-memo","edit-mbtn-stick","edit-mbtn-copy","edit-mbtn-radd","edit-mbtn-del","edit-mbtn-delall","list-add","list-del","rhythm-cat","set-preview","set-sound-bank","set-inst-sound","set-sound-inst","set-sound-metro","set-view-kct","set-view-count","set-view-rl","set-view-metro","set-stroke"]),
+  high:REQUIRED.concat(["play-view","play-lines","play-tr","play-rep","edit-mode","edit-undo","edit-tempo","edit-res","edit-sig","edit-notelen","edit-mbtn-sel","edit-mbtn-memo","edit-mbtn-stick","edit-mbtn-copy","edit-mbtn-radd","edit-mbtn-del","edit-mbtn-delall","score-format","score-read","list-name","list-add","list-del","list-read","list-backup","rhythm-cat","set-size","set-msg","set-preview","set-sound-bank","set-inst-sound","set-sound-inst","set-sound-kct","set-sound-count","set-sound-metro","set-view-kct","set-view-count","set-view-rl","set-view-metro","set-stroke"]),
   paid:MENU_IDS.slice()
  };
  var STROKE_ON={
@@ -6265,6 +6270,13 @@ body.snb-off-edit-mbtn-delall .mhead .mbtns button[data-a="delall"]{display:none
  });
  /* 무료에도 스트로크 선택 포함 — 예전에 저장된 무료 구성에도 반영 */
  if(validSlot(store.free))store.free.menu["set-stroke"]=true;
+ /* 음원 선택 항목이 생기기 전에 저장된 구성은 모드 기본값으로 채움(맞춤은 켜진 상태 유지) */
+ ["free","basic","mid","high","paid","custom"].forEach(function(k){
+  ["set-sound-bank","set-inst-sound"].forEach(function(id){
+   if(validSlot(store[k])&&typeof store[k].menu[id]!=="boolean")
+    store[k].menu[id]=k==="custom"?true:ON[k].indexOf(id)>=0;
+  });
+ });
  if(!validSlot(store.custom))store.custom=null;
  var curMode=null;
  try{curMode=localStorage.getItem(MODE_KEY)}catch(e){}
@@ -6307,7 +6319,7 @@ body.snb-off-edit-mbtn-delall .mhead .mbtns button[data-a="delall"]{display:none
   ["파일",[["",[["score-format","저장 방식"],["score-save","저장",1],["score-read","읽기"],["score-share","악보공유"]]]]],
   ["목록",[["",[["list-select","악보목록",1],["list-name","목록이름"],["list-add","추가"],["list-del","삭제"],["list-read","읽기"],["list-backup","백업"],["list-share","목록공유"]]]]],
   ["학습",[["",[["rhythm-cat","구분"],["rhythm-select","선택",1]]]]],
-  ["설정",[["화면",[["set-size","화면크기설정"],["set-msg","상태창 보이기"]]],["재생",[["set-preview","미리보기"],["set-sound-inst","소리 · 악기"],["set-sound-kct","소리 · 쿵치따치"],["set-sound-count","소리 · 1e&amp;a"],["set-sound-metro","소리 · 메트로놈"],["set-view-kct","표시 · 쿵치따치 글자"],["set-view-count","표시 · 1e&amp;a 글자"],["set-view-rl","표시 · R/L"],["set-view-metro","표시 · 메트로놈 표시"]]],["악보",[["set-stroke","스트로크 선택"]]],["메뉴",[["set-preset","사용자모드",1],["set-menu","메뉴설정",1]]]]],
+  ["설정",[["화면",[["set-size","화면크기설정"],["set-msg","상태창 보이기"]]],["재생",[["set-preview","미리보기"],["set-sound-inst","소리 · 악기"],["set-sound-kct","소리 · 쿵치따치"],["set-sound-count","소리 · 1e&amp;a"],["set-sound-metro","소리 · 메트로놈"],["set-sound-bank","음원 선택"],["set-inst-sound","악기별 소리 설정"],["set-view-kct","표시 · 쿵치따치 글자"],["set-view-count","표시 · 1e&amp;a 글자"],["set-view-rl","표시 · R/L"],["set-view-metro","표시 · 메트로놈 표시"]]],["악보",[["set-stroke","스트로크 선택"]]],["메뉴",[["set-preset","사용자모드",1],["set-menu","메뉴설정",1]]]]],
   ["도움말",[["",[["help-toc","목차",1]]]]]
  ];
  var STROKE_LABELS=[["basic","일반(정박)"],["side","사이드스틱"],["ghost","고스트"],["accent","액센트"],["flam","플램"],["drag","드래그"],["ruff","러프"],["buzz","버즈 롤"],["flamAccent","플램 액센트"],["dragAccent","드래그 액센트"],["ruffAccent","러프 액센트"]];
@@ -6589,12 +6601,14 @@ body #help-panel .snb-help-mode-config .hmc-chip,body #help-panel .notation-tags
 <!-- v1.019: 드럼 음원을 고급 음원으로 교체 — 악기마다 몸통·어택·배음을 겹쳐 합성함. 베이스는 음정이 떨어지는 저음+비터 배음+페달 클릭, 스네어는 와이어 노이즈+스틱 스냅+쉘 몸통+배음, 사이드스틱은 나무 울림, 하이햇·오픈하이햇·하이햇풋·크래시·라이드는 금속 배음(어긋난 사각파)+노이즈로 금속 질감을 내고 크래시는 길게 울리며, 라이드벨은 벨 배음, 톰·플로어톰은 몸통+배음+어택으로 바꿈. 모든 소리를 마스터 컴프레서로 모아 액센트·여러 악기가 겹쳐도 찌그러지지 않게 하고, 노이즈 버퍼를 재사용해 버즈 롤 등 빠른 연타에서도 가볍게 동작함. 고스트·액센트·플램·드래그·러프·버즈 롤의 세기 차이는 그대로 -->
 <!-- v1.020: 음원을 기본·고급으로 나눠 설정 재생 탭에서 선택하게 함 — 미리보기 아래에 음원 선택(기본 음원/고급 음원, 기본값 고급)을 넣고, 고른 값은 브라우저에 저장되어 다음에 열 때도 유지됨. 기본은 종전 단순 합성 소리, 고급은 v1.019의 겹침 합성 소리이며, 재생 중 바꿔도 다음 음부터 바로 적용되고, 재생 중이 아닐 때 바꾸면 베이스·스네어·하이햇을 짧게 들려줘 차이를 확인할 수 있음. 도움말 6. 설정 재생 설명에도 기록함 -->
 <!-- v1.021: 고급 음원을 실제 드럼 녹음 샘플로 교체 — Virtuosity Drums(CC0 공개 녹음, Austin McMahon 연주)의 mid 마이크 녹음을 악기별·세기별(고스트/일반/액센트)로 골라 assets/drums/에 MP3로 넣고(베이스·스네어·하이햇·탐은 세기 3단계, 오픈햇·풋·크래시·라이드·벨은 2단계, 사이드스틱은 크로스스틱 녹음, 미들탐·플로어탐은 로우탐 녹음 음정 조절), 음량·EQ를 맞춰 기본 합성 음원과 차이가 크게 나게 함. 닫힌 하이햇·풋이 오픈햇 울림을 끊고, 플램·드래그·러프 꾸밈음과 버즈 롤도 샘플로 재생함. 페이지가 열릴 때와 재생 시작 때 샘플을 미리 불러오고(최대 1.5초 대기), 불러오지 못하면 기존 합성 소리로 대신 재생함. 도움말·설정 설명도 맞춤 -->
+<!-- v1.022: 고급 음원을 다시 찾음 — 베이스 울림이 없다는 지적에 따라 재즈킷(Virtuosity) 샘플을 Big Rusty Drums(Karoryfer Samples, CC0 공개 녹음)로 전체 교체함. 베이스는 24인치 오픈(무댐핑) 킥 녹음(2.5초 울림)에 저역 EQ와 패럴렐 컴프레션을 걸어 꼬리 울림을 올려 휴대폰 스피커에서도 들리게 했고, 스네어·사이드스틱·하이햇·오픈햇·풋·크래시·라이드·벨은 같은 킷 녹음으로, 탐은 14·18인치와 22인치 플로어탐 실제 녹음을 각각 넣어 종전 로우탐 음정 조절을 없앰. 악기·세기별 음량을 맞추고, 음원을 바꿀 때 들려주는 소리 간격을 넓혀 베이스 울림을 확인할 수 있게 함. 도움말 설명도 맞춤 -->
+<!-- v1.023: 녹음 샘플 베이스가 영 아니고 합성 소리가 낫다는 의견에 따라 고급 음원을 합성 소리로 되돌림 — 샘플 파일(assets/drums)과 불러오기 코드를 모두 제거하고, 고급은 몸통·어택·배음 겹침 합성으로 재생함. 베이스 합성은 어택(음정 낙하)+몸통에 천천히 줄어드는 울림 톤(57→48Hz 약 0.95초, 배음 114→96Hz)을 더해 울림이 길게 남게 다시 만듦. 재생 시작 때 샘플을 기다리던 대기도 없애 바로 시작하고, 도움말·설정 설명도 맞춤 -->
 <script>
 (function(){
  var sec=document.getElementById("snb-set-sec-play");
  if(!sec||document.getElementById("sound-bank"))return;
  var label=document.createElement("label");
- label.setAttribute("data-help","드럼 음원을 기본 음원과 고급 음원 중에서 고릅니다. 기본은 단순한 합성 소리, 고급은 실제 드럼 녹음 샘플입니다.");
+ label.setAttribute("data-help","드럼 음원을 기본 음원과 고급 음원 중에서 고릅니다. 기본은 단순한 합성 소리, 고급은 몸통·어택·배음을 겹친 합성 소리입니다.");
  label.innerHTML="음원 <select id=\"sound-bank\" aria-label=\"음원 선택\"><option value=\"basic\">기본 음원</option><option value=\"pro\">고급 음원</option></select>";
  var sel=label.querySelector("select");
  try{sel.value=(typeof SOUND_BANK!=="undefined"&&SOUND_BANK==="basic")?"basic":"pro"}catch(e){sel.value="pro"}
@@ -6605,15 +6619,436 @@ body #help-panel .snb-help-mode-config .hmc-chip,body #help-panel .notation-tags
   /* 재생 중이 아니면 베이스·스네어·하이햇을 짧게 들려줘 차이를 확인하게 함 */
   try{
    if(typeof playing!=="undefined"&&!playing&&typeof wakeAudio==="function"&&typeof hit==="function"){
-    var demo=function(c){var t=c.currentTime+.05;hit("kd",t,1);hit("sn",t+.26,1);hit("hh",t+.52,1);hit("cr",t+.78,1)};
-    if(SOUND_BANK==="pro"&&typeof loadSamples==="function")Promise.all([wakeAudio(),loadSamples()]).then(function(r){demo(r[0])});
-    else wakeAudio().then(demo);
+    var demo=function(c){var t=c.currentTime+.05;hit("kd",t,1);hit("sn",t+.5,1);hit("hh",t+.8,1);hit("cr",t+1.1,1)};
+    wakeAudio().then(demo);
    }
   }catch(e){}
  });
  var preview=document.getElementById("snb-settings-preview");
  if(preview&&preview.parentNode===sec)sec.insertBefore(label,preview.nextSibling);
  else sec.insertBefore(label,sec.firstChild);
+})();
+</script>
+<!-- v1.024: 악기별 소리 설정 추가 + 원음 베이스 후보 찾기 — 설정 재생 탭 음원 아래에 접이식 악기별 소리 설정을 넣어 악기마다 음원(전체 따름/기본 합성/고급 합성/원음 녹음)과 음량(0~150%)을 따로 정하고 브라우저에 저장하게 함. 바꾸면 그 악기 소리를 바로 들려줌. 원음은 Karoryfer Samples CC0 공개 녹음(Big Rusty Drums 등)을 세기별 MP3로 assets/drums/에 넣고 고른 악기 것만 불러오며, 못 불러오면 고급 합성으로 대신 재생함. 베이스 원음 후보는 큰 울림(Big Rusty 24인치 오픈 킥)·짧은 울림(Big Rusty 댐핑 킥)·단단한 울림(Gogodze Seventies 킥)·마칭(Unruly 킥) 네 가지. 기본값은 전체 따름·음량 100%라 종전 합성 소리 그대로임. 도움말 설명도 맞춤 -->
+<style>
+#inst-sound-settings{margin:0 0 8px}
+#inst-sound-settings summary{cursor:pointer;font-weight:700;padding:8px 2px}
+#inst-sound-settings .inst-row{display:grid;grid-template-columns:64px 1fr 92px 44px;align-items:center;gap:8px;margin:6px 0}
+#inst-sound-settings .inst-name{font-weight:600;white-space:nowrap}
+#inst-sound-settings select{min-width:0;width:100%}
+#inst-sound-settings input[type=range]{min-width:0;width:100%}
+#inst-sound-settings .inst-vol{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#inst-sound-settings .inst-reset{margin:8px 0 2px}
+</style>
+<script>
+(function(){
+ var sec=document.getElementById("snb-set-sec-play");
+ if(!sec||document.getElementById("inst-sound-settings")||typeof INST_SOUND==="undefined")return;
+ var NAMES={kd:"베이스",sn:"스네어",hh:"하이햇",oh:"오픈햇",hf:"하이햇 풋",t1:"스몰탐",t2:"미들탐",ft:"플로어",cr:"크래시",rd:"라이드",rb:"라이드 벨"};
+ var box=document.createElement("details");
+ box.id="inst-sound-settings";
+ box.setAttribute("data-help","악기마다 음원과 음량을 따로 정합니다. 전체 따름은 위 음원 설정을 따르고, 원음은 실제 녹음 소리입니다. 베이스 원음은 네 가지 중에서 고를 수 있습니다.");
+ var sum=document.createElement("summary");
+ sum.textContent="악기별 소리 설정";
+ box.appendChild(sum);
+ function preview(id){
+  try{
+   if(typeof playing!=="undefined"&&playing)return;
+   var bank=bankFor(id);
+   var go=function(c){hit(id,c.currentTime+.05,1)};
+   if(bank.indexOf("orig")===0&&typeof ensureSamples==="function"){
+    var jobs=[ensureSamples(sampleNameFor(id,bank))];
+    if(id==="sn")jobs.push(ensureSamples("snx"));
+    Promise.all([wakeAudio()].concat(jobs)).then(function(r){go(r[0])});
+   }else wakeAudio().then(go);
+  }catch(e){}
+ }
+ INST_IDS.forEach(function(id){
+  var row=document.createElement("div");row.className="inst-row";
+  var name=document.createElement("span");name.className="inst-name";name.textContent=NAMES[id]||id;
+  var sel=document.createElement("select");
+  sel.setAttribute("aria-label",(NAMES[id]||id)+" 음원");
+  var opts=[["follow","전체 따름"],["basic","기본 합성"],["pro","고급 합성"]];
+  if(id==="kd")opts=opts.concat([["orig-br","원음·큰 울림"],["orig-short","원음·짧은 울림"],["orig-gz","원음·단단한 울림"],["orig-un","원음·마칭"]]);
+  else opts.push(["orig","원음"]);
+  opts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op)});
+  sel.value=INST_SOUND[id].bank;
+  if(sel.value!==INST_SOUND[id].bank)sel.value="follow";
+  sel.addEventListener("change",function(){
+   INST_SOUND[id].bank=sel.value;saveInstSound();
+   if(typeof msg==="function")msg((NAMES[id]||id)+" 소리를 바꿨습니다.");
+   preview(id);
+  });
+  var range=document.createElement("input");
+  range.type="range";range.min=0;range.max=150;range.step=5;range.value=INST_SOUND[id].vol;
+  range.setAttribute("aria-label",(NAMES[id]||id)+" 음량");
+  var vol=document.createElement("span");vol.className="inst-vol";vol.textContent=INST_SOUND[id].vol+"%";
+  range.addEventListener("input",function(){
+   INST_SOUND[id].vol=+range.value;vol.textContent=range.value+"%";saveInstSound();
+  });
+  range.addEventListener("change",function(){preview(id)});
+  row.appendChild(name);row.appendChild(sel);row.appendChild(range);row.appendChild(vol);
+  box.appendChild(row);
+ });
+ var reset=document.createElement("button");
+ reset.type="button";reset.className="inst-reset";reset.textContent="악기별 설정 모두 기본값으로";
+ reset.addEventListener("click",function(){
+  INST_IDS.forEach(function(id){INST_SOUND[id]={bank:"follow",vol:100}});
+  saveInstSound();
+  box.querySelectorAll("select").forEach(function(sel){sel.value="follow"});
+  box.querySelectorAll("input[type=range]").forEach(function(r){r.value=100});
+  box.querySelectorAll(".inst-vol").forEach(function(v){v.textContent="100%"});
+  if(typeof msg==="function")msg("악기별 소리 설정을 기본값으로 되돌렸습니다.");
+ });
+ box.appendChild(reset);
+ var bankLabel=document.getElementById("sound-bank");
+ var anchor=bankLabel?bankLabel.closest("label"):null;
+ if(anchor&&anchor.parentNode===sec)sec.insertBefore(box,anchor.nextSibling);
+ else sec.appendChild(box);
+})();
+</script>
+<!-- v1.025: 아이폰 웹에서 소리가 안 나는 문제 수정 — 아이폰은 무음 스위치가 켜져 있으면 웹 오디오(AudioContext) 소리를 막으므로, 시작·미리보기로 소리를 낼 때 무음 오디오 파일을 함께 재생해 소리 세션을 재생 모드로 바꿔 무음 모드에서도 소리가 나게 함(재생 중이 아니면 4초 뒤, 정지하면 바로 무음 재생을 멈춤). 또 전화·백그라운드 뒤 소리 장치가 interrupted로 멈추면 tick이 계속 resume을 시도하고, 화면으로 돌아올 때(visibilitychange·pageshow) 재생 중이면 다시 깨우게 함 -->
+<!-- v1.026: 개러지밴드 정도 소리로 고급 음원 다듬음 — 스튜디오 룸 임펄스를 생성해 컨볼버 리버브로 악기마다 다른 양(베이스 적게, 스네어·탐·크래시 많게)을 보내 방 안에서 울리는 느낌을 주고, 하이햇 왼쪽·라이드 오른쪽·탐 좌우 배치로 스테레오 킷처럼 들리게 함. 마스터에 리미터를 더해 액센트가 겹쳐도 찌그러지지 않고, 칠 때마다 세기를 ±4% 흔들어 사람이 친 느낌을 냄. 스네어 와이어 꼬리와 쉘 울림, 크래시 워시를 보강함. 원음 샘플에도 같은 룸 울림·배치가 적용되고 기본 음원은 건조하게 유지됨. 도움말 설명도 맞춤 -->
+<!-- v1.027: 재생설정의 음원 선택도 메뉴에서 선택 가능하게 함 — 설정 메뉴설정의 설정·재생 그룹에 음원 선택과 악기별 소리 설정 체크박스를 넣어 미리보기·소리·표시 항목처럼 켜고 끌 수 있게 하고, 끄면 설정 재생 탭의 음원(기본/고급) 선택과 악기별 소리 설정이 숨겨짐. 사용자모드 기본값은 무료·초급 꺼짐, 중급·고급·유료 켜짐이며, 예전에 저장된 모드 구성에도 같은 기본값으로 채워 넣음(맞춤은 켜진 상태 유지). 도움말 사용자모드 메뉴 구성 표시와 설정 재생 설명에도 반영함 -->
+<!-- v1.028: 악기별 소리 설정과 음원은 소리 설정을 악기로 할 때만 활성화 — 설정 재생 탭 소리에서 쿵치따치·1e&a·메트로놈을 고르면 음원 선택과 악기별 소리 설정이 흐려지고(disabled) 바꿀 수 없으며, 펼쳐져 있던 악기별 설정은 접힘. 악기를 고르거나 아무것도 고르지 않아 기본 악기 소리가 되면 다시 활성화됨. 도움말 설정 재생 설명에도 반영함 -->
+<style>
+#settings-panel label.snb-sound-off,#inst-sound-settings.snb-sound-off{opacity:.4}
+#inst-sound-settings.snb-sound-off summary{cursor:default}
+</style>
+<script>
+(function(){
+ function sync(){
+  /* 악기 선택(또는 아무것도 안 골라 기본 악기 소리)일 때만 활성화 */
+  var on=!["kct-voice","count-voice","metro-on"].some(function(id){var e=document.getElementById(id);return e&&e.checked});
+  var bank=document.getElementById("sound-bank");
+  if(bank){
+   if(bank.disabled===on)bank.disabled=!on;
+   var label=bank.closest("label");
+   if(label)label.classList.toggle("snb-sound-off",!on);
+  }
+  var box=document.getElementById("inst-sound-settings");
+  if(box){
+   box.classList.toggle("snb-sound-off",!on);
+   if(!on&&box.open)box.open=false;
+   box.querySelectorAll("select,input,button").forEach(function(e){if(e.disabled===on)e.disabled=!on});
+   var sum=box.querySelector("summary");
+   if(sum)sum.setAttribute("aria-disabled",String(!on));
+  }
+ }
+ ["inst-sound","kct-voice","count-voice","metro-on"].forEach(function(id){
+  var e=document.getElementById(id);
+  if(e)e.addEventListener("change",sync);
+ });
+ /* 비활성일 때는 악기별 소리 설정 제목을 눌러도 펼쳐지지 않음 */
+ document.addEventListener("click",function(e){
+  var sum=e.target.closest&&e.target.closest("#inst-sound-settings summary");
+  if(sum&&sum.parentNode.classList.contains("snb-sound-off"))e.preventDefault();
+ },true);
+ sync();
+ /* 다른 코드가 체크를 직접 바꾸는 경우까지 따라감 */
+ setInterval(sync,300);
+})();
+</script>
+<!-- v1.029: 설정 재생 탭에서 소리와 표시를 각각 테두리 그룹으로 묶어 구분하고, 음원 선택과 악기별 소리 설정을 소리 그룹과 표시 그룹 사이에 배치함. 메뉴설정·도움말 사용자모드 메뉴 구성의 항목 순서와 도움말 설정 재생 설명도 같은 순서로 맞춤. 그룹 항목을 메뉴설정에서 모두 끄면 빈 그룹 상자도 숨김 -->
+<style>
+.snb-play-group{grid-column:1/-1;margin:8px 0;padding:8px 10px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#settings-panel .snb-play-group>span.adv{display:block;margin:0 0 6px}
+.snb-play-group-items{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+#settings-panel .snb-play-group-items .tr-chk{margin-top:0!important;transform:none}
+#settings-panel label:has(#sound-bank){grid-column:1/-1;margin:8px 0 0}
+#inst-sound-settings{grid-column:1/-1;margin:8px 0}
+body.snb-off-set-sound-inst.snb-off-set-sound-kct.snb-off-set-sound-count.snb-off-set-sound-metro #snb-sound-group,
+body.snb-off-set-view-kct.snb-off-set-view-count.snb-off-set-view-rl.snb-off-set-view-metro #snb-view-group{display:none!important}
+</style>
+<script>
+(function(){
+ var soundHead=document.getElementById("snb-sound-head");
+ var viewHead=document.getElementById("snb-view-head");
+ if(!soundHead||!viewHead||document.getElementById("snb-sound-group"))return;
+ var row=soundHead.parentNode;
+ if(!row||viewHead.parentNode!==row)return;
+ function makeGroup(id,head,stop){
+  var group=document.createElement("div");
+  group.id=id;group.className="snb-play-group";
+  var items=document.createElement("div");
+  items.className="snb-play-group-items";
+  row.insertBefore(group,head);
+  group.appendChild(head);
+  group.appendChild(items);
+  var n=group.nextSibling;
+  while(n&&n!==stop){
+   var next=n.nextSibling;
+   items.appendChild(n);
+   n=next;
+  }
+  return group;
+ }
+ makeGroup("snb-sound-group",soundHead,viewHead);
+ var viewGroup=makeGroup("snb-view-group",viewHead,null);
+ /* 음원과 악기별 소리 설정은 소리 그룹과 표시 그룹 사이에 둠 */
+ var bank=document.getElementById("sound-bank");
+ var bankLabel=bank?bank.closest("label"):null;
+ if(bankLabel)row.insertBefore(bankLabel,viewGroup);
+ var box=document.getElementById("inst-sound-settings");
+ if(box)row.insertBefore(box,viewGroup);
+})();
+</script>
+<!-- v1.030: 음원 선택과 악기별 소리 설정을 소리 그룹과 표시 그룹 사이에서 소리 그룹 안으로 이동함. 도움말 설정 재생 설명도 맞춤. 소리 항목을 모두 꺼도 음원·악기별 설정이 켜져 있으면 소리 그룹 상자는 보임 -->
+<style>
+#snb-sound-group label:has(#sound-bank){display:block;margin:10px 0 0}
+#snb-sound-group #inst-sound-settings{margin:6px 0 0}
+body.snb-off-set-sound-inst.snb-off-set-sound-kct.snb-off-set-sound-count.snb-off-set-sound-metro:not(.snb-off-set-sound-bank) #snb-sound-group,
+body.snb-off-set-sound-inst.snb-off-set-sound-kct.snb-off-set-sound-count.snb-off-set-sound-metro:not(.snb-off-set-inst-sound) #snb-sound-group{display:block!important}
+</style>
+<script>
+(function(){
+ var group=document.getElementById("snb-sound-group");
+ if(!group)return;
+ var bank=document.getElementById("sound-bank");
+ var bankLabel=bank?bank.closest("label"):null;
+ if(bankLabel)group.appendChild(bankLabel);
+ var box=document.getElementById("inst-sound-settings");
+ if(box)group.appendChild(box);
+})();
+</script>
+
+<!-- v1.031: StickNBeatF 무료앱 — 현재 맞춤 사용자 모드 구성(메뉴설정·스트로크 선택)을 고정해 열고, 설정기능(설정 메뉴·사용자모드·메뉴설정·스트로크 선택 화면)을 삭제함. 맞춤 구성이 브라우저에 저장돼 있으면 그 구성을 그대로 적용하고, 없으면 지금 구성을 맞춤으로 삼음(맞춤을 처음 고를 때와 같은 동작). 도움말 설정·사용자모드 절과 목차 버튼도 함께 삭제하고 이름 StickNBeatF·버전 V0.9.61로 표기함 -->
+<style>
+#menu button.menu-btn[data-menu="settings"]{display:none!important}
+#settings-panel{display:none!important}
+</style>
+<script>
+(function(){
+ var MENU_IDS=["play-start","play-tempo","play-view","play-lines","play-tr","play-rep","edit-title","edit-mode","edit-undo","edit-tempo","edit-res","edit-sig","edit-notelen","edit-mbtn-sel","edit-mbtn-memo","edit-mbtn-stick","edit-mbtn-copy","edit-mbtn-radd","edit-mbtn-del","edit-mbtn-delall","score-format","score-save","score-read","score-share","list-select","list-name","list-add","list-del","list-read","list-backup","list-share","rhythm-cat","rhythm-select","set-preview","set-sound-bank","set-inst-sound","set-preset","set-menu","set-size","set-msg","set-sound-inst","set-sound-kct","set-sound-count","set-sound-metro","set-view-kct","set-view-count","set-view-rl","set-view-metro","set-stroke","help-toc"];
+ function validSlot(x){return !!(x&&typeof x==="object"&&x.menu&&typeof x.menu==="object"&&x.stroke&&typeof x.stroke==="object")}
+ /* 현재 맞춤 구성: 브라우저에 저장된 맞춤 칸이 있으면 그대로, 없으면 지금 구성을 맞춤으로 삼음 */
+ var slot=null;
+ try{
+  var store=JSON.parse(localStorage.getItem("sticknbeatUserModeCfgs")||"null");
+  if(store&&validSlot(store.custom))slot=store.custom;
+ }catch(e){}
+ if(!slot){
+  var menu={};
+  MENU_IDS.forEach(function(id){menu[id]=!document.body.classList.contains("snb-off-"+id)});
+  var stroke={};
+  try{stroke=JSON.parse(JSON.stringify(typeof STROKE_CFG!=="undefined"?STROKE_CFG:{}))}catch(e){}
+  slot={menu:menu,stroke:stroke};
+ }
+ /* 맞춤 구성을 고정 적용 (메뉴 보임/숨김 + 스트로크) */
+ MENU_IDS.forEach(function(id){
+  if(typeof slot.menu[id]==="boolean")
+   document.body.classList.toggle("snb-off-"+id,!slot.menu[id]);
+ });
+ document.body.classList.remove("easy");
+ try{STROKE_CFG=JSON.parse(JSON.stringify(slot.stroke||{}))}catch(e){}
+ /* 설정기능 삭제: 설정 메뉴 버튼 제거, 설정창은 열리지 않음 */
+ var setBtn=document.querySelector('#menu button.menu-btn[data-menu="settings"]');
+ if(setBtn)setBtn.remove();
+ var setPanel=document.getElementById("settings-panel");
+ if(setPanel)setPanel.hidden=true;
+ if(document.body.dataset.menu==="settings"){
+  var playBtn=document.querySelector('#menu button.menu-btn[data-menu="practice"]');
+  if(playBtn)playBtn.click();
+ }
+ /* 도움말: 설정·사용자모드 목차 버튼과 절 삭제, 도움말 절 번호·순서 맞춤 */
+ var panel=document.getElementById("help-panel");
+ if(panel){
+  [].slice.call(panel.querySelectorAll(".help-toc button")).forEach(function(b){
+   var oc=b.getAttribute("onclick")||"";
+   if(oc.indexOf("help-settings")>=0||oc.indexOf("help-usermode")>=0)b.remove();
+  });
+  var from=document.getElementById("help-settings");
+  var to=document.getElementById("help-help");
+  if(from&&to){
+   var n=from;
+   while(n&&n!==to){var next=n.nextElementSibling;n.remove();n=next}
+  }
+  if(to)to.textContent="6. 도움말";
+  [].slice.call(panel.querySelectorAll("li")).forEach(function(li){
+   if(li.textContent.indexOf("악보·재생·편집·파일·목록·학습·설정·사용자모드 순서")>=0)
+    li.textContent=li.textContent.replace("악보·재생·편집·파일·목록·학습·설정·사용자모드 순서","악보·재생·편집·파일·목록·학습·도움말 순서");
+   if(li.textContent.indexOf("설정의 악보에서 악기별로 체크한 스트로크만 순환합니다")>=0)
+    li.textContent=li.textContent.replace("설정의 악보에서 악기별로 체크한 스트로크만 순환합니다","켜진 스트로크만 순환합니다");
+   if(li.textContent.indexOf("사용자모드에서 저장 방식 선택이 보이지 않을 때는")>=0)
+    li.textContent=li.textContent.replace("사용자모드에서 저장 방식 선택이 보이지 않을 때는","저장 방식 선택이 보이지 않을 때는");
+  });
+  var info=panel.querySelector(".help-info");
+  if(info)info.innerHTML="이름 : <b>StickNBeatF</b><span class=\"help-info-sep\">·</span>버전 : <b>V0.9.64</b><br>기획 : <b>오래된정원을찾아서</b><span class=\"help-info-sep\">·</span>개발도구 : <b>Made by MUSE AI</b>";
+ }
+})();
+</script>
+<!-- v1.032: StickNBeatF 무료앱 음원을 기본 음원으로 빌드 — 전체 음원과 악기별 음원을 모두 기본 합성으로 고정하고, 예전에 브라우저에 저장된 고급·원음 선택이 남아 있어도 적용하지 않음(악기별 음량은 그대로). 원음 샘플 파일(assets/drums)은 무료앱에서 불러오지 않으므로 함께 제거함. 도움말 버전 V0.9.62로 표기 -->
+<!-- v1.033: StickNBeatF 무료앱에서 목록 메뉴 삭제 — 하단/상단 메뉴의 목록 버튼과 목록창(sub-list)을 없애고, 리듬추가 창의 목록 탭도 제거해 파일·학습에서만 고르게 함. 도움말 목차의 목록 버튼과 목록 절을 삭제하고 학습·도움말 절 번호를 4·5로 맞춤. 도움말·설명 문구의 목록 메뉴 언급도 정리하고 버전 V0.9.63으로 표기. 브라우저에 저장된 기존 악보 목록 데이터는 지우지 않음 -->
+<style>
+#menu button.menu-btn[data-menu="list"]{display:none!important}
+#sub-list{display:none!important}
+</style>
+<script>
+(function(){
+ /* 목록 메뉴 삭제: 메뉴 버튼 제거, 목록창은 열리지 않음 */
+ var listBtn=document.querySelector('#menu button.menu-btn[data-menu="list"]');
+ if(listBtn)listBtn.remove();
+ var listPanel=document.getElementById("sub-list");
+ if(listPanel)listPanel.hidden=true;
+ if(document.body.dataset.menu==="list"){
+  var playBtn=document.querySelector('#menu button.menu-btn[data-menu="practice"]');
+  if(playBtn)playBtn.click();
+ }
+ /* 리듬추가 창: 목록 탭 제거 (파일·학습만) */
+ var raTab=document.querySelector('#rhythm-add-popup [data-tab="list"]');
+ if(raTab)raTab.remove();
+ /* 도움말: 목록 목차 버튼·절 삭제, 절 번호 맞춤 */
+ var panel=document.getElementById("help-panel");
+ if(panel){
+  [].slice.call(panel.querySelectorAll(".help-toc button")).forEach(function(b){
+   var oc=b.getAttribute("onclick")||"";
+   if(oc.indexOf("help-list")>=0)b.remove();
+  });
+  var from=document.getElementById("help-list");
+  var to=document.getElementById("help-learn");
+  if(from&&to){
+   var n=from;
+   while(n&&n!==to){var next=n.nextElementSibling;n.remove();n=next}
+  }
+  if(to)to.textContent="4. 학습";
+  var helpSec=document.getElementById("help-help");
+  if(helpSec)helpSec.textContent="5. 도움말";
+  var fixes=[
+   ["메뉴는 재생 · 편집 · 파일 · 목록 · 학습 · 설정 · 도움말 순서","메뉴는 재생 · 편집 · 파일 · 학습 · 도움말 순서"],
+   ["파일·목록·학습창처럼","파일·학습창처럼"],
+   ["파일 메뉴의 저장과 목록 메뉴의 추가에 함께 쓰입니다","파일 메뉴의 저장에 쓰입니다"],
+   ["학습·목록·파일 악보 추가·삽입","학습·파일 악보 추가·삽입"],
+   ["악보 불러오기, 목록에서 악보 삭제가 대상이며","악보 불러오기가 대상이며"],
+   ["파일·목록·학습 중에서","파일·학습 중에서"],
+   ["악보 목록은 포함되지 않으며, 받은 사람이 보관하려면 자기 목록에 추가해야 합니다.","다른 악보는 포함되지 않습니다."],
+   ["고친 악보는 악보 이름을 정해 목록 메뉴에서 추가하세요.","고친 악보는 파일 메뉴에서 저장하세요."],
+   ["악보·재생·편집·파일·목록·학습·도움말 순서","악보·재생·편집·파일·학습·도움말 순서"]
+  ];
+  [].slice.call(panel.querySelectorAll("li,dd,p")).forEach(function(el){
+   fixes.forEach(function(f){
+    if(el.textContent.indexOf(f[0])>=0)el.textContent=el.textContent.split(f[0]).join(f[1]);
+   });
+  });
+ }
+ /* 버튼 설명(data-help)의 목록 언급 정리 */
+ [].slice.call(document.querySelectorAll("[data-help]")).forEach(function(el){
+  var h=el.getAttribute("data-help")||"",orig=h;
+  h=h.split("파일 메뉴 저장과 목록 추가에 함께 쓰는 이름입니다").join("파일 메뉴 저장에 쓰는 이름입니다");
+  h=h.split("목록은 포함되지 않습니다.").join("지금 악보 하나만 포함됩니다.");
+  h=h.split("파일·목록·학습").join("파일·학습");
+  if(h!==orig)el.setAttribute("data-help",h);
+ });
+})();
+</script>
+<!-- v1.034: StickNBeatF 무료앱에서 도움말 메뉴 삭제 — 메뉴의 도움말 버튼과 도움말창(help-panel)을 없애 메뉴를 파일·편집·재생·학습 네 개로 줄임. 버전 V0.9.64 (도움말 삭제에 따라 이름·버전 표시는 화면에 나오지 않음) -->
+<style>
+#menu button.menu-btn[data-menu="help"]{display:none!important}
+#help-panel{display:none!important}
+</style>
+<script>
+(function(){
+ var helpBtn=document.querySelector('#menu button.menu-btn[data-menu="help"]');
+ if(helpBtn)helpBtn.remove();
+ var helpPanel=document.getElementById("help-panel");
+ if(helpPanel)helpPanel.hidden=true;
+ document.body.classList.remove("mode-help");
+ if(document.body.dataset.menu==="help"){
+  var playBtn=document.querySelector('#menu button.menu-btn[data-menu="practice"]');
+  if(playBtn)playBtn.click();
+ }
+})();
+</script>
+<!-- v1.035: StickNBeatF 무료앱 마디편집에서 리듬추가 버튼 삭제 — 각 마디 위 도구줄(격자·악보·마디 집중 편집창)에서 리듬추가 버튼을 만들지 않고, 리듬추가 창도 제거함. 학습·파일에서 고른 리듬을 맨 뒤에 추가·선택 마디 뒤에 삽입하는 기능은 그대로임. 버전 V0.9.65 (도움말 삭제에 따라 이름·버전 표시는 화면에 나오지 않음) -->
+<style>
+.mhead .mbtns button[data-a="radd"]{display:none!important}
+#rhythm-add-popup{display:none!important}
+body.focus-open .focus-measure .mhead .mbtns{display:none!important}
+</style>
+<script>
+(function(){
+ document.body.classList.add("snb-off-edit-mbtn-radd");
+ [].slice.call(document.querySelectorAll('.mhead .mbtns button[data-a="radd"]')).forEach(function(b){b.remove()});
+ var pop=document.getElementById("rhythm-add-popup");
+ if(pop)pop.remove();
+ window.__snbRhythmAdd=null;
+})();
+</script>
+<!-- v1.036: StickNBeatF 무료앱 파일 메뉴에 읽기 버튼 포함 — 맞춤 구성에서 파일 읽기가 꺼져 있어도 읽기 버튼을 항상 표시함. 저장한 HTML 악보(.html, .htm)를 읽어 불러오기·맨 뒤에 추가·선택 마디 뒤에 삽입할 수 있는 기존 동작 그대로임. 버전 V0.9.66 (도움말 삭제에 따라 이름·버전 표시는 화면에 나오지 않음) -->
+<style>
+body.snb-off-score-read #import-html-btn{display:block!important}
+</style>
+<script>
+(function(){
+ document.body.classList.remove("snb-off-score-read");
+ var btn=document.getElementById("import-html-btn");
+ if(btn){btn.hidden=false;btn.disabled=false}
+})();
+</script>
+<!-- v1.037: StickNBeatF 무료앱 재생 메뉴에 템포 자동 상승 포함 — 맞춤 구성에서 템포 자동 상승이 꺼져 있어도 체크박스와 자동 상승 설정값(시작·목표 템포, 올리는 폭, 반복 횟수, 목표 도달 후, 시작 카운트)을 항상 표시함. 켜면 시작 템포에서 목표 템포까지 반복마다 조금씩 빨라지는 기존 동작 그대로임. 버전 V0.9.67 (도움말 삭제에 따라 이름·버전 표시는 화면에 나오지 않음) -->
+<style>
+body.snb-off-play-tr #tempo label:has(#tr-on){display:flex!important}
+body.snb-off-play-tr #tempo #tr-more:has(#tr-fields:not([hidden])){display:block!important}
+</style>
+<script>
+(function(){
+ document.body.classList.remove("snb-off-play-tr");
+})();
+</script>
+<!-- v1.038: StickNBeatF 무료앱 연음 편집 기능 삭제 — 연음 편집창(tuplet-popup)과 악기 이름·연음 칸 클릭/길게 누르기로 창을 여는 동작, 연음 편집 함수(openTupletPopup 등)를 제거함. 불러온 악보·학습 리듬의 연음 표시와 재생, 저장 데이터는 그대로이며, 연음 자리에 일반 음표를 넣으면 그 연음이 지워지는 기존 동작도 그대로임. 버전 V0.9.68 (도움말 삭제에 따라 이름·버전 표시는 화면에 나오지 않음) -->
+<!-- v1.039: StickNBeatF 무료앱에서 학습 버튼 삭제 — 메뉴의 학습 버튼과 학습창(sub-rhythm)을 없애 메뉴를 파일·편집·재생 세 개로 줄임. 버전 V0.9.69 (도움말 삭제에 따라 이름·버전 표시는 화면에 나오지 않음) -->
+<style>
+#menu button.menu-btn[data-menu="rhythm"]{display:none!important}
+#sub-rhythm{display:none!important}
+</style>
+<script>
+(function(){
+ var rhythmBtn=document.querySelector('#menu button.menu-btn[data-menu="rhythm"]');
+ if(rhythmBtn)rhythmBtn.remove();
+ var rhythmPanel=document.getElementById("sub-rhythm");
+ if(rhythmPanel)rhythmPanel.hidden=true;
+ if(document.body.dataset.menu==="rhythm"){
+  var playBtn=document.querySelector('#menu button.menu-btn[data-menu="practice"]');
+  if(playBtn)playBtn.click();
+ }
+})();
+</script>
+<!-- v1.040: StickNBeatF 무료앱 재생 템포의 - 버튼을 + 버튼 스타일에 맞춤 — - 기호를 +와 같은 전각(－)으로 바꾸고 두 버튼의 너비·여백·정렬을 같게 함. 버전 V0.9.70 (도움말 삭제에 따라 이름·버전 표시는 화면에 나오지 않음) -->
+<style>
+#tempo #bpm-dn,#tempo #bpm-up{width:40px;min-width:40px;flex:0 0 40px;padding-left:0;padding-right:0;text-align:center}
+@media(max-width:760px){#tempo #bpm-dn,#tempo #bpm-up{width:44px!important;min-width:44px;flex-basis:44px}}
+</style>
+<!-- v1.041: StickNBeatF 무료앱 재생 메뉴에서 화면줄수 삭제 — 화면줄수 선택 칸을 없애고 재생 중 표시 줄 수는 기본값인 1줄로 고정함. 버전 V0.9.71 (도움말 삭제에 따라 이름·버전 표시는 화면에 나오지 않음) -->
+<style>
+#tempo label:has(>#playlines){display:none!important}
+</style>
+<script>
+(function(){
+ var sel=document.getElementById("playlines");
+ if(!sel)return;
+ if(sel.value!=="1"){
+  sel.value="1";
+  sel.dispatchEvent(new Event("change",{bubbles:true}));
+  var msgEl=document.getElementById("msg");
+  if(msgEl)msgEl.textContent="";
+ }
+ var label=sel.closest("label");
+ if(label)label.remove();else sel.remove();
+})();
+</script>
+<!-- v1.042: StickNBeatF 무료앱 재생 시 화면에 메트로놈 16비트와 박자 보이기 — 설정이 삭제돼 표시를 켤 수 없으므로, 재생 악보의 노란 메트로놈 막대를 16비트 간격으로 고정해 켜고 박자 글자(1·e·&·a)도 함께 표시함. 악기 소리는 그대로이며, 버전 V0.9.72 (도움말 삭제에 따라 이름·버전 표시는 화면에 나오지 않음) -->
+<script>
+(function(){
+ /* 메트로놈 표시 켜기: 16비트 간격 고정 (팝업이 열리지 않게 change 이벤트 없이 값만 맞춤) */
+ var beat=document.getElementById("beat-show");
+ if(beat)beat.checked=true;
+ document.body.classList.remove("hide-beat");
+ var div=document.getElementById("beat-div");
+ if(div)div.value="16";
+ document.body.dataset.beatDiv="16";
+ /* 박자 글자(1·e·&·a) 표시 켜기 */
+ var cnt=document.getElementById("count-show");
+ if(cnt)cnt.checked=true;
+ document.body.classList.add("show-count");
 })();
 </script>
 </body></html>
