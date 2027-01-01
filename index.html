@@ -1,4 +1,36 @@
-<!DOCTYPE html><html lang="ko" data-wide><head><meta charset="utf-8"><title>StickNBeat 0.9.0</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>(function(){function mem(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){var ok=false;try{var st=window[n];st.setItem("__snb_test__","1");st.removeItem("__snb_test__");ok=true}catch(e){}if(!ok){try{Object.defineProperty(window,n,{value:mem(),configurable:true})}catch(e){}}})})();</script><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><script>(function(){function show(m){var d=document.getElementById("errbar");if(!d){d=document.createElement("div");d.id="errbar";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00020;color:#fff;font:12px/1.4 sans-serif;padding:8px 10px;white-space:pre-wrap;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+=m+"\n"}window.addEventListener("error",function(e){var m=String(e.message||"");if(m.indexOf("ResizeObserver loop")===0)return;if(m==="Script error."&&!e.filename&&!e.lineno)return;if(!m)return;show("오류: "+m+(e.lineno?" ("+e.lineno+"줄)":""))});window.addEventListener("unhandledrejection",function(e){show("오류: "+(e.reason&&e.reason.message||e.reason))})})()</script>
+<!DOCTYPE html><html lang="ko" data-wide><head><meta charset="utf-8"><title>StickNBeat 0.9.0</title><script id="snb-release-paid-lock">
+(function(){
+  try{
+    localStorage.setItem("sticknbeatUserMode6","paid");
+    localStorage.setItem("sticknbeatUserMode","advanced");
+    var mcRaw=localStorage.getItem("sticknbeatMenuCfgV1");
+    var mc=mcRaw?JSON.parse(mcRaw):{};
+    if(!mc.items)mc.items={};
+    mc.items["common-menu-settings"]=false;
+    localStorage.setItem("sticknbeatMenuCfgV1",JSON.stringify(mc));
+  }catch(e){}
+  document.addEventListener("DOMContentLoaded",function(){
+    if(document.body && document.body.getAttribute("data-menu")==="settings"){
+      document.body.setAttribute("data-menu","practice");
+    }
+  });
+})();
+</script><style id="snb-release-paid-css">
+#menu button[data-menu="settings"],
+#menu .menu-btn[data-menu="settings"],
+#settings-panel,
+#snb-help-gear-btn,
+#snb-pin-backdrop,
+#snb-mode-chip,
+#snb-mode-chip-wrap{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+body[data-menu="settings"] #settings-panel{
+  display:none!important;
+}
+</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>(function(){function mem(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){var ok=false;try{var st=window[n];st.setItem("__snb_test__","1");st.removeItem("__snb_test__");ok=true}catch(e){}if(!ok){try{Object.defineProperty(window,n,{value:mem(),configurable:true})}catch(e){}}})})();</script><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><script>(function(){function show(m){var d=document.getElementById("errbar");if(!d){d=document.createElement("div");d.id="errbar";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00020;color:#fff;font:12px/1.4 sans-serif;padding:8px 10px;white-space:pre-wrap;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+=m+"\n"}window.addEventListener("error",function(e){var m=String(e.message||"");if(m.indexOf("ResizeObserver loop")===0)return;if(m==="Script error."&&!e.filename&&!e.lineno)return;if(!m)return;show("오류: "+m+(e.lineno?" ("+e.lineno+"줄)":""))});window.addEventListener("unhandledrejection",function(e){show("오류: "+(e.reason&&e.reason.message||e.reason))})})()</script>
 <style id="appcss">
 :root{--bg:#e8edf1;--panel:#fff;--ink:#1c2b3a;--mute:#6a7a89;--line:#c4ced8;--beat:#8d9cab;--on:#1c2b3a;--acc:#c0432b;--play:#f3c14a55;--play-blue:#2563eb;--play-blue-border:#1d4ed8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16212c;--panel:#1f2d3b;--ink:#e6edf3;--mute:#93a3b3;--line:#35465a;--beat:#5d7186;--on:#e6edf3;--acc:#ff7b5c;--play:#f3c14a40;--play-blue:#3b82f6;--play-blue-border:#2563eb}}
@@ -2573,42 +2605,7 @@ function exportHTML(withApp){
  if(withApp){const a="<script>window.INIT=",i=APP_SNAP.indexOf(a),j=i<0?-1:APP_SNAP.indexOf("<\/script>",i);
   if(i>=0&&j>i){let h=APP_SNAP.slice(0,i)+a+data+APP_SNAP.slice(j);h=h.replace(/<title>[\s\S]*?<\/title>/,"<title>"+esc(S.title)+"</title>");return h}
   throw new Error("웹앱 원본을 찾지 못했습니다.")}
- return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(S.title)+'</title><style>body{margin:24px auto;padding:0 16px;max-width:1200px;font:16px/1.5 system-ui,sans-serif;color:#1c2b3a}h1{font-size:1.5rem}svg{display:block;max-width:100%;height:auto;background:#fff}</style><script id="snb-release-paid-lock">
-(function(){
-  try{
-    localStorage.setItem("sticknbeatUserMode6","paid");
-    localStorage.setItem("sticknbeatUserMode","advanced");
-    var mcRaw=localStorage.getItem("sticknbeatMenuCfgV1");
-    var mc=mcRaw?JSON.parse(mcRaw):{};
-    if(!mc.items)mc.items={};
-    mc.items["common-menu-settings"]=false;
-    localStorage.setItem("sticknbeatMenuCfgV1",JSON.stringify(mc));
-  }catch(e){}
-  document.addEventListener("DOMContentLoaded",function(){
-    // Only redirect if somehow body[data-menu="settings"] is active; keep #settings-panel in DOM (hidden) for zero null errors.
-    if(document.body && document.body.getAttribute("data-menu")==="settings"){
-      document.body.setAttribute("data-menu","practice");
-    }
-  });
-})();
-</script>
-<style id="snb-release-paid-css">
-#menu button[data-menu="settings"],
-#menu .menu-btn[data-menu="settings"],
-#settings-panel,
-#snb-help-gear-btn,
-#snb-pin-backdrop,
-#snb-mode-chip,
-#snb-mode-chip-wrap{
-  display:none!important;
-  visibility:hidden!important;
-  pointer-events:none!important;
-}
-body[data-menu="settings"] #settings-panel{
-  display:none!important;
-}
-</style>
-</head><body><h1>'+esc(S.title)+'</h1><p>'+S.bpm+' BPM · 4/4 · '+S.m+'마디</p>'+scoreSVG({hideSub:true,per:4,mw:260,systemRows:rows})+'<script type="application/json" id="score-data">'+data+'<\/script></body></html>'}
+ return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(S.title)+'</title><style>body{margin:24px auto;padding:0 16px;max-width:1200px;font:16px/1.5 system-ui,sans-serif;color:#1c2b3a}h1{font-size:1.5rem}svg{display:block;max-width:100%;height:auto;background:#fff}</style></head><body><h1>'+esc(S.title)+'</h1><p>'+S.bpm+' BPM · 4/4 · '+S.m+'마디</p>'+scoreSVG({hideSub:true,per:4,mw:260,systemRows:rows})+'<script type="application/json" id="score-data">'+data+'<\/script></body></html>'}
 function buildPDF(pages,PW,PH){
  const enc=new TextEncoder(),parts=[],off=[];let len=0;
  const push=b=>{if(typeof b==="string")b=enc.encode(b);parts.push(b);len+=b.length};
