@@ -2585,9 +2585,10 @@ function exportHTML(withApp){
     localStorage.setItem("sticknbeatMenuCfgV1",JSON.stringify(mc));
   }catch(e){}
   document.addEventListener("DOMContentLoaded",function(){
-    document.querySelectorAll("#menu button[data-menu=\"settings\"],#menu .menu-btn[data-menu=\"settings\"],#settings-panel,#snb-help-gear-btn,#snb-pin-backdrop,#snb-mode-chip,#snb-mode-chip-wrap").forEach(function(el){
-      try{el.remove();}catch(e){}
-    });
+    // Only redirect if somehow body[data-menu="settings"] is active; keep #settings-panel in DOM (hidden) for zero null errors.
+    if(document.body && document.body.getAttribute("data-menu")==="settings"){
+      document.body.setAttribute("data-menu","practice");
+    }
   });
 })();
 </script>
@@ -11877,7 +11878,7 @@ body.snb-settings-open #snb-set-sec-screen{
       msg.textContent="새 PIN이 저장됐어요!";
     };
   }
-  function openPinModal(){
+  function openPinModal(){return;
     ensurePinModal();
     document.getElementById("snb-pin-lock").style.display="none";
     document.getElementById("snb-pin-unlocked").style.display="block";
