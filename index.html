@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko" data-wide><head><meta charset="utf-8"><title>StickNBeat PC V0.9.2.3</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>(function(){function mem(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){var ok=false;try{var st=window[n];st.setItem("__snb_test__","1");st.removeItem("__snb_test__");ok=true}catch(e){}if(!ok){try{Object.defineProperty(window,n,{value:mem(),configurable:true})}catch(e){}}})})();</script><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><script>(function(){function show(m){var d=document.getElementById("errbar");if(!d){d=document.createElement("div");d.id="errbar";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00020;color:#fff;font:12px/1.4 sans-serif;padding:8px 10px;white-space:pre-wrap;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+=m+"\n"}window.addEventListener("error",function(e){var m=String(e.message||"");if(m.indexOf("ResizeObserver loop")===0)return;if(m==="Script error."&&!e.filename&&!e.lineno)return;if(!m)return;show("오류: "+m+(e.lineno?" ("+e.lineno+"줄)":""))});window.addEventListener("unhandledrejection",function(e){show("오류: "+(e.reason&&e.reason.message||e.reason))})})()</script>
+<!DOCTYPE html><html lang="ko" data-wide><head><meta charset="utf-8"><title>StickNBeat 0.9.0</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>(function(){function mem(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){var ok=false;try{var st=window[n];st.setItem("__snb_test__","1");st.removeItem("__snb_test__");ok=true}catch(e){}if(!ok){try{Object.defineProperty(window,n,{value:mem(),configurable:true})}catch(e){}}})})();</script><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><script>(function(){function show(m){var d=document.getElementById("errbar");if(!d){d=document.createElement("div");d.id="errbar";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00020;color:#fff;font:12px/1.4 sans-serif;padding:8px 10px;white-space:pre-wrap;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+=m+"\n"}window.addEventListener("error",function(e){var m=String(e.message||"");if(m.indexOf("ResizeObserver loop")===0)return;if(m==="Script error."&&!e.filename&&!e.lineno)return;if(!m)return;show("오류: "+m+(e.lineno?" ("+e.lineno+"줄)":""))});window.addEventListener("unhandledrejection",function(e){show("오류: "+(e.reason&&e.reason.message||e.reason))})})()</script>
 <style id="appcss">
 :root{--bg:#e8edf1;--panel:#fff;--ink:#1c2b3a;--mute:#6a7a89;--line:#c4ced8;--beat:#8d9cab;--on:#1c2b3a;--acc:#c0432b;--play:#f3c14a55;--play-blue:#2563eb;--play-blue-border:#1d4ed8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16212c;--panel:#1f2d3b;--ink:#e6edf3;--mute:#93a3b3;--line:#35465a;--beat:#5d7186;--on:#e6edf3;--acc:#ff7b5c;--play:#f3c14a40;--play-blue:#3b82f6;--play-blue-border:#2563eb}}
@@ -415,6 +415,8 @@ body.mode-play #sub-more{display:none!important}
 .cell.on.sn.buzz::after{font-size:calc((1rem)*var(--font-score-scale))!important}
 .cell.on.cr.buzz::before,.cell.on.rd.buzz::before,.cell.on.hh.buzz::before{color:var(--acc)!important}
 .cell.on.cr:not(.buzz)::after,.cell.on.rd:not(.bell):not(.buzz)::after,.cell.on.hh.oh:not(.buzz)::after{font-weight:400!important}
+.cell.on.cr:not(.buzz):not(.ghost):not(.flam):not(.drag):not(.ruff)::after,
+.cell.on.rd:not(.bell):not(.buzz):not(.ghost):not(.flam):not(.drag):not(.ruff)::after{content:""!important;background:none!important;border:2.25px solid var(--acc)!important;border-radius:50%!important;width:10px!important;height:10px!important;box-sizing:content-box!important}
 .cell.on.t1:not(.buzz)::after,.cell.on.t2:not(.buzz)::after,.cell.on.ft:not(.buzz)::after{content:""!important;background:none!important;border:2.25px solid var(--acc)!important;border-radius:50%!important}
 .cell.on.sn:not(.side):not(.buzz)::after{content:""!important;background:none!important;border:2.25px solid var(--acc)!important;border-radius:50%!important}
 .cell.on.t1:not(.buzz)::after{width:7.5px!important;height:7.5px!important}
@@ -718,7 +720,6 @@ body.beat-open .sheet.focus-measure .cell.beat-cur{height:clamp(34px,calc((100vh
 /* V2.0: PC·휴대폰·TV, 가로·세로 모두 화면 여유 공간을 꽉 채우고 스크롤 없이 표시 */
 main,body.mode-play main{max-width:none!important;width:100%}
 @media(min-width:900px){main,body.mode-play main{padding:clamp(10px,1.5vw,28px)}}
-@media(min-width:1600px){html{font-size:20px}}
 .sheet{container-type:inline-size}
 body:not(.focus-open) .sheet .row{min-width:0}
 body:not(.focus-open) .sheet .cells{flex:1;min-width:0}
@@ -919,7 +920,6 @@ label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#
 <button type="button" class="menu-btn" data-menu="list" data-help="내 악보 목록을 추가·삭제·백업합니다."><span class="ti" aria-hidden="true">☰</span><span class="tl">목록</span></button>
 <button type="button" class="menu-btn" data-menu="rhythm" data-help="기본리듬·장르·루디먼트를 골라 불러오거나 현재 악보에 추가합니다."><span class="ti" aria-hidden="true">♫</span><span class="tl">리듬</span></button>
 <button type="button" class="menu-btn" data-menu="help" data-help="각 메뉴의 도움말을 확인합니다."><span class="ti" aria-hidden="true">?</span><span class="tl">도움말</span></button>
-<button type="button" class="menu-btn" data-menu="settings" data-help="앱 설정을 바꿉니다."><span class="ti" aria-hidden="true">⚙</span><span class="tl">설정</span></button>
 </nav>
 <section class="panel tempo-panel" id="tempo">
 <div class="tr-main">
@@ -994,7 +994,230 @@ label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><div id="score-title" style="font-weight:700;font-size:1.1rem;margin-bottom:6px"></div><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
 <section class="panel help" id="help-panel" hidden=""><h2>도움말</h2>
-<nav class="help-toc" aria-label="도움말 목차"><button type="button" onclick="showHelpSection('help-edit',this)">편집</button><button type="button" onclick="showHelpSection('help-play',this)">재생</button><button type="button" onclick="showHelpSection('help-score',this)">악보</button><button type="button" onclick="showHelpSection('help-learn',this)">리듬</button><button type="button" onclick="showHelpSection('help-help',this)">도움말</button><span class="snb-toc-sep" aria-hidden="true"></span><button type="button" onclick="showHelpSection('help-settings',this)">설정</button><button type="button" onclick="showHelpSection('help-notation',this)">표기법</button><button type="button" onclick="showHelpSection('help-usermode',this)">사용자모드</button></nav>
+<nav class="help-toc" aria-label="도움말 목차"><button type="button" onclick="showHelpSection('help-edit',this)">편집</button><button type="button" onclick="showHelpSection('help-play',this)">재생</button><button type="button" onclick="showHelpSection('help-score',this)">악보</button><button type="button" onclick="showHelpSection('help-learn',this)">리듬</button><button type="button" onclick="showHelpSection('help-notation',this)">표기법</button></nav>
+<style id="snb-help-summary-css">
+#help-summary-home{
+  margin:4px 0 0;
+  padding:10px 11px 9px;
+  border:1px solid var(--line,#e2e8f0);
+  border-radius:12px;
+  background:var(--panel,#fff);
+  color:var(--ink,#111827);
+  box-sizing:border-box;
+  overflow:hidden;
+}
+#help-summary-home .hsh-head{
+  text-align:center;
+  padding-bottom:7px;
+  margin-bottom:8px;
+  border-bottom:1px solid var(--line,#e2e8f0);
+}
+#help-summary-home .hsh-title{
+  font-size:calc((0.98rem)*var(--font-title-scale,1));
+  font-weight:800;
+  color:#1d4ed8;
+  letter-spacing:-0.02em;
+  line-height:1.25;
+}
+#help-summary-home .hsh-sub{
+  margin-top:2px;
+  font-size:calc((0.76rem)*var(--font-body-scale,1));
+  color:var(--mute,#64748b);
+  line-height:1.3;
+}
+#help-summary-home .hsh-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:6px;
+}
+#help-summary-home .hsh-card{
+  padding:7px 9px;
+  border:1px solid var(--line,#e2e8f0);
+  border-radius:9px;
+  background:#f8fafc;
+  min-width:0;
+}
+#help-summary-home .hsh-card-t{
+  font-size:calc((0.84rem)*var(--font-body-scale,1));
+  font-weight:800;
+  color:var(--ink,#111827);
+  margin-bottom:2px;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  line-height:1.25;
+}
+#help-summary-home .hsh-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  background:#2563eb;
+  color:#fff;
+  font-size:0.68rem;
+  font-weight:800;
+  flex:none;
+}
+#help-summary-home .hsh-card ul{
+  margin:0;
+  padding-left:15px;
+  font-size:calc((0.76rem)*var(--font-body-scale,1));
+  line-height:1.35;
+  color:#334155;
+}
+#help-summary-home .hsh-card li{
+  margin:1px 0;
+}
+#help-summary-home .hsh-flow{
+  margin-top:8px;
+  padding:6px 8px;
+  border-radius:8px;
+  background:#eff6ff;
+  color:#1e3a8a;
+  font-size:calc((0.75rem)*var(--font-body-scale,1));
+  font-weight:700;
+  text-align:center;
+  line-height:1.35;
+}
+#help-summary-home .hsh-foot{
+  margin-top:5px;
+  font-size:calc((0.72rem)*var(--font-body-scale,1));
+  color:var(--mute,#64748b);
+  text-align:center;
+  line-height:1.3;
+}
+/* PC 모드 (900px 이상): 2×2 한눈에 보기 */
+@media(min-width:900px){
+  #help-summary-home{
+    margin:6px 0 0;
+    padding:12px 16px 11px;
+  }
+  #help-summary-home .hsh-head{
+    padding-bottom:8px;
+    margin-bottom:10px;
+  }
+  #help-summary-home .hsh-title{
+    font-size:calc((1.08rem)*var(--font-title-scale,1));
+  }
+  #help-summary-home .hsh-sub{
+    font-size:calc((0.82rem)*var(--font-body-scale,1));
+  }
+  #help-summary-home .hsh-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+  #help-summary-home .hsh-card{
+    padding:9px 12px;
+  }
+  #help-summary-home .hsh-card-t{
+    font-size:calc((0.9rem)*var(--font-body-scale,1));
+    margin-bottom:3px;
+  }
+  #help-summary-home .hsh-card ul{
+    font-size:calc((0.81rem)*var(--font-body-scale,1));
+    line-height:1.42;
+  }
+  #help-summary-home .hsh-flow{
+    margin-top:10px;
+    padding:7px 10px;
+    font-size:calc((0.8rem)*var(--font-body-scale,1));
+  }
+  #help-summary-home .hsh-foot{
+    margin-top:6px;
+    font-size:calc((0.76rem)*var(--font-body-scale,1));
+  }
+}
+/* 휴대폰 모드 (899px 이하): 스크롤 없이 한 화면 */
+@media(max-width:899px){
+  body.mode-help #help-panel{
+    padding:8px!important;
+  }
+  body.mode-help #help-panel > h2{
+    margin:0 0 6px!important;
+    font-size:1rem!important;
+  }
+  body.mode-help #help-panel .help-toc{
+    gap:4px!important;
+    margin:0 0 6px!important;
+  }
+  body.mode-help #help-panel .help-toc button{
+    height:34px!important;
+    min-height:34px!important;
+    font-size:.8rem!important;
+  }
+  #help-summary-home{
+    padding:8px 9px 7px;
+  }
+  #help-summary-home .hsh-head{
+    padding-bottom:5px;
+    margin-bottom:6px;
+  }
+  #help-summary-home .hsh-grid{
+    gap:5px;
+  }
+  #help-summary-home .hsh-card{
+    padding:6px 8px;
+  }
+  #help-summary-home .hsh-card ul{
+    font-size:0.74rem;
+    line-height:1.28;
+    padding-left:14px;
+  }
+  #help-summary-home .hsh-flow{
+    margin-top:6px;
+    padding:5px 6px;
+    font-size:0.73rem;
+  }
+  #help-summary-home .hsh-foot{
+    margin-top:4px;
+    font-size:0.7rem;
+  }
+}
+</style>
+<div id="help-summary-home">
+  <div class="hsh-head">
+    <div class="hsh-title">StickNBeat 주요 기능 요약</div>
+    <div class="hsh-sub">편집 · 재생 · 악보 · 리듬 핵심 기능을 한 화면에 정리했습니다</div>
+  </div>
+  <div class="hsh-grid">
+    <div class="hsh-card">
+      <div class="hsh-card-t"><span class="hsh-num">1</span>편집</div>
+      <ul>
+        <li>격자·표준 악보에 음표, 주법(고스트~버즈 롤), 3~7연음 입력</li>
+        <li><b>마지막 주법 기억</b>, 빠른 주법·리듬, 박 선택 바 지원</li>
+        <li>악보이름·마디 더보기(···)로 복사·숨김·메모·삭제 관리</li>
+      </ul>
+    </div>
+    <div class="hsh-card">
+      <div class="hsh-card-t"><span class="hsh-num">2</span>재생</div>
+      <ul>
+        <li>편집과 분리된 <b>독립 템포</b> (길게 누르면 ±10 변경)</li>
+        <li>반복 구간, BPM 점진 프리셋, 카운트인으로 집중 연습</li>
+        <li>악기·쿵치따치·1e&amp;a·R/L·메트로놈 소리·표시 전환</li>
+      </ul>
+    </div>
+    <div class="hsh-card">
+      <div class="hsh-card-t"><span class="hsh-num">3</span>악보</div>
+      <ul>
+        <li><b>[악보 | 악보목록 | 채보]</b> 3단 구조로 통합 관리</li>
+        <li>악보 파일 저장·읽기·인쇄 및 나의 악보목록 관리</li>
+        <li>이미지·PDF·MP3 채보와 채보비교 창 제공</li>
+      </ul>
+    </div>
+    <div class="hsh-card">
+      <div class="hsh-card-t"><span class="hsh-num">4</span>리듬</div>
+      <ul>
+        <li><b>[리듬 | 리듬목록 | 조립]</b> 3단 구조로 학습·조합</li>
+        <li>기본·스타일 리듬 바로 연습 및 나의 리듬목록 저장</li>
+        <li>7섹션 105선 리듬 블록 조립으로 새 악보 생성</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hsh-flow">① 편집 입력 &nbsp;→&nbsp; ② 재생 연습 &nbsp;→&nbsp; ③ 악보 저장·채보 &nbsp;/&nbsp; 리듬 조립</div>
+  <div class="hsh-foot">편집 내용은 <b>1초 뒤 자동 저장</b>됩니다(전체 삭제 시 즉시 초기화). 위 목차를 누르면 창별 상세 설명이 열립니다.</div>
+</div>
 <h3 id="help-notation">악보</h3>
 <p class="notation-intro">같은 악보를 <b>격자</b>와 <b>표준 악보</b> 두 방식으로 표시합니다. 악보에 나타낼 수 있는 것은 아래와 같습니다.</p>
 <dl class="notation-list">
@@ -1005,60 +1228,107 @@ label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#
 <div class="notation-row"><dt>음표 · 쉼표</dt><dd><span class="notation-tags"><span>자동 길이</span><span>4분음표</span><span>점4분음표</span><span>2분음표</span><span>점2분음표</span><span>온음표</span></span>빈 박이 이어지면 긴 쉼표 하나로 합쳐 표시하고, 연음의 빈 칸도 쉼표로 표시합니다.</dd></div>
 <div class="notation-row"><dt>운지</dt><dd><span class="notation-tags"><span>R / L</span><span>RR · LL 디들</span><span>꾸밈음 r / l</span></span>마디마다 표시를 켜고 끌 수 있습니다. 같은 손이 이어지면 디들로, 플램 · 드래그 · 러프 꾸밈음에는 반대 손 소문자를 표시합니다.</dd></div>
 <div class="notation-row"><dt>마디 · 정보</dt><dd><span class="notation-tags"><span>악보 제목</span><span>템포 ♩=</span><span>마디 번호</span><span>마디 메모</span><span>반복 구간</span></span>최대 64마디까지 만들 수 있습니다. 반복 시작 마디는 빨간 |-&gt;, 끝 마디는 빨간 &lt;-| 기호로 표시합니다.</dd></div>
-<div class="notation-row"><dt>재생 표시</dt><dd><span class="notation-tags"><span>쿵치따치(통·동·둥 포함)</span><span>1 e &amp; a 글자</span><span>메트로놈 박자 표시</span><span>R/L 운지(재생 전용)</span></span>기본값은 <b>소리: 악기</b>와 <b>표시: 메트로놈</b>만 켜짐이며, 나머지는 <b>재생 → 더보기(···) → 소리 · 표시 설정</b>에서 켜고 끌 수 있습니다.</dd></div>
-<div class="notation-row"><dt>화면</dt><dd>메뉴는 <b>편집 · 재생 · 악보 · 리듬 · 도움말 · 설정</b> 순서이며, 휴대폰에서는 화면 맨 아래에, PC(900px 이상)에서는 <b>가운데 메뉴 + 좌우 3단 하단 독</b>으로 항상 표시됩니다. 작업창(악보 표시 공간) 크기에 맞춰 악보가 자동 맞춤되며, 편집한 악보는 <b>1초 뒤 자동 저장</b>되어 앱을 다시 열면 이어서 열립니다. 상태창은 기본으로 꺼져 있고, 설정의 ‘상태창 보이기’를 켰을 때만 잠깐 표시됩니다.</dd></div>
+<div class="notation-row"><dt>재생 표시</dt><dd><span class="notation-tags"><span>쿵치따치(통·동·둥 포함)</span><span>1 e &amp; a 글자</span><span>메트로놈 박자 표시</span><span>R/L 운지(재생 전용)</span></span>기본값은 <b>소리: 악기</b>와 <b>표시: 메트로놈</b>만 켜짐이며, 나머지는 <b>재생 → 더보기(···) → 소리 · 표시 열기</b>에서 켜고 끌 수 있습니다.</dd></div>
+<div class="notation-row"><dt>화면</dt><dd>주요 메뉴는 <b>편집 · 재생 · 악보 · 리듬 · 도움말</b> 순서이며, 휴대폰에서는 화면 맨 아래에, PC(900px 이상)에서는 <b>가운데 메뉴 + 좌우 3단 하단 독</b>으로 항상 표시됩니다. 작업창(악보 표시 공간) 크기에 맞춰 악보가 자동 맞춤되며, 편집한 악보는 <b>1초 뒤 자동 저장</b>되어 앱을 다시 열면 이어서 열립니다.</dd></div>
 </dl>
 <h3 id="help-edit">1. 편집</h3>
-<p class="help-overview"><b>메뉴 기능</b>: 악보에 음표를 찍고 마디를 다듬어 곡을 만드는 메뉴입니다. 상단 기본 조작, 입력 도구, 마디 편집, 확대 편집, 자동 저장을 한곳에서 다룹니다.</p>
-<h4 class="help-sub">하부 메뉴별 상세 설명</h4>
+<p class="help-overview"><b>메뉴 기능</b>: 악보에 음표를 찍고 마디를 다듬어 곡을 만드는 메뉴입니다. 아래에 실제 화면의 창·영역별로 각 메뉴를 묶어 설명합니다.</p>
+<h4 class="help-sub">창별 메뉴 설명</h4>
 <ol>
-<li><b>악보 이름</b>: 현재 작업 중인 악보 제목을 바꾸며, 상단 제목 바·저장 파일명·악보목록에 그대로 반영됩니다.</li>
-<li data-snb-keys="edit-mode"><b>편집 방식 (악보 / 격자)</b>: 오선지 표준 악보로 보며 편집할지, 악기별 행이 나뉜 격자 화면으로 편집할지 전환합니다.</li>
-<li data-snb-keys="edit-undo"><b>되돌리기 · 다시하기</b>: 최근 50단계의 편집 내역을 되돌리거나 다시 적용합니다. (PC 단축키: <b>Ctrl+Z / Ctrl+Y</b>)</li>
-<li data-snb-keys="edit-tempo"><b>템포 (BPM)</b>: 숫자를 직접 입력하거나 <b>− / +</b> 버튼(길게 누르면 ±10)으로 악보 기본 템포를 조절합니다. 재생 탭 템포와는 따로 동작합니다.</li>
-<li data-snb-keys="edit-res"><b>박자 쪼갬</b>: 입력 단위(4·8·16·32비트)를 선택합니다.</li>
-<li data-snb-keys="edit-sig"><b>박자표</b>: 곡의 박자표(2/4·3/4·4/4·6/8)를 선택합니다.</li>
-<li data-snb-keys="edit-notelen"><b>음표 길이</b>: 음표 표시 길이(자동·4분·점4분·2분·점2분·온음표)를 선택합니다.</li>
-<li><b>스트로크 입력창 · 마지막 주법 기억</b>: 빈 칸을 누르면 악기별 주법 팝업이 열립니다. 상단 <b>마지막 주법 기억</b>에 체크하면 악기별로 마지막에 고른 단일 주법 또는 연음(3·5·6·7연음)을 기억해 다음 빈 박에 자동으로 입력됩니다.</li>
-<li><b>빠른 주법 · 빠른 리듬</b>: 자주 쓰는 주법과 리듬 패턴을 고른 뒤 악보 위치를 눌러 연속 입력합니다. PC는 하단 상시 바, 휴대폰은 <b>[주법 | 리듬]</b> 통합 바로 제공합니다.</li>
-<li><b>연음 편집</b>: 한 박을 3·5·6·7등분해 각 칸마다 스트로크를 따로 정합니다. 첫 음은 정박(<b>0</b>), 각 음은 <b>k/n</b> 위치에 정렬됩니다.</li>
-<li data-snb-keys="edit-mbtn-sel"><b>마디 선택</b>: 여러 마디를 선택해 일괄 작업할 마디 범위를 지정합니다.</li>
-<li data-snb-keys="edit-mbtn-memo"><b>마디 메모</b>: 선택한 마디 위에 짧은 메모나 섹션명을 적어 둡니다.</li>
-<li data-snb-keys="edit-mbtn-stick"><b>마디 R/L</b>: 선택한 마디의 스틱킹(R/L·디들) 표시를 켜고 끕니다.</li>
-<li data-snb-keys="edit-mbtn-copy"><b>마디 복사 · 붙여넣기</b>: 마디 내용을 복사해 다른 마디에 붙여 넣습니다.</li>
-<li data-snb-keys="edit-mbtn-radd"><b>리듬추가</b>: 팝업(<b>파일 · 목록 · 리듬 · 조립</b> 4개 탭)에서 패턴을 골라 선택 마디 뒤에 바로 삽입합니다.</li>
-<li data-snb-keys="edit-mbtn-del"><b>마디 삭제</b>: 선택한 마디를 삭제합니다.</li>
-<li data-snb-keys="edit-mbtn-delall"><b>악보 삭제</b>: 현재 악보 전체 내용을 비우고 새로 시작합니다.</li>
-<li><b>박 확대 편집 (집중 편집)</b>: 마디 제목을 누르면 해당 마디만 크게 열리며, 하단 <b>[전체 | 1박 | 2박 | 3박 | 4박 | 닫기]</b> 칩 바로 이동합니다.</li>
-<li><b>자동 저장</b>: 음표·이름·템포·메모 등을 바꾸면 1초 뒤 자동 저장되어, 앱을 다시 열면 마지막 작업 악보가 복원됩니다.</li>
+<li><b>악보이름창</b>
+  <ul>
+  <li><b>악보 이름</b>: 현재 작업 중인 악보 제목을 바꾸며, 상단 제목 바·저장 파일명·악보목록에 그대로 반영됩니다.</li>
+  <li data-snb-keys="edit-more"><b>악보이름창 더보기(···)</b> (악보 이름 오른쪽 <b>···</b> 버튼 터치): 악보 전체 삭제 관련 메뉴를 최상단 레이어로 엽니다.
+    <ul>
+    <li><b>모든 마디 메모 삭제</b>: 악보 전체의 마디 메모를 한 번에 비웁니다.</li>
+    <li data-snb-keys="edit-mbtn-delall"><b>악보 전체 삭제</b>: 현재 악보 전체 내용을 비우고 빈 1마디로 새로 시작합니다.</li>
+    </ul>
+  </li>
+  </ul>
+</li>
+<li><b>편집 메뉴 창 (하단 메뉴)</b> (하단 <b>편집</b> 탭 선택)
+  <ul>
+  <li data-snb-keys="edit-mode"><b>편집 방식 (악보 / 격자)</b>: 오선지 표준 악보로 보며 편집할지, 악기별 행이 나뉜 격자 화면으로 편집할지 전환합니다.</li>
+  <li data-snb-keys="edit-undo"><b>되돌리기 · 다시하기</b>: 최근 50단계의 편집 내역을 되돌리거나 다시 적용합니다. (PC 단축키: <b>Ctrl+Z / Ctrl+Y</b>)</li>
+  <li data-snb-keys="edit-tempo"><b>템포 (BPM)</b>: 숫자를 직접 입력하거나 <b>− / +</b> 버튼(길게 누르면 ±10)으로 악보 기본 템포를 조절합니다. 재생 탭 템포와는 따로 동작합니다.</li>
+  <li data-snb-keys="edit-res"><b>박자 쪼갬</b>: 입력 단위(4·8·16·32비트)를 선택합니다.</li>
+  <li data-snb-keys="edit-sig"><b>박자표</b>: 곡의 박자표(2/4·3/4·4/4·6/8)를 선택합니다.</li>
+  <li data-snb-keys="edit-notelen"><b>음표 길이</b>: 음표 표시 길이(자동·4분·점4분·2분·점2분·온음표)를 선택합니다.</li>
+  </ul>
+</li>
+<li><b>마디 더보기(···) 창</b> (각 마디 오른쪽 위 <b>···</b> 버튼 터치)
+  <ul>
+  <li><b>박 확대 편집 (전체 · 1박 · 2박 · 3박 · 4박)</b>: 맨 위 첫 줄 버튼으로 해당 마디 전체 또는 원하는 박만 크게 확대해 집중 편집합니다. (열린 창에서는 <b>전체/각 박/닫기</b> 칩 바로 이동·종료)</li>
+  <li data-snb-keys="edit-mbtn-sel"><b>마디 선택</b>: 여러 마디를 선택해 일괄 작업할 마디 범위를 지정합니다.</li>
+  <li data-snb-keys="edit-mbtn-memo"><b>마디 메모</b>: 선택한 마디 위에 짧은 메모나 섹션명을 적어 둡니다.</li>
+  <li data-snb-keys="edit-mbtn-stick"><b>마디 R/L</b>: 선택한 마디의 스틱킹(R/L·디들) 표시를 켜고 끕니다.</li>
+  <li data-snb-keys="edit-mbtn-copy"><b>마디 복사 · 붙여넣기</b>: 마디 내용을 복사해 다른 마디에 붙여 넣습니다.</li>
+  <li data-snb-keys="edit-mbtn-radd"><b>리듬추가</b>: 팝업(<b>파일 · 목록 · 리듬 · 조립</b> 4개 탭)에서 패턴을 골라 선택 마디 뒤에 바로 삽입합니다.</li>
+  <li data-snb-keys="edit-mbtn-del"><b>마디 삭제</b>: 선택한 마디를 삭제합니다.</li>
+  </ul>
+</li>
+<li><b>스트로크 입력창</b> (악보 또는 격자의 빈 칸·음표 터치)
+  <ul>
+  <li><b>마지막 주법 기억</b>: 체크하면 악기별로 마지막에 고른 단일 주법 또는 연음(3·5·6·7연음)을 기억해 다음 빈 박에 자동으로 입력합니다.</li>
+  <li><b>스트로크 입력</b>: 빈 칸을 누르면 악기별 주법 팝업이 열려 원하는 주법을 입력합니다.</li>
+  <li><b>연음 입력</b> (스트로크 입력창에서 <b>3·5·6·7연음</b> 선택): 한 박을 3·5·6·7등분해 각 칸마다 스트로크를 따로 정합니다. 첫 음은 정박(<b>0</b>), 각 음은 <b>k/n</b> 위치에 정렬됩니다.</li>
+  </ul>
+</li>
+<li><b>빠른 주법 · 빠른 리듬 창</b> (PC: 하단 상시 표시 / 휴대폰: 편집 화면 하단 <b>[주법 | 리듬]</b> 버튼 터치)
+  <ul>
+  <li><b>빠른 주법</b>: 자주 쓰는 주법을 고른 뒤 악보 위치를 눌러 연속 입력합니다.</li>
+  <li><b>빠른 리듬</b>: 자주 쓰는 리듬 패턴을 고른 뒤 악보 위치를 눌러 연속 입력합니다.</li>
+  </ul>
+</li>
+<li data-snb-keys="edit-beat-copy"><b>박 선택 바</b> (편집 화면의 박자 숫자 <b>1·2·3·4</b> 터치)
+  <ul>
+  <li><b>복사</b>: 선택한 박의 음표를 복사합니다.</li>
+  <li><b>붙여넣기</b>: 복사해 둔 박의 음표를 현재 선택한 박에 붙여 넣습니다.</li>
+  <li><b>삭제</b>: 선택한 박의 음표를 비웁니다.</li>
+  <li><b>닫기(×)</b>: 박 선택을 해제하고 바를 닫습니다.</li>
+  </ul>
+</li>
+<li><b>공통 동작</b>
+  <ul>
+  <li><b>자동 저장</b>: 음표·이름·템포·메모 등을 바꾸면 1초 뒤 자동 저장되며, 악보 삭제 시에는 즉시 비워져 다시 열어도 빈 1마디로 유지됩니다.</li>
+  </ul>
+</li>
 </ol>
 <h3 id="help-play">2. 재생</h3>
-<p class="help-overview"><b>메뉴 기능</b>: 만든 악보를 드럼 소리(또는 불러온 MP3)로 들으며 연습하는 메뉴입니다. 재생 제어, 템포·자동 상승, 화면 표시 줄 수, 반복 구간, 악보 전체·마디별 더보기 설정을 제공합니다.</p>
-<h4 class="help-sub">하부 메뉴별 상세 설명</h4>
+<p class="help-overview"><b>메뉴 기능</b>: 만든 악보를 드럼 소리(또는 불러온 MP3)로 들으며 연습하는 메뉴입니다. 아래에 실제 화면의 창·영역별로 각 메뉴를 묶어 설명합니다.</p>
+<h4 class="help-sub">창별 메뉴 설명</h4>
 <ol>
-<li><b>시작 / 정지</b>: 연주를 시작하거나 멈춥니다. (PC 단축키: <b>Space</b>)</li>
-<li><b>템포 (BPM)</b>: <b>− / +</b> 버튼(길게 누르면 ±10)이나 숫자 직접 입력으로 연습 재생 속도를 조절합니다. 편집 탭의 악보 템포와는 따로 동작합니다.</li>
-<li data-snb-keys="play-tr"><b>템포 자동 상승</b>: 지정한 반복 횟수마다 시작 템포에서 목표 템포까지 일정 폭으로 속도를 올립니다. PC에서는 하단 독 위 가로 바로 열립니다.</li>
-<li data-snb-keys="play-view"><b>한줄마디</b>: 한 줄에 보여 줄 마디 수(1~4)를 메뉴별로 기억합니다.</li>
-<li data-snb-keys="play-lines"><b>화면줄수</b>: 한 화면에 표시할 줄 수(1~4 / 전체)를 메뉴별로 기억합니다. PC에서는 방향키·PageUp/PageDown으로 페이지를 넘깁니다.</li>
-<li data-snb-keys="play-rep"><b>반복 구간</b>: 마디 번호를 시작·끝 순서로 눌러 반복합니다. 같은 마디를 두 번 누르면 1마디만 반복하고, 길게 누르면 해제됩니다.</li>
-<li data-snb-keys="play-more"><b>악보이름창 더보기(···)</b>: 악보 전체 연습 보조 메뉴를 최상단 레이어로 엽니다.
+<li><b>재생 메뉴 창 (하단 메뉴)</b> (하단 <b>재생</b> 탭 선택)
+  <ul>
+  <li><b>시작 / 정지</b>: 연주를 시작하거나 멈춥니다. (PC 단축키: <b>Space</b>)</li>
+  <li><b>템포 (BPM)</b>: <b>− / +</b> 버튼(길게 누르면 ±10)이나 숫자 직접 입력으로 연습 재생 속도를 조절합니다. 편집 탭의 악보 템포와는 따로 동작합니다.</li>
+  <li data-snb-keys="play-tr"><b>템포 자동 상승</b>: 지정한 반복 횟수마다 시작 템포에서 목표 템포까지 일정 폭으로 속도를 올립니다. PC에서는 하단 독 위 가로 바로 열립니다.</li>
+  <li data-snb-keys="play-view"><b>한줄마디</b>: 한 줄에 보여 줄 마디 수(1~4)를 메뉴별로 기억합니다.</li>
+  <li data-snb-keys="play-lines"><b>화면줄수</b>: 한 화면에 표시할 줄 수(1~4 / 전체)를 메뉴별로 기억합니다. PC에서는 방향키·PageUp/PageDown으로 페이지를 넘깁니다.</li>
+  <li data-snb-keys="play-rep"><b>반복 구간</b>: 마디 번호를 시작·끝 순서로 눌러 반복합니다. 같은 마디를 두 번 누르면 1마디만 반복하고, 길게 누르면 해제됩니다.</li>
+  </ul>
+</li>
+<li data-snb-keys="play-more"><b>악보이름창 더보기(···) — 악보 전체 설정 창</b> (재생 화면 악보 이름 오른쪽 <b>···</b> 버튼 터치)
   <ul>
   <li><b>마디메모 켜기 / 끄기</b>: 악보 위 마디 메모 표시를 전환합니다. (누르면 실행될 다음 동작으로 표시됩니다.)</li>
-  <li data-snb-keys="set-sound-inst"><b>소리 · 악기</b>: 드럼 악기 소리를 켜고 끕니다.</li>
-  <li data-snb-keys="set-sound-kct"><b>소리 · 쿵치따치</b>: 쿵치따치 구음 음성을 켜고 끕니다.</li>
-  <li data-snb-keys="set-sound-count"><b>소리 · 1e&amp;a</b>: 박자 카운트 음성을 켜고 끕니다.</li>
-  <li data-snb-keys="set-sound-metro"><b>소리 · 메트로놈</b>: 메트로놈 클릭 소리를 켜고 끕니다.</li>
-  <li data-snb-keys="set-sound-bank"><b>음원 선택</b>: 재생에 사용할 드럼 음원 세트와 여/남 음성을 고릅니다.</li>
-  <li data-snb-keys="set-inst-sound"><b>악기별 소리</b>: 각 드럼 악기의 개별 소리를 조절합니다.</li>
-  <li data-snb-keys="set-view-kct"><b>표시 · 쿵치따치</b>: 재생 중 쿵치따치 구음 표시를 켜고 끕니다.</li>
-  <li data-snb-keys="set-view-count"><b>표시 · 1e&amp;a</b>: 재생 중 1e&amp;a 카운트 표시를 켜고 끕니다.</li>
-  <li data-snb-keys="set-view-rl"><b>표시 · R/L</b>: 재생 중 R/L 운지 표시를 켜고 끕니다.</li>
-  <li data-snb-keys="set-view-metro"><b>표시 · 메트로놈</b>: 재생 중 메트로놈 박자 표시를 켜고 끕니다.</li>
+  <li><b>소리 · 표시 설정 창</b> (악보 전체 설정 창 안 <b>소리 · 표시 열기</b> 버튼 터치)
+    <ul>
+    <li data-snb-keys="set-sound-inst"><b>소리 · 악기</b>: 드럼 악기 소리를 켜고 끕니다.</li>
+    <li data-snb-keys="set-sound-kct"><b>소리 · 쿵치따치</b>: 쿵치따치 구음 음성을 켜고 끕니다.</li>
+    <li data-snb-keys="set-sound-count"><b>소리 · 1e&amp;a</b>: 박자 카운트 음성을 켜고 끕니다.</li>
+    <li data-snb-keys="set-sound-metro"><b>소리 · 메트로놈</b>: 메트로놈 클릭 소리를 켜고 끕니다.</li>
+    <li data-snb-keys="set-sound-bank"><b>음원 선택</b>: 재생에 사용할 드럼 음원 세트와 여/남 음성을 고릅니다.</li>
+    <li data-snb-keys="set-inst-sound"><b>악기별 소리</b>: 각 드럼 악기의 개별 소리를 조절합니다.</li>
+    <li data-snb-keys="set-view-kct"><b>표시 · 쿵치따치</b>: 재생 중 쿵치따치 구음 표시를 켜고 끕니다.</li>
+    <li data-snb-keys="set-view-count"><b>표시 · 1e&amp;a</b>: 재생 중 1e&amp;a 카운트 표시를 켜고 끕니다.</li>
+    <li data-snb-keys="set-view-rl"><b>표시 · R/L</b>: 재생 중 R/L 운지 표시를 켜고 끕니다.</li>
+    <li data-snb-keys="set-view-metro"><b>표시 · 메트로놈</b>: 재생 중 메트로놈 박자 표시를 켜고 끕니다.</li>
+    </ul>
+  </li>
   <li><b>연습타이머 켜기 / 끄기</b>: 5·10·15·30분·직접 입력 타이머를 켜고 끕니다.</li>
   </ul>
 </li>
-<li><b>마디 더보기(···)</b>: 해당 마디에만 적용되는 세부 옵션을 최상단 레이어로 엽니다.
+<li><b>마디 더보기(···) 창</b> (각 마디 오른쪽 위 <b>···</b> 버튼 터치)
   <ul>
   <li data-snb-keys="play-rep"><b>1마디 반복 · 반복 시작</b>: 해당 마디를 1마디 반복하거나 반복 시작점으로 지정합니다.</li>
   <li data-snb-keys="edit-mbtn-stick"><b>R/L 켜기 / 끄기</b>: 해당 마디의 스틱킹 표시를 전환합니다.</li>
@@ -1066,74 +1336,57 @@ label:has(#inst-sound),label:has(#kct-voice),label:has(#count-voice),label:has(#
   <li><b>소리 켜기 / 끄기 · 표시 켜기 / 끄기</b>: 해당 마디의 재생 소리와 표시 여부를 전환합니다.</li>
   </ul>
 </li>
-<li data-snb-keys="score-mp3"><b>MP3 재생</b>: 채보 탭에서 MP3 음원을 불러오면 합성 드럼 대신 MP3가 템포·반복 구간과 맞춰 재생됩니다.</li>
 </ol>
 <h3 id="help-score">3. 악보</h3>
 <p class="help-overview"><b>메뉴 기능</b>: 상단 <b>[악보 | 악보목록 | 채보]</b> 3단 탭으로 파일 저장·읽기, 내 악보 보관, 음원·이미지·PDF 채보를 통합 관리합니다.</p>
-<h4 class="help-sub">하부 메뉴별 상세 설명</h4>
+<h4 class="help-sub">창별 메뉴 설명</h4>
 <ol>
-<li data-snb-keys="score-format"><b>악보 · 저장</b>: 기본은 재편집 가능한 <b>HTML</b> 파일이며, 인쇄용 <b>PDF</b> 저장도 선택할 수 있습니다.</li>
-<li data-snb-keys="score-read"><b>악보 · 읽기</b>: 저장해 둔 HTML 악보를 열 때 <b>불러오기 · 맨 뒤에 추가 · 선택 마디 뒤에 삽입</b> 중 하나를 고릅니다.</li>
-<li data-snb-keys="list-add"><b>악보목록 · 추가</b>: 현재 악보를 팝업에서 악보 이름·목록 이름을 지정해 브라우저 보관함에 저장합니다.</li>
-<li data-snb-keys="list-del"><b>악보목록 · 삭제</b>: 보관된 악보를 선택해 삭제합니다.</li>
-<li data-snb-keys="list-read"><b>악보목록 · 읽기</b>: 보관된 악보를 다시 작업창으로 불러옵니다.</li>
-<li data-snb-keys="list-backup"><b>악보목록 · 백업</b>: 보관함 전체를 JSON 백업 파일로 내보내거나 합쳐 가져옵니다.</li>
-<li data-snb-keys="score-mp3"><b>채보 · 음원 MP3</b>: MP3 드럼 음원을 불러와 박자·타격 구간을 분석하고 재생 연습과 연동합니다.</li>
-<li data-snb-keys="score-photo"><b>채보 · 이미지·PDF</b>: 악보 사진(JPG·PNG)과 <b>오프라인 PDF 악보(최대 20페이지)</b>를 변환해 자동 채보합니다.</li>
-<li data-snb-keys="score-compare"><b>채보 · 채보비교</b>: 원본 이미지·PDF와 채보된 악보를 나란히 비교하며, 마디를 눌러 편집 화면으로 바로 이동합니다.</li>
+<li><b>악보 탭</b> (하단 <b>악보</b> 탭 → 상단 <b>악보</b> 버튼)
+  <ul>
+  <li data-snb-keys="score-format"><b>저장</b>: 기본은 재편집 가능한 <b>HTML</b> 파일이며, 인쇄용 <b>PDF</b> 저장도 선택할 수 있습니다.</li>
+  <li data-snb-keys="score-read"><b>읽기</b>: 저장해 둔 HTML 악보를 열 때 <b>불러오기 · 맨 뒤에 추가 · 선택 마디 뒤에 삽입</b> 중 하나를 고릅니다.</li>
+  </ul>
+</li>
+<li><b>악보목록 탭</b> (하단 <b>악보</b> 탭 → 상단 <b>악보목록</b> 버튼)
+  <ul>
+  <li data-snb-keys="list-add"><b>추가</b>: 현재 악보를 팝업에서 악보 이름·목록 이름을 지정해 브라우저 보관함에 저장합니다.</li>
+  <li data-snb-keys="list-del"><b>삭제</b>: 보관된 악보를 선택해 삭제합니다.</li>
+  <li data-snb-keys="list-read"><b>읽기</b>: 보관된 악보를 다시 작업창으로 불러옵니다.</li>
+  <li data-snb-keys="list-backup"><b>백업</b>: 보관함 전체를 JSON 백업 파일로 내보내거나 합쳐 가져옵니다.</li>
+  </ul>
+</li>
+<li><b>채보 탭</b> (하단 <b>악보</b> 탭 → 상단 <b>채보</b> 버튼)
+  <ul>
+  <li data-snb-keys="score-mp3"><b>음원 MP3</b>: MP3 드럼 음원을 불러와 박자·타격 구간을 분석하고 재생 연습(<code>재생 → 시작</code>)과 연동합니다.</li>
+  <li data-snb-keys="score-photo"><b>이미지·PDF</b>: 악보 사진(JPG·PNG)과 <b>오프라인 PDF 악보(최대 20페이지)</b>를 변환해 자동 채보합니다.</li>
+  <li data-snb-keys="score-compare"><b>채보비교</b>: 원본 이미지·PDF·MP3와 채보된 악보를 나란히 비교하며, 마디를 눌러 편집 화면으로 바로 이동합니다.</li>
+  </ul>
+</li>
 </ol>
 <h3 id="help-learn">4. 리듬</h3>
 <p class="help-overview"><b>메뉴 기능</b>: 상단 <b>[리듬 | 리듬목록 | 조립]</b> 3단 탭으로 연습 리듬 패턴, 나의 리듬 보관함, 7섹션 조립형 완곡 제작을 다룹니다.</p>
-<h4 class="help-sub">하부 메뉴별 상세 설명</h4>
+<h4 class="help-sub">창별 메뉴 설명</h4>
 <ol>
-<li data-snb-keys="rhythm-cat"><b>리듬</b>: <b>리듬목록</b>(기본리듬 · 장르 · 루디먼트 · 나의 리듬목록)에서 패턴을 골라 <b>불러오기 · 맨 뒤에 추가 · 선택 마디 뒤에 삽입</b>으로 현재 악보에 바로 적용합니다.</li>
-<li data-snb-keys="rhythm-list-manage"><b>리듬목록 · 추가</b>: 현재 악보에서 원하는 <b>시작~끝 마디 범위</b>를 잘라 <b>나의 리듬목록</b>에 등록합니다.</li>
-<li data-snb-keys="rhythm-list-manage"><b>리듬목록 · 삭제</b>: 저장한 리듬을 선택해 삭제합니다.</li>
-<li data-snb-keys="rhythm-list-manage"><b>리듬목록 · 읽기</b>: 저장한 리듬을 다시 불러옵니다.</li>
-<li data-snb-keys="rhythm-list-manage"><b>리듬목록 · 백업</b>: <code>StickNBeat_내리듬팩.json</code> 같은 리듬 팩 파일로 저장·공유·불러오기합니다.</li>
-<li data-snb-keys="rhythm-builder"><b>조립 · 7섹션 블록</b>: <b>인트로 · 벌스 · 프리코러스 · 코러스 · 간주 · 브리지 · 아웃트로</b> 7섹션 × 15개(표준 한글 표기) 오리지널 4마디 블록을 조합합니다.</li>
-<li data-snb-keys="rhythm-builder"><b>조립 · 프리셋 7종</b>: 표준 완곡 · 짧은 레슨곡 · 7080 로큰롤 · 디스코 16비트 · 블루스 셔플 · 어쿠스틱 발라드 · 모던 록 구성을 한 번에 불러옵니다.</li>
-<li data-snb-keys="rhythm-builder"><b>조립 · 반복 · 섹션 메모</b>: 각 섹션 반복(×1~×4)을 지정해 새 악보로 조립하며, 구조가 바뀌는 첫 마디 메모에 섹션명이 짧게 표시됩니다.</li>
-</ol>
-<h3 id="help-help">5. 도움말</h3>
-<p class="help-overview"><b>메뉴 기능</b>: 현재 메뉴 순서(<b>편집 · 재생 · 악보 · 리듬 · 도움말 · 설정</b>)에 맞춰 각 메뉴의 한눈에 보기 요약과 하부 메뉴별 상세 설명을 1:1로 확인하는 메뉴입니다.</p>
-<h4 class="help-sub">하부 메뉴별 상세 설명</h4>
-<ol>
-<li data-snb-keys="help-toc"><b>목차 (5+3 배치)</b>: 1단(<b>편집 · 재생 · 악보 · 리듬 · 도움말</b>), 2단(<b>설정 · 표기법 · 사용자모드</b>) 버튼으로 원하는 항목을 펼치고, 다시 누르면 접힙니다.</li>
-<li><b>표기법</b>: 오선지·격자에 표시되는 악기, 박자, 스트로크, 연음, 음표·쉼표, 운지, 마디 정보, 재생 표시 규칙을 한눈에 정리해 둡니다.</li>
-<li><b>사용자모드</b>: 무료·초급·중급·고급·유료·맞춤 모드별 메뉴 및 스트로크 구성을 비교하고 바로 전환할 수 있습니다.</li>
-<li><b>하단 정보</b>: 앱 버전과 안내 정보를 확인합니다.</li>
-</ol>
-<h3 id="help-settings">6. 설정</h3>
-<p class="help-overview"><b>메뉴 기능</b>: 상태 메시지 표시 방식, 사용자 모드, 스트로크 구성, 메뉴 표시 여부, 화면·글자·버튼 크기를 조정하는 메뉴입니다. 설정 메뉴 안에서 누르는 모든 안내 메시지는 팝업 대신 버튼 아래 한 줄로 표시됩니다.</p>
-<h4 class="help-sub">하부 메뉴별 상세 설명</h4>
-<ol>
-<li data-snb-keys="set-msg"><b>상태창 보이기</b>: 작업 결과 안내를 악보 상단에 한 줄로 잠깐 표시할지 켜고 끕니다. 체크 시 버튼 바로 아래에 <b>상태창을 표시합니다.</b>가 좌측 정렬로 표시됩니다.</li>
-<li><b>사용자모드 선택</b>: <b>무료 · 초급 · 중급 · 고급 · 유료 · 맞춤</b> 6가지 모드 중 선택합니다. 버튼을 누르면 바로 아래 한 줄에 해당 모드 설명이 표시됩니다.</li>
-<li data-snb-keys="set-stroke"><b>스트로크 선택</b>: 악기별로 편집 화면에 표시할 스트로크를 체크/해제합니다. (일반/정박은 필수 항목으로 유지됩니다.)</li>
-<li><b>메뉴 선택</b>: <b>공통 · 편집 · 재생 · 악보 · 리듬</b> 5개 탭에서 <b>실제 버튼·드롭다운 모양 위에서 바로 체크/해제</b>합니다. (실선 = 표시 · 점선 = 숨김)</li>
-<li data-snb-keys="set-size-note"><b>악보 크기</b>: 오선지와 격자 악보 전체 배율을 조절합니다.</li>
-<li data-snb-keys="set-size-bodyfont"><b>본문 글자 크기</b>: 일반 안내 문구와 입력창 글자 크기를 조절합니다.</li>
-<li data-snb-keys="set-size-btnfont"><b>버튼 글자 크기</b>: 메뉴·팝업 버튼의 글자 크기를 조절합니다.</li>
-<li data-snb-keys="set-size-menufont"><b>상위 메뉴 글자 크기</b>: 하단/상위 탭 메뉴 글자 크기를 조절합니다.</li>
-<li data-snb-keys="set-size-scorefont"><b>악보 기호 글자 크기</b>: 악보 내부 기호·표시 글자 크기를 조절합니다.</li>
-<li data-snb-keys="set-size-titlefont"><b>제목 글자 크기</b>: 악보 제목 바의 글자 크기를 조절합니다.</li>
-<li data-snb-keys="set-size-mbtn"><b>마디 버튼 크기</b>: 각 마디 위 편집 버튼 높이와 크기를 조절합니다.</li>
-<li data-snb-keys="set-size-mbtnfont"><b>마디 버튼 글자 크기</b>: 마디 위 편집 버튼의 글자 크기를 조절합니다.</li>
-<li data-snb-keys="set-size-mnum"><b>마디 번호 크기</b>: 마디 좌측 번호의 글자 크기를 조절합니다.</li>
-<li><b>관리자 설정 메뉴 표시 / 숨기기</b>: PIN 확인 후 표시 여부를 전환하며, 버튼 이름은 현재 누르면 실행될 다음 동작 기준으로 표시됩니다.</li>
-</ol>
-<h3 id="help-usermode">7. 사용자 모드 상세</h3>
-<p>아래 버튼으로 모드를 바꾸거나 각 모드의 메뉴 구성을 확인할 수 있습니다.</p>
-<div class="snb-help-mode-btns" role="group" aria-label="사용자모드 선택"></div>
-<div class="snb-help-mode-config" aria-live="polite" aria-label="선택한 사용자모드의 메뉴 구성"></div>
-<ol>
-<li><b>무료</b>: 기본 재생·편집과 필수 항목만 켜집니다.</li>
-<li><b>초급</b>: 화면줄수와 마디편집 버튼이 추가됩니다.</li>
-<li><b>중급</b>: 한줄마디·템포 자동 상승·반복·박자표·소리/표시·사이드스틱~플램이 추가됩니다.</li>
-<li><b>고급</b>: 음표 길이·백업·세부 크기·드래그~버즈 롤이 추가됩니다.</li>
-<li><b>유료</b>: 모든 메뉴와 꾸밈음 액센트까지 전체 스트로크가 켜집니다.</li>
-<li><b>맞춤</b>: <b>메뉴 선택</b>이나 <b>스트로크 선택</b>을 직접 바꾸면 자동으로 맞춤으로 저장됩니다.</li>
+<li><b>리듬 탭</b> (하단 <b>리듬</b> 탭 → 상단 <b>리듬</b> 버튼)
+  <ul>
+  <li data-snb-keys="rhythm-cat"><b>리듬목록 선택·적용</b>: <b>기본리듬 · 장르 · 루디먼트 · 나의 리듬목록</b>에서 패턴을 골라 <b>불러오기 · 맨 뒤에 추가 · 선택 마디 뒤에 삽입</b>으로 현재 악보에 바로 적용합니다.</li>
+  </ul>
+</li>
+<li><b>리듬목록 탭</b> (하단 <b>리듬</b> 탭 → 상단 <b>리듬목록</b> 버튼)
+  <ul>
+  <li data-snb-keys="rhythm-list-manage"><b>추가</b>: 현재 악보에서 원하는 <b>시작~끝 마디 범위</b>를 잘라 <b>나의 리듬목록</b>에 등록합니다.</li>
+  <li data-snb-keys="rhythm-list-manage"><b>삭제</b>: 저장한 리듬을 선택해 삭제합니다.</li>
+  <li data-snb-keys="rhythm-list-manage"><b>읽기</b>: 저장한 리듬을 다시 불러옵니다.</li>
+  <li data-snb-keys="rhythm-list-manage"><b>백업</b>: <code>StickNBeat_내리듬팩.json</code> 같은 리듬 팩 파일로 저장·공유·불러오기합니다.</li>
+  </ul>
+</li>
+<li><b>조립 탭</b> (하단 <b>리듬</b> 탭 → 상단 <b>조립</b> 버튼)
+  <ul>
+  <li data-snb-keys="rhythm-builder"><b>7섹션 블록</b>: <b>인트로 · 벌스 · 프리코러스 · 코러스 · 간주 · 브리지 · 아웃트로</b> 7섹션 × 15개(표준 한글 표기) 오리지널 4마디 블록을 조합합니다.</li>
+  <li data-snb-keys="rhythm-builder"><b>프리셋 7종</b>: 표준 완곡 · 짧은 레슨곡 · 7080 로큰롤 · 디스코 16비트 · 블루스 셔플 · 어쿠스틱 발라드 · 모던 록 구성을 한 번에 불러옵니다.</li>
+  <li data-snb-keys="rhythm-builder"><b>반복 · 섹션 메모</b>: 각 섹션 반복(×1~×4)을 지정해 새 악보로 조립하며, 구조가 바뀌는 첫 마디 메모에 섹션명이 짧게 표시됩니다.</li>
+  </ul>
+</li>
 </ol>
 <button type="button" class="help-top" onclick="var b=document.querySelector('#help-panel .help-body');if(b)b.scrollTo({top:0,behavior:'smooth'})">맨 위로</button>
 </section>
@@ -1555,7 +1808,7 @@ function render(){
  for(let m=0;m<S.m;m++){
   const d=document.createElement("div");d.dataset.measures=String(m+1);d.className="sheet"+(isMeasureLoop(m+1)?" loop":"")+(selMeasures().includes(m)?" sel-measure":"")+(S.res===32?" res32":"")+(m===FOCUS_M?" focus-measure":"");const R=S.res,pb=R/4,Rlim=S.sig==="2/4"?R/2:(S.sig==="3/4"||S.sig==="6/8")?R*3/4:R;const _gDefCw={4:"64px",8:"44px",16:"30px",32:"19px"}[R];const _gColW=_gPC?(((box.clientWidth||Math.max(320,window.innerWidth-48))/_gCols)-92):0;const _gCw=_gPC?Math.max(10,Math.min(parseInt(_gDefCw,10)||30,Math.floor(_gColW/Math.max(1,Rlim))))+"px":_gDefCw;d.style.setProperty("--cw",_gCw);d.style.setProperty("--focus-cols",Rlim);d.style.setProperty("--beat-cols",pb);d.style.setProperty("--page-cols",pb*Math.min(2,Math.max(1,(S.sig==="2/4"?2:(S.sig==="3/4"||S.sig==="6/8")?3:4)-FOCUS_P*2)));
   const mh=document.createElement("div");mh.className="mhead";
-  const mTitle=document.createElement("b");mTitle.className="mtitle";mTitle.title="마디 관리";mTitle.textContent=(m+1)+"마디"+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");
+  const mTitle=document.createElement("b");mTitle.className="mtitle";mTitle.textContent=(m+1)+"마디"+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");
   mh.append(mTitle,measureEndIcons(m));
   d.appendChild(mh);
   const c=document.createElement("div");c.className="cnt";
@@ -2007,7 +2260,7 @@ function toggle(){
     깨우기가 오래 걸리면 0.35초 뒤 일단 시작하고, tick이 계속 깨우기를 시도한다.
     그 사이 정지를 누르면 PLAY_GEN이 바뀌어 시작이 취소된다. */
  let begun=false;
- const begin=()=>{if(begun||gen!==PLAY_GEN||!playing)return;begun=true;const c=ac();nb=(c&&c.state==="running"?c.currentTime:nowSec())+.15;if(c&&c.state==="running")trCountIn();else if(!c)msg("현재 앱 환경에서 Web Audio(소리)가 지원되지 않아 화면만 재생됩니다.");else msg("재생 중입니다. 소리가 안 나면 아이폰 무음 모드나 앱 업데이트를 확인해 주세요.");tick();if(!timer)timer=setInterval(tick,40)};
+ const begin=()=>{if(begun||gen!==PLAY_GEN||!playing)return;begun=true;const c=ac();nb=(c&&c.state==="running"?c.currentTime:nowSec())+.15;if(c&&c.state==="running")trCountIn();else if(!c)msg("현재 앱 환경에서 Web Audio(소리)가 지원되지 않아 화면만 재생됩니다.");else msg("재생 시작");tick();if(!timer)timer=setInterval(tick,40)};
  wake.then(begin,begin);setTimeout(begin,350)}
 function applyLoopChange(mText){
  const wasPlaying=playing,steps=getPlayStepList();
@@ -2320,7 +2573,41 @@ function exportHTML(withApp){
  if(withApp){const a="<script>window.INIT=",i=APP_SNAP.indexOf(a),j=i<0?-1:APP_SNAP.indexOf("<\/script>",i);
   if(i>=0&&j>i){let h=APP_SNAP.slice(0,i)+a+data+APP_SNAP.slice(j);h=h.replace(/<title>[\s\S]*?<\/title>/,"<title>"+esc(S.title)+"</title>");return h}
   throw new Error("웹앱 원본을 찾지 못했습니다.")}
- return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(S.title)+'</title><style>body{margin:24px auto;padding:0 16px;max-width:1200px;font:16px/1.5 system-ui,sans-serif;color:#1c2b3a}h1{font-size:1.5rem}svg{display:block;max-width:100%;height:auto;background:#fff}</style></head><body><h1>'+esc(S.title)+'</h1><p>'+S.bpm+' BPM · 4/4 · '+S.m+'마디</p>'+scoreSVG({hideSub:true,per:4,mw:260,systemRows:rows})+'<script type="application/json" id="score-data">'+data+'<\/script></body></html>'}
+ return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(S.title)+'</title><style>body{margin:24px auto;padding:0 16px;max-width:1200px;font:16px/1.5 system-ui,sans-serif;color:#1c2b3a}h1{font-size:1.5rem}svg{display:block;max-width:100%;height:auto;background:#fff}</style><script id="snb-release-paid-lock">
+(function(){
+  try{
+    localStorage.setItem("sticknbeatUserMode6","paid");
+    localStorage.setItem("sticknbeatUserMode","advanced");
+    var mcRaw=localStorage.getItem("sticknbeatMenuCfgV1");
+    var mc=mcRaw?JSON.parse(mcRaw):{};
+    if(!mc.items)mc.items={};
+    mc.items["common-menu-settings"]=false;
+    localStorage.setItem("sticknbeatMenuCfgV1",JSON.stringify(mc));
+  }catch(e){}
+  document.addEventListener("DOMContentLoaded",function(){
+    document.querySelectorAll("#menu button[data-menu=\"settings\"],#menu .menu-btn[data-menu=\"settings\"],#settings-panel,#snb-help-gear-btn,#snb-pin-backdrop,#snb-mode-chip,#snb-mode-chip-wrap").forEach(function(el){
+      try{el.remove();}catch(e){}
+    });
+  });
+})();
+</script>
+<style id="snb-release-paid-css">
+#menu button[data-menu="settings"],
+#menu .menu-btn[data-menu="settings"],
+#settings-panel,
+#snb-help-gear-btn,
+#snb-pin-backdrop,
+#snb-mode-chip,
+#snb-mode-chip-wrap{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+body[data-menu="settings"] #settings-panel{
+  display:none!important;
+}
+</style>
+</head><body><h1>'+esc(S.title)+'</h1><p>'+S.bpm+' BPM · 4/4 · '+S.m+'마디</p>'+scoreSVG({hideSub:true,per:4,mw:260,systemRows:rows})+'<script type="application/json" id="score-data">'+data+'<\/script></body></html>'}
 function buildPDF(pages,PW,PH){
  const enc=new TextEncoder(),parts=[],off=[];let len=0;
  const push=b=>{if(typeof b==="string")b=enc.encode(b);parts.push(b);len+=b.length};
@@ -2372,7 +2659,7 @@ function score(){if($("score-title"))$("score-title").innerHTML='<span style="fl
    const wrap=document.createElement("div");
    wrap.className="msheet"+(isMeasureLoop(mNum)?" loop":"")+(selMeasures().includes(m)?" sel-measure":"")+(m===FOCUS_M?" focus-measure":"");wrap.dataset.measures=String(mNum);
    const mh=document.createElement("div");mh.className="mhead";
-   const b=document.createElement("b");b.className="mtitle";b.title="마디 관리";b.textContent=mNum+"마디"+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");
+   const b=document.createElement("b");b.className="mtitle";b.textContent=mNum+"마디"+(S.memos&&S.memos[m]?" · "+S.memos[m]:"");
    mh.append(b,measureEndIcons(m));
    wrap.append(mh);
    const svgBox=document.createElement("div");
@@ -2571,10 +2858,10 @@ function shiftRepForDelete(delMeasure1Based){
  syncRangeFromRep();
 }
 function handleMeasureClick(e){if(!canEdit)return;const t=e.target.closest("button");if(!t||t.disabled)return;const k=+t.dataset.i;
- if(selMeasures().length&&!["sel","copy","pst","del"].includes(t.dataset.a)){msg("선택한 마디가 있는 동안에는 복사·삭제만 쓸 수 있습니다. 선택을 모두 해제하면 나머지 버튼이 활성화됩니다.");return}
+ if(selMeasures().length&&!["sel","copy","pst","del"].includes(t.dataset.a)){msg("마디 선택 중: 복사·삭제만 가능");return}
  LAST_MEASURE_ACTION=t.dataset.a==="copy"?{m:k,act:"copy"}:null;
  if(t.dataset.a!=="del"&&(DELK>=0||DELSEL)){DELK=-1;DELSEL=false;clearTimeout(DELT)}
- if(t.dataset.a==="sel"){const cur=selMeasures();SEL_MEASURES=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k].sort((a,b)=>a-b);render();score();msg(SEL_MEASURES.includes(k)?(k+1)+"마디를 선택했습니다. 지금 "+SEL_MEASURES.length+"마디 선택 — 복사·삭제만 활성화되고 나머지 마디 버튼은 비활성화됩니다.":(k+1)+"마디 선택을 해제했습니다."+(SEL_MEASURES.length?" 지금 "+SEL_MEASURES.length+"마디 선택되어 있어 복사·삭제만 활성화됩니다.":" 모든 버튼이 다시 활성화됩니다."));return}
+ if(t.dataset.a==="sel"){const cur=selMeasures();SEL_MEASURES=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k].sort((a,b)=>a-b);if(SEL_MEASURES.length){window.__SEL_BEAT=null;window.__BEAT_BAR_OPEN=false;if(window.__snbSyncBeatSelUI)window.__snbSyncBeatSelUI()}render();score();msg(SEL_MEASURES.length?("마디 선택: "+SEL_MEASURES.length+"마디"):"마디 선택 해제");return}
  if(t.dataset.a!=="delall"&&DELALL){DELALL=false;clearTimeout(DELALLT)}
  if(t.dataset.a==="memo"){openMemoPopup(k);return}
  if(t.dataset.a==="radd"){if(window.__snbRhythmAdd)window.__snbRhythmAdd(k);return}
@@ -2584,17 +2871,17 @@ function handleMeasureClick(e){if(!canEdit)return;const t=e.target.closest("butt
   else STICK_MEASURES.push(mNum);
   STICK_MEASURES.sort((a,b)=>a-b);render();msg(mNum+"마디 R/L 표시를 "+(isStickingMeasure(mNum)?"켰습니다.":"껐습니다."));return;
  }
- if(t.dataset.a=="copy"){ensureDur();const targets=selMeasures().length?[...selMeasures()]:[k];CLIP={n:targets[0]+1,label:selLabel(targets),count:targets.length,measures:targets.map(m=>{const one={tuplets:JSON.parse(JSON.stringify((S.tuplets||[]).filter(x=>x.m===m))),dur:{}};LANES.forEach(l=>{one[l.id]=S.g[l.id].slice(m*STEPS,m*STEPS+STEPS);one.dur[l.id]=S.dur[l.id].slice(m*STEPS,m*STEPS+STEPS)});return one})};render();score();msg(CLIP.label+"를 복사했습니다 ("+targets.length+"마디). 붙여넣을 마디의 ‘붙여넣기’ 버튼을 누르면 그 마디 뒤에 순서대로 들어갑니다.");return}
+ if(t.dataset.a=="copy"){ensureDur();const targets=selMeasures().length?[...selMeasures()]:[k];CLIP={n:targets[0]+1,label:selLabel(targets),count:targets.length,measures:targets.map(m=>{const one={tuplets:JSON.parse(JSON.stringify((S.tuplets||[]).filter(x=>x.m===m))),dur:{}};LANES.forEach(l=>{one[l.id]=S.g[l.id].slice(m*STEPS,m*STEPS+STEPS);one.dur[l.id]=S.dur[l.id].slice(m*STEPS,m*STEPS+STEPS)});return one})};render();score();msg("마디 복사: "+CLIP.label);return}
  const kk=STEPS/S.res;let lost=0;const fit=one=>{const v={};LANES.forEach(l=>{v[l.id]=(one&&one[l.id]||Array(STEPS).fill(0)).map((x,i)=>{if(x&&i%kk){lost++;return 0}return x})});return v};
  const note=()=>lost?" "+S.res+"비트 칸에 맞지 않는 음표 "+lost+"개는 빠졌습니다.":"";
  if(t.dataset.a=="pst"){if(!CLIP)return;const clip=CLIP,measures=clip.measures||[clip];if(S.m+measures.length>MAXM){msg("최대 "+MAXM+"마디까지만 만들 수 있어 붙여넣지 못했습니다.");return}ensureDur();measures.forEach((one,j)=>{const v=fit(one),at=(k+1+j)*STEPS;LANES.forEach(l=>{S.g[l.id].splice(at,0,...v[l.id]);S.dur[l.id].splice(at,0,...v[l.id].map((x,i2)=>x&&one.dur&&one.dur[l.id]?one.dur[l.id][i2]||0:0))});S.m++;shiftRepForInsert(k+2+j);(one.tuplets||[]).forEach(x=>{const c=JSON.parse(JSON.stringify(x));c.m=k+1+j;if(!Array.isArray(S.tuplets))S.tuplets=[];S.tuplets.push(c)})});CLIP=null;LAST_MEASURE_ACTION=null;SEL_MEASURES=[];DELSEL=false;render();score();measureCountStatus((clip.label||clip.n+"마디")+"를 "+(k+2)+"번째부터 붙여넣었습니다."+note());return}
  if(t.dataset.a=="add"){const at=(k+1)*STEPS;ensureDur();LANES.forEach(l=>{S.g[l.id].splice(at,0,...Array(STEPS).fill(0));S.dur[l.id].splice(at,0,...Array(STEPS).fill(0))});S.m++;shiftRepForInsert(k+2);render();measureCountStatus((k+2)+"마디 자리에 빈 마디를 추가했습니다.");return}
  if(t.dataset.a==="delall"){if(k!==0)return;
-  if(!DELALL){DELALL=true;clearTimeout(DELALLT);DELALLT=setTimeout(()=>{DELALL=false;render()},4000);render();msg("악보를 삭제하려면 4초 안에 '악보삭제 확인'을 한 번 더 누르세요. 모든 마디와 음표가 지워지고 빈 1마디만 남습니다.");return}
+  if(!DELALL){DELALL=true;clearTimeout(DELALLT);DELALLT=setTimeout(()=>{DELALL=false;render()},4000);render();msg("악보 전체 삭제: 한 번 더 눌러 확인");return}
   clearTimeout(DELALLT);DELALL=false;DELK=-1;clearTimeout(DELT);
   S.m=1;S.g=blank(1);S.dur=blankDur(1);S.tuplets=[];S.memos=[""];STICK_MEASURES=[];STICK_HANDS=blankStickingHands(1);LAST_SELECTED=Array(STEPS).fill("");REP=[];CLIP=null;SEL_MEASURES=[];DELSEL=false;syncRangeFromRep();resetTupletPopup();render();score();if(window.__snbAutoSaveClear)window.__snbAutoSaveClear();msg("전체 마디를 삭제하고 빈 1마디를 만들었습니다.");return}
  const targets=selMeasures().length?[...selMeasures()]:[k],label=selLabel(targets);
- if(selMeasures().length?!DELSEL:DELK!==k){if(selMeasures().length)DELSEL=true;else DELK=k;clearTimeout(DELT);DELT=setTimeout(()=>{DELK=-1;DELSEL=false;render();score()},4000);render();score();msg(label+"를 삭제하려면 4초 안에 '삭제 확인'을 한 번 더 누르세요. 음표도 함께 삭제됩니다.");return}
+ if(selMeasures().length?!DELSEL:DELK!==k){if(selMeasures().length)DELSEL=true;else DELK=k;clearTimeout(DELT);DELT=setTimeout(()=>{DELK=-1;DELSEL=false;render();score()},4000);render();score();msg(label+" 삭제: 한 번 더 눌러 확인");return}
  clearTimeout(DELT);DELK=-1;DELSEL=false;
  if(targets.length>=S.m){S.m=1;S.g=blank(1);S.dur=blankDur(1);S.tuplets=[];S.memos=[""];STICK_MEASURES=[];STICK_HANDS=blankStickingHands(1);LAST_SELECTED=Array(STEPS).fill("");REP=[];SEL_MEASURES=[];syncRangeFromRep();resetTupletPopup();render();score();if(window.__snbAutoSaveClear)window.__snbAutoSaveClear();msg(label+"를 삭제하고 빈 1마디를 만들었습니다.");return}
  ensureDur();[...targets].sort((a,b)=>b-a).forEach(m=>{LANES.forEach(l=>{S.g[l.id].splice(m*STEPS,STEPS);S.dur[l.id].splice(m*STEPS,STEPS)});S.m--;shiftRepForDelete(m+1)});SEL_MEASURES=[];resetTupletPopup();render();score();if(window.__snbAutoSaveNow)window.__snbAutoSaveNow();measureCountStatus(label+"를 삭제했습니다.")}
@@ -2713,7 +3000,7 @@ if($("metro-div"))$("metro-div").addEventListener("change",e=>{METRO_DIV=+e.targ
 if($("stick-show"))$("stick-show").addEventListener("change",e=>{document.body.classList.toggle("hide-sticking",!e.target.checked);score()});
 if($("note-scale")){$("note-scale").value=NOTE_SCALE;document.documentElement.style.setProperty("--score-scale",NOTE_SCALE);$("note-scale").addEventListener("change",e=>{NOTE_SCALE=Math.max(50,Math.min(200,+e.target.value||130));e.target.value=NOTE_SCALE;localStorage.setItem("sticknbeatScoreScale",String(NOTE_SCALE));document.documentElement.style.setProperty("--score-scale",NOTE_SCALE);render();score()})}
 if($("list-title")){$("list-title").value=$("title").value;$("list-title").addEventListener("input",e=>{$("title").value=e.target.value;S.title=e.target.value});$("title").addEventListener("input",e=>{$("list-title").value=e.target.value})}
-if($("adv-mode")){const adv=localStorage.getItem("sticknbeatAdv")==="1";$("adv-mode").value=adv?"1":"0";document.body.classList.toggle("easy",!adv);$("adv-mode").addEventListener("change",e=>{document.body.classList.toggle("easy",e.target.value!=="1");localStorage.setItem("sticknbeatAdv",e.target.value);msg(e.target.value==="1"?"숙련자 모드: 모든 기능을 사용할 수 있습니다.":"초보자 모드: 필수 메뉴만 켜지고 나머지는 해제 상태입니다. 메뉴선택에서 체크하면 활성화됩니다.")})}
+if($("adv-mode")){const adv=localStorage.getItem("sticknbeatAdv")==="1";$("adv-mode").value=adv?"1":"0";document.body.classList.toggle("easy",!adv);$("adv-mode").addEventListener("change",e=>{document.body.classList.toggle("easy",e.target.value!=="1");localStorage.setItem("sticknbeatAdv",e.target.value);msg(e.target.value==="1"?"숙련자 모드: 전체 기능 표시":"초보자 모드: 기본 기능만 표시")})}
 if($("beat-show"))$("beat-show").addEventListener("change",e=>document.body.classList.toggle("hide-beat",!e.target.checked));
 document.body.classList.add("hide-sticking");document.body.classList.remove("hide-beat");
 if($("beat-mode"))$("beat-mode").addEventListener("change",e=>{document.body.classList.toggle("beat-inst",e.target.value==="inst");document.body.classList.toggle("beat-beat",e.target.value==="beat")});
@@ -3681,13 +3968,10 @@ function openMeasureMenu(k){
  }
  const row1=document.createElement("div");row1.className="mm-row";
  const r1Btns=[
-  mk(isSel?"☑ 선택":"☐ 선택",()=>{triggerMeasureAction(k,"sel");openMeasureMenu(k)},isSel?"active":"")
+  mk(isSel?"☑ 선택":"☐ 선택",()=>{triggerMeasureAction(k,"sel");openMeasureMenu(k)},isSel?"active":""),
+  mk("복사"+(selN>1?"("+selN+")":""),()=>{triggerMeasureAction(k,"copy");SEL_MEASURES=[];closeMeasureMenu();render();score();},"",false),
+  mk("붙여넣기"+(clipN>1?"("+clipN+")":""),()=>{closeMeasureMenu();triggerMeasureAction(k,"pst")},CLIP?"active":"",!CLIP||S.m+clipN>MAXM)
  ];
- if(CLIP){
-  r1Btns.push(mk("붙여넣기"+(clipN>1?"("+clipN+")":""),()=>{closeMeasureMenu();triggerMeasureAction(k,"pst")},"active",S.m+clipN>MAXM));
- }else if(selN>0){
-  r1Btns.push(mk("복사"+(selN>1?"("+selN+")":""),()=>{triggerMeasureAction(k,"copy");openMeasureMenu(k)},"",false));
- }
  row1.style.gridTemplateColumns="repeat("+r1Btns.length+",1fr)";
  row1.append(...r1Btns);
  const row2=document.createElement("div");row2.className="mm-row";row2.style.gridTemplateColumns="1fr 1fr 1fr";
@@ -3719,7 +4003,7 @@ window.__snbCopyBeat=function(m,b){
  clip.last=(typeof LAST_SELECTED!=="undefined"&&Array.isArray(LAST_SELECTED))?LAST_SELECTED.slice(start,end):Array(BPB).fill("");
  clip.tuplets=(S.tuplets||[]).filter(t=>t.m===m&&t.beat===b).map(t=>JSON.parse(JSON.stringify(t)));
  window.__BEAT_CLIP=clip;
- if(typeof msg==="function")msg((m+1)+"마디 "+(b+1)+"박을 복사했습니다. 붙여넣을 박을 선택하세요.");
+ if(typeof msg==="function")msg("박 복사: "+(m+1)+"마디 "+(b+1)+"박");
 };
 window.__snbPasteBeat=function(m,b){
  const clip=window.__BEAT_CLIP;
@@ -3744,6 +4028,7 @@ window.__snbPasteBeat=function(m,b){
   S.tuplets.push(copy);
  });
  render();score();
+ window.__BEAT_CLIP=null;
  if(typeof commitHistory==="function")commitHistory();
  if(typeof msg==="function")msg(clip.srcM+"마디 "+clip.srcB+"박 → "+(m+1)+"마디 "+(b+1)+"박에 붙여넣었습니다.");
 };
@@ -4659,7 +4944,7 @@ body .score-panel,body #help-panel,body #help-panel .help-body,body #settings-pa
 <style>
 /* v0.935: 상태창은 평소 숨기고, 내용이 있을 때만 악보창 위쪽에 겹쳐 잠깐 보였다가 사라짐 (휴대폰·PC 모두, 화면 자리 차지 안 함) */
 #msg,body.mode-play #msg,body.mode-edit #msg,body.focus-open #msg{
- position:fixed!important;left:8px;right:auto;top:8px;z-index:1160;
+ position:fixed!important;left:8px;right:auto;top:8px;z-index:100050!important;
  width:auto;max-width:none!important;min-height:0!important;max-height:none!important;
  margin:0!important;padding:8px 56px!important;box-sizing:border-box;
  display:block!important;overflow:visible!important;
@@ -4673,7 +4958,7 @@ body .score-panel,body #help-panel,body #help-panel .help-body,body #settings-pa
 }
 /* v0.936: 상태창 오른쪽 위 닫기 버튼 — 누르면 즉시 닫힘. v0.943: ✕에서 닫기로 변경 */
 #msg-close{
- position:fixed;z-index:1161;
+ position:fixed;z-index:100051!important;
  width:auto!important;min-width:0!important;max-width:none!important;
  height:26px!important;min-height:0!important;max-height:26px!important;
  margin:0!important;padding:0 8px!important;
@@ -5006,9 +5291,6 @@ body .menu button.menu-btn{font-weight:700!important}
 <style>
 @media(min-width:900px){
 #tempo>.rep-pick{margin-right:140px}
-}
-@media(min-width:1500px){
-#tempo>.rep-pick{margin-right:200px}
 }
 </style>
 
@@ -5885,6 +6167,7 @@ body.snb-off-set-sound-bank.snb-off-set-inst-sound.snb-off-set-sound-inst.snb-of
  function apply(){
   var body=bodyEl(),cur="";
   [].slice.call(body.children).forEach(function(el){
+   if(el.id==="help-summary-home"){el.style.display=!openId?"":"none";return}
    if(el.classList.contains("help-top")){el.style.display=openId?"":"none";return}
    if(el.tagName==="H3")cur=el.id||"";
    el.style.display=(openId==="all"||(openId&&cur===openId))?"":"none";
@@ -6252,7 +6535,7 @@ body.snb-off-set-sound-bank.snb-off-set-inst-sound.snb-off-set-sound-inst.snb-of
  if(!panel||panel.querySelector(".help-info"))return;
  var info=document.createElement("div");
  info.className="help-info";
- info.innerHTML="이름 : <b>StickNBeat</b><span class=\"help-info-sep\">·</span>버전 : <b>PC V0.9.2.3</b><br>기획 : <b>오래된정원을찾아서</b>";
+ info.innerHTML="이름 : <b>StickNBeat</b><span class=\"help-info-sep\">·</span>버전 : <b>0.9.0</b><br>기획 : <b>오래된정원을찾아서</b>";
  panel.appendChild(info);
  var h=document.getElementById("help-help");
  var ol=h?h.parentNode.querySelectorAll("ol"):null;
@@ -7880,7 +8163,7 @@ body.snb-off-play-hide .play-hide,body.mode-edit .play-hide,body:not([data-menu=
   if(idx>=0)HIDDEN_MEASURES.splice(idx,1);else HIDDEN_MEASURES.push(mNum);
   if(typeof score==="function")score();
   syncButtons();
-  if(typeof msg==="function")msg(idx>=0?mNum+"마디를 다시 표시합니다.":mNum+"마디 음표를 숨겼습니다. 재생 소리는 그대로 나옵니다.");
+  if(typeof msg==="function")msg(idx>=0?mNum+"마디 표시":mNum+"마디 숨김 (소리 유지)");
  }
  function syncButtons(){
   if(typeof S!=="undefined"&&S&&S.m){
@@ -7983,7 +8266,7 @@ function guard(name,id,ret){
   var orig=window[name];
   window[name]=function(){
    if(off(id)){
-    if(typeof msg==="function")msg("메뉴선택에서 꺼져 있는 기능입니다. 설정 메뉴선택에서 체크하면 사용할 수 있습니다.");
+    if(typeof msg==="function")msg("메뉴 선택에서 꺼진 기능");
     return ret;
    }
    return orig.apply(this,arguments);
@@ -9845,7 +10128,7 @@ async function loadPhotoFiles(files,append){
   if(lastFile)showPhotoPreview(lastFile);
   updatePhotoUI();
   if(typeof msg==="function")
-   msg("사진 채보를 마쳤습니다. "+totalAdded+"마디를 만들었습니다. 시작을 누르면 재생되고, 편집에서 음표를 고칠 수 있습니다.");
+   msg("이미지·PDF 채보 완료: "+totalAdded+"마디 생성");
  }catch(err){
   photoBusy=false;
   /* 상태창은 기본 숨김이라, 실패 이유는 파일 메뉴의 사진 아래에 그대로 남겨 보여 줌 */
@@ -9871,7 +10154,7 @@ function pickPhoto(append){
  }
  photoAppendMode=append;
  if(typeof msg==="function")
-  msg(append?"이어 붙일 다음 페이지 사진을 고르세요.":"채보할 악보 사진을 고르세요. 여러 장을 고르면 순서대로 이어 붙입니다.");
+  msg(append?"추가 채보할 파일 선택":"채보할 이미지·PDF 선택");
  try{if(photoInput.showPicker)photoInput.showPicker();else photoInput.click()}
  catch(e){photoInput.click()}
 }
@@ -9989,10 +10272,10 @@ updatePhotoUI();
 #snb-gear-body .snb-set-sec[hidden]{
   display:block!important;
 }
-/* 메트로놈·박자표시 간격 선택 팝업을 재생 설정 시트(9990)보다 최상위로 */
+/* 메트로놈·박자표시 간격 선택 팝업을 재생 설정 시트(100000)보다 최상위로 */
 #metro-pop,
 #beat-pop{
-  z-index:10050!important;
+  z-index:100010!important;
 }
 /* 재생 설정 팝업: 소리 체크박스 4개(쿵치따치·1e&a·메트로놈·악기) 한 줄 정렬 */
 #snb-set-sec-play .snb-play-group-items{
@@ -11294,7 +11577,7 @@ body.snb-settings-open #snb-set-sec-screen{
 #snb-pin-backdrop{
   position:fixed;
   inset:0;
-  z-index:20050;
+  z-index:100020!important;
   background:rgba(15,23,42,.45);
   display:none;
   align-items:center;
@@ -11552,7 +11835,7 @@ body.snb-settings-open #snb-set-sec-screen{
     var bd=document.createElement("div");
     bd.id="snb-pin-backdrop";
     bd.innerHTML='<div id="snb-pin-modal">'+
-      '<div id="snb-pin-lock">'+
+      '<div id="snb-pin-lock" style="display:none">'+
         '<h3>🔒 관리자 PIN 입력</h3>'+
         '<input id="snb-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">'+
         '<div id="snb-pin-err"></div>'+
@@ -11561,15 +11844,10 @@ body.snb-settings-open #snb-set-sec-screen{
           '<button type="button" class="primary" id="snb-pin-ok">확인</button>'+
         '</div>'+
       '</div>'+
-      '<div id="snb-pin-unlocked" style="display:none">'+
+      '<div id="snb-pin-unlocked" style="display:block">'+
         '<h3>⚙ 사용자 모드 · 설정</h3>'+
         '<div class="snb-admin-modes" id="snb-admin-modes"></div>'+
         '<div class="snb-admin-row"><span>하단 설정 메뉴</span><button type="button" id="snb-admin-toggle-set"></button></div>'+
-        '<div class="snb-admin-row" style="flex-direction:column;align-items:stretch">'+
-          '<span style="font-size:.78rem;color:#64748b">PIN 변경 (숫자 4~6자리)</span>'+
-          '<div style="display:flex;gap:6px"><input id="snb-pin-new" type="password" inputmode="numeric" maxlength="6" placeholder="새 PIN" style="height:34px;font-size:.95rem;flex:1"><button type="button" id="snb-pin-save">저장</button></div>'+
-          '<div id="snb-pin-saved" style="font-size:.75rem;color:#16a34a;min-height:14px"></div>'+
-        '</div>'+
         '<div class="snb-pin-btns" style="margin-top:8px"><button type="button" class="primary" id="snb-admin-close">닫기</button></div>'+
       '</div>'+
     '</div>';
@@ -11588,7 +11866,8 @@ body.snb-settings-open #snb-set-sec-screen{
       updateAdminUi();
       if(typeof applyMenuCfg==="function")try{applyMenuCfg();}catch(e){}
     };
-    document.getElementById("snb-pin-save").onclick=function(){
+    var pinSaveBtn=document.getElementById("snb-pin-save");
+    if(pinSaveBtn)pinSaveBtn.onclick=function(){
       var v=(document.getElementById("snb-pin-new").value||"").trim();
       var msg=document.getElementById("snb-pin-saved");
       if(!/^\d{4,6}$/.test(v)){msg.style.color="#dc2626";msg.textContent="숫자 4~6자리로 입력해 주세요.";return;}
@@ -11600,13 +11879,10 @@ body.snb-settings-open #snb-set-sec-screen{
   }
   function openPinModal(){
     ensurePinModal();
-    document.getElementById("snb-pin-lock").style.display="block";
-    document.getElementById("snb-pin-unlocked").style.display="none";
-    document.getElementById("snb-pin-input").value="";
-    document.getElementById("snb-pin-err").textContent="";
-    document.getElementById("snb-pin-saved").textContent="";
+    document.getElementById("snb-pin-lock").style.display="none";
+    document.getElementById("snb-pin-unlocked").style.display="block";
+    updateAdminUi();
     document.getElementById("snb-pin-backdrop").classList.add("open");
-    setTimeout(function(){document.getElementById("snb-pin-input").focus();},80);
   }
   function closePinModal(){
     var bd=document.getElementById("snb-pin-backdrop");
@@ -12036,6 +12312,15 @@ body.mode-edit #score .msheet text.beat-count[data-beat]{
   fill:#14509e!important;
   font-weight:800!important;
   font-size:17px!important;
+  pointer-events:auto!important;
+  cursor:pointer!important;
+  -webkit-touch-callout:none!important;
+  -webkit-user-select:none!important;
+  user-select:none!important;
+  touch-action:manipulation!important;
+}
+body.mode-edit:not(.focus-open) #score .msheet rect.beat-hit{
+  pointer-events:none!important;
 }
 body.mode-edit #score .msheet text.beat-count:not([data-beat]){
   fill:#64748b!important;
@@ -12083,54 +12368,61 @@ body.mode-edit:not(.focus-open) #sheet .cnt span.beat-num{
   bottom:calc(var(--navtot,64px) + 10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   width:min(500px,calc(100vw - 24px));
   box-sizing:border-box;
-  z-index:1280;
+  z-index:100000!important;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
+  gap:6px;
   padding:10px 12px;
-  border:1px solid #cbd5e1;
+  border:1px solid var(--line,#cbd5e1);
   border-radius:14px;
-  background:#fff;
-  color:#0f172a;
-  box-shadow:0 14px 32px rgba(15,23,42,.18);
-  font-size:.9rem;
+  background:var(--panel,#fff);
+  color:var(--ink,#0f172a);
+  box-shadow:0 14px 32px rgba(15,23,42,.22);
+  font-size:.82rem;
   white-space:nowrap;
 }
 #snb-beat-sel-bar[hidden]{display:none!important}
 #snb-beat-sel-bar #snb-bs-label{
+  font-size:.88rem;
   font-weight:800;
-  color:#0f172a;
+  color:var(--ink,#0f172a);
   margin-right:auto;
   padding:0 2px;
 }
 #snb-beat-sel-bar button{
+  min-height:34px;
   border:1px solid #cbd5e1;
-  border-radius:10px;
-  padding:8px 14px;
-  font-size:.86rem;
+  border-radius:9px;
+  padding:5px 10px;
+  font-size:.78rem;
   font-weight:700;
   cursor:pointer;
+  background:#f8fafc;
+  color:#0f172a;
+}
+#snb-beat-sel-bar button.active{
   background:#2563eb;
   border-color:#2563eb;
   color:#fff;
 }
 #snb-beat-sel-bar button:disabled{
-  background:#f1f5f9;
-  border-color:#e2e8f0;
-  color:#94a3b8;
+  opacity:.42;
   cursor:default;
 }
 #snb-beat-sel-bar button.snb-bs-del{
-  background:#fee2e2;
+  background:#fef2f2;
   border-color:#fca5a5;
-  color:#b91c1c;
+  color:#dc2626;
 }
 #snb-beat-sel-bar button.snb-bs-close{
-  background:#f8fafc;
+  min-height:30px;
+  background:#fff;
   border-color:#cbd5e1;
-  color:#334155;
-  padding:8px 11px;
+  color:#475569;
+  font-size:.78rem;
+  font-weight:600;
+  padding:4px 10px;
 }
 </style>
 <script id="snb-grid-beat-sel-js">
@@ -12158,7 +12450,7 @@ body.mode-edit:not(.focus-open) #sheet .cnt span.beat-num{
     window.__BEAT_CLIP=clip;
     var bp=document.getElementById("snb-bs-paste");if(bp)bp.disabled=false;
     var rangeLbl=count>1?((lo+1)+"~"+(hi+1)+"박"):((lo+1)+"박");
-    if(typeof msg==="function")msg((m+1)+"마디 "+rangeLbl+"을 복사했습니다. 붙여넣을 박을 선택하세요.");
+    if(typeof msg==="function")msg("박 복사: "+(m+1)+"마디 "+rangeLbl);
   };
   window.__snbPasteBeat=function(m,b0,b1){
     var clip=window.__BEAT_CLIP;
@@ -12204,6 +12496,7 @@ body.mode-edit:not(.focus-open) #sheet .cnt span.beat-num{
     }
     if(typeof render==="function")render();
     if(typeof score==="function")score();
+    window.__BEAT_CLIP=null;
     if(typeof commitHistory==="function")commitHistory();
     var srcLbl=srcCount>1?(clip.srcB0+"~"+clip.srcB1+"박"):(clip.srcB0+"박");
     var dstLbl=filledBeats>1?((lo+1)+"~"+(lo+filledBeats)+"박"):((lo+1)+"박");
@@ -12235,6 +12528,58 @@ body.mode-edit:not(.focus-open) #sheet .cnt span.beat-num{
   if(window.__snbGridBeatSelBound)return;
   window.__snbGridBeatSelBound=true;
   window.__SEL_BEAT=null;
+  window.__BEAT_BAR_OPEN=false;
+  var suppressBeatClickAt=0;
+  function findBeatTarget(target){
+    if(!target)return null;
+    if(target.nodeType===3)target=target.parentNode;
+    if(!target||!target.closest)return null;
+    var curMode=(typeof MODE!=="undefined")?MODE:"grid";
+    if(curMode==="score"){
+      var shHit=target.closest("#score .msheet text.beat-count[data-beat]");
+      if(!shHit)return null;
+      var ms=shHit.closest(".msheet");
+      if(!ms||!ms.dataset||!ms.dataset.measures)return null;
+      var sm=parseInt(ms.dataset.measures,10)-1;
+      var sb=parseInt(shHit.dataset.beat,10);
+      if(isNaN(sm)||isNaN(sb)||sm<0)return null;
+      return {m:sm,b:sb};
+    }
+    if(curMode==="grid"){
+      var t=target.closest("#sheet .cnt span.beat-num");
+      if(!t)return null;
+      var m=parseInt(t.dataset.bm,10);
+      var b=parseInt(t.dataset.bb,10);
+      if(isNaN(m)||isNaN(b))return null;
+      return {m:m,b:b};
+    }
+    return null;
+  }
+  function isBeatInSel(m,b){
+    var sel=window.__SEL_BEAT;
+    if(!sel||sel.m!==m)return false;
+    var b0=sel.b0!=null?sel.b0:sel.b,b1=sel.b1!=null?sel.b1:b0;
+    return b>=Math.min(b0,b1)&&b<=Math.max(b0,b1);
+  }
+  function openBeatMenuFor(info){
+    if(!info)return;
+    if(!isBeatInSel(info.m,info.b)){
+      window.__SEL_BEAT={m:info.m,b:info.b,b0:info.b,b1:info.b};
+    }
+    if(typeof SEL_MEASURES!=="undefined"&&Array.isArray(SEL_MEASURES)&&SEL_MEASURES.length){
+      SEL_MEASURES=[];
+      try{if(typeof render==="function")render();}catch(err){}
+      try{if(typeof score==="function")score();}catch(err){}
+    }
+    window.__BEAT_BAR_OPEN=true;
+    syncBeatSelUI();
+    if(typeof msg==="function"&&window.__SEL_BEAT){
+      var bm0=window.__SEL_BEAT.b0!=null?window.__SEL_BEAT.b0:window.__SEL_BEAT.b;
+      var bm1=window.__SEL_BEAT.b1!=null?window.__SEL_BEAT.b1:bm0;
+      var blo=Math.min(bm0,bm1),bhi=Math.max(bm0,bm1);
+      msg("박 선택: "+(window.__SEL_BEAT.m+1)+"마디 "+(bhi>blo?((blo+1)+"~"+(bhi+1)+"박"):((blo+1)+"박")));
+    }
+  }
   function ensureBar(){
     var bar=document.getElementById("snb-beat-sel-bar");
     if(bar)return bar;
@@ -12245,34 +12590,61 @@ body.mode-edit:not(.focus-open) #sheet .cnt span.beat-num{
       +'<button type="button" id="snb-bs-copy">복사</button>'
       +'<button type="button" id="snb-bs-paste">붙여넣기</button>'
       +'<button type="button" class="snb-bs-del" id="snb-bs-del">삭제</button>'
-      +'<button type="button" class="snb-bs-close" id="snb-bs-close">×</button>';
+      +'<button type="button" class="snb-bs-close" id="snb-bs-close">닫기</button>';
     document.body.appendChild(bar);
+    var delConfirmKey="",delConfirmTimer=0;
+    function resetDelConfirm(){
+      delConfirmKey="";
+      if(delConfirmTimer){clearTimeout(delConfirmTimer);delConfirmTimer=0;}
+      var db=bar.querySelector("#snb-bs-del");
+      if(db)db.textContent="삭제";
+    }
     bar.querySelector("#snb-bs-del").addEventListener("click",function(e){
       e.stopPropagation();
       var sel=window.__SEL_BEAT;
-      if(sel&&typeof window.__snbClearBeat==="function"){
-        window.__snbClearBeat(sel.m,sel.b0!=null?sel.b0:sel.b,sel.b1!=null?sel.b1:sel.b);
-        syncBeatSelUI();
+      if(!sel||typeof window.__snbClearBeat!=="function")return;
+      var lo=sel.b0!=null?sel.b0:sel.b,hi=sel.b1!=null?sel.b1:sel.b;
+      var key=sel.m+":"+Math.min(lo,hi)+"-"+Math.max(lo,hi);
+      if(delConfirmKey!==key){
+        delConfirmKey=key;
+        var db=bar.querySelector("#snb-bs-del");
+        if(db)db.textContent="삭제 확인";
+        if(delConfirmTimer)clearTimeout(delConfirmTimer);
+        delConfirmTimer=setTimeout(resetDelConfirm,4000);
+        if(typeof msg==="function")msg("박 삭제: 한 번 더 눌러 확인");
+        return;
       }
+      resetDelConfirm();
+      window.__snbClearBeat(sel.m,lo,hi);
+      syncBeatSelUI();
     });
     bar.querySelector("#snb-bs-copy").addEventListener("click",function(e){
       e.stopPropagation();
+      resetDelConfirm();
       var sel=window.__SEL_BEAT;
       if(sel&&typeof window.__snbCopyBeat==="function"){
         window.__snbCopyBeat(sel.m,sel.b0!=null?sel.b0:sel.b,sel.b1!=null?sel.b1:sel.b);
+        window.__BEAT_BAR_OPEN=false;
+        window.__SEL_BEAT=null;
         syncBeatSelUI();
       }
     });
     bar.querySelector("#snb-bs-paste").addEventListener("click",function(e){
       e.stopPropagation();
+      resetDelConfirm();
       var sel=window.__SEL_BEAT;
       if(sel&&typeof window.__snbPasteBeat==="function"){
         window.__snbPasteBeat(sel.m,sel.b0!=null?sel.b0:sel.b,sel.b1!=null?sel.b1:sel.b);
+        window.__BEAT_CLIP=null;
+        window.__BEAT_BAR_OPEN=false;
+        window.__SEL_BEAT=null;
         syncBeatSelUI();
       }
     });
     bar.querySelector("#snb-bs-close").addEventListener("click",function(e){
       e.stopPropagation();
+      resetDelConfirm();
+      window.__BEAT_BAR_OPEN=false;
       window.__SEL_BEAT=null;
       syncBeatSelUI();
     });
@@ -12383,8 +12755,10 @@ body.mode-edit:not(.focus-open) #sheet .cnt span.beat-num{
         }
       }
       bar.querySelector("#snb-bs-label").textContent=rangeText;
-      bar.querySelector("#snb-bs-paste").disabled=!window.__BEAT_CLIP;
-      bar.hidden=false;
+      var pb1=bar.querySelector("#snb-bs-paste");
+      pb1.disabled=!window.__BEAT_CLIP;
+      pb1.classList.toggle("active",Boolean(window.__BEAT_CLIP));
+      bar.hidden=!window.__BEAT_BAR_OPEN;
       return;
     }
     var sheet=document.querySelector('#sheet .sheet[data-measures="'+(sel.m+1)+'"]');
@@ -12403,50 +12777,83 @@ body.mode-edit:not(.focus-open) #sheet .cnt span.beat-num{
       }
     });
     bar.querySelector("#snb-bs-label").textContent=rangeText;
-    bar.querySelector("#snb-bs-paste").disabled=!window.__BEAT_CLIP;
-    bar.hidden=false;
+    var pb2=bar.querySelector("#snb-bs-paste");
+    pb2.disabled=!window.__BEAT_CLIP;
+    pb2.classList.toggle("active",Boolean(window.__BEAT_CLIP));
+    bar.hidden=!window.__BEAT_BAR_OPEN;
   }
   window.__snbSyncBeatSelUI=syncBeatSelUI;
   document.addEventListener("click",function(e){
     if(!document.body.classList.contains("mode-edit")||document.body.classList.contains("snb-off-edit-beat-copy"))return;
-    var curMode=(typeof MODE!=="undefined")?MODE:"grid";
-    if(curMode==="score"){
-      var shHit=e.target&&e.target.closest&&e.target.closest("#score .msheet [data-beat]");
-      if(!shHit)return;
-      var ms=shHit.closest(".msheet");
-      if(!ms||!ms.dataset||!ms.dataset.measures)return;
-      var sm=parseInt(ms.dataset.measures,10)-1;
-      var sb=parseInt(shHit.dataset.beat,10);
-      if(isNaN(sm)||isNaN(sb)||sm<0)return;
-      e.preventDefault();e.stopPropagation();
-      if(e.shiftKey&&window.__SEL_BEAT&&window.__SEL_BEAT.m===sm){
-        var a0=(window.__SEL_BEAT.b0!=null?window.__SEL_BEAT.b0:window.__SEL_BEAT.b);
-        window.__SEL_BEAT={m:sm,b:a0,b0:Math.min(a0,sb),b1:Math.max(a0,sb)};
-      }else if(!e.shiftKey&&window.__SEL_BEAT&&window.__SEL_BEAT.m===sm&&(window.__SEL_BEAT.b0!=null?window.__SEL_BEAT.b0:window.__SEL_BEAT.b)===sb&&(window.__SEL_BEAT.b1!=null?window.__SEL_BEAT.b1:window.__SEL_BEAT.b)===sb){
+    var info=findBeatTarget(e.target);
+    if(!info)return;
+    if(Date.now()-suppressBeatClickAt<600){e.preventDefault();e.stopImmediatePropagation();return;}
+    e.preventDefault();e.stopImmediatePropagation();
+    window.__BEAT_BAR_OPEN=false;
+    if(window.__SEL_BEAT&&window.__SEL_BEAT.m===info.m){
+      var s0=window.__SEL_BEAT.b0!=null?window.__SEL_BEAT.b0:window.__SEL_BEAT.b;
+      var s1=window.__SEL_BEAT.b1!=null?window.__SEL_BEAT.b1:s0;
+      var lo=Math.min(s0,s1),hi=Math.max(s0,s1);
+      if(info.b===lo&&info.b===hi){
         window.__SEL_BEAT=null;
+      }else if(info.b===lo){
+        window.__SEL_BEAT={m:info.m,b:hi,b0:lo+1,b1:hi};
+      }else if(info.b===hi){
+        window.__SEL_BEAT={m:info.m,b:lo,b0:lo,b1:hi-1};
+      }else if(info.b>lo&&info.b<hi){
+        if(typeof msg==="function")msg("박 선택: 연속 범위 (끝 박 클릭으로 축소)");
       }else{
-        window.__SEL_BEAT={m:sm,b:sb,b0:sb,b1:sb};
+        var a0=s0;
+        window.__SEL_BEAT={m:info.m,b:a0,b0:Math.min(a0,info.b),b1:Math.max(a0,info.b)};
       }
-      syncBeatSelUI();
-      return;
-    }
-    if(curMode!=="grid")return;
-    var t=e.target&&e.target.closest&&e.target.closest("#sheet .cnt span.beat-num");
-    if(!t)return;
-    var m=parseInt(t.dataset.bm,10);
-    var b=parseInt(t.dataset.bb,10);
-    if(isNaN(m)||isNaN(b))return;
-    e.stopPropagation();
-    if(e.shiftKey&&window.__SEL_BEAT&&window.__SEL_BEAT.m===m){
-      var ga0=(window.__SEL_BEAT.b0!=null?window.__SEL_BEAT.b0:window.__SEL_BEAT.b);
-      window.__SEL_BEAT={m:m,b:ga0,b0:Math.min(ga0,b),b1:Math.max(ga0,b)};
-    }else if(!e.shiftKey&&window.__SEL_BEAT&&window.__SEL_BEAT.m===m&&(window.__SEL_BEAT.b0!=null?window.__SEL_BEAT.b0:window.__SEL_BEAT.b)===b&&(window.__SEL_BEAT.b1!=null?window.__SEL_BEAT.b1:window.__SEL_BEAT.b)===b){
-      window.__SEL_BEAT=null;
     }else{
-      window.__SEL_BEAT={m:m,b:b,b0:b,b1:b};
+      window.__SEL_BEAT={m:info.m,b:info.b,b0:info.b,b1:info.b};
+    }
+    if(window.__SEL_BEAT&&typeof SEL_MEASURES!=="undefined"&&Array.isArray(SEL_MEASURES)&&SEL_MEASURES.length){
+      SEL_MEASURES=[];
+      try{if(typeof render==="function")render();}catch(err){}
+      try{if(typeof score==="function")score();}catch(err){}
     }
     syncBeatSelUI();
+    if(typeof msg==="function"){
+      if(window.__SEL_BEAT){
+        var cs0=window.__SEL_BEAT.b0!=null?window.__SEL_BEAT.b0:window.__SEL_BEAT.b;
+        var cs1=window.__SEL_BEAT.b1!=null?window.__SEL_BEAT.b1:cs0;
+        var clo=Math.min(cs0,cs1),chi=Math.max(cs0,cs1);
+        msg("박 선택: "+(window.__SEL_BEAT.m+1)+"마디 "+(chi>clo?((clo+1)+"~"+(chi+1)+"박"):((clo+1)+"박")));
+      }else{
+        msg("박 선택 해제");
+      }
+    }
   },true);
+  document.addEventListener("contextmenu",function(e){
+    if(!document.body.classList.contains("mode-edit")||document.body.classList.contains("snb-off-edit-beat-copy"))return;
+    var info=findBeatTarget(e.target);
+    if(!info)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    openBeatMenuFor(info);
+  },true);
+  var beatLpTimer=0,beatLpX=0,beatLpY=0;
+  function cancelBeatLp(){if(beatLpTimer){clearTimeout(beatLpTimer);beatLpTimer=0;}}
+  document.addEventListener("touchstart",function(e){
+    if(!document.body.classList.contains("mode-edit")||document.body.classList.contains("snb-off-edit-beat-copy"))return;
+    if(!e.touches||e.touches.length!==1)return;
+    var info=findBeatTarget(e.target);
+    if(!info)return;
+    beatLpX=e.touches[0].clientX;beatLpY=e.touches[0].clientY;
+    cancelBeatLp();
+    beatLpTimer=setTimeout(function(){
+      beatLpTimer=0;
+      suppressBeatClickAt=Date.now();
+      openBeatMenuFor(info);
+    },350);
+  },{passive:true,capture:true});
+  document.addEventListener("touchmove",function(e){
+    if(!beatLpTimer||!e.touches||!e.touches.length)return;
+    if(Math.hypot(e.touches[0].clientX-beatLpX,e.touches[0].clientY-beatLpY)>18)cancelBeatLp();
+  },{passive:true,capture:true});
+  document.addEventListener("touchend",cancelBeatLp,{passive:true,capture:true});
+  document.addEventListener("touchcancel",cancelBeatLp,{passive:true,capture:true});
   var shRoot=document.getElementById("sheet");
   if(shRoot&&window.MutationObserver){
     new MutationObserver(function(){setTimeout(syncBeatSelUI,0);}).observe(shRoot,{childList:true});
@@ -12464,7 +12871,7 @@ body.mode-edit:not(.focus-open) #sheet .cnt span.beat-num{
     {id:"snb-score-opt-backdrop",close:function(){var btn=document.getElementById("snb-score-opt-close");if(btn)btn.click();else{var el=document.getElementById("snb-score-opt-backdrop");if(el)el.hidden=true;}}},
     {id:"snb-pin-backdrop",close:function(){var el=document.getElementById("snb-pin-backdrop");if(el)el.hidden=true;}},
     {id:"sub-edit",close:function(){var el=document.getElementById("sub-edit");if(el)el.hidden=true;var sm=document.getElementById("sub-more");if(sm)sm.hidden=true;document.body.classList.remove("snb-edit-sub-open");if(typeof CURMENU!=="undefined"&&CURMENU==="edit")CURMENU="";}},
-    {id:"snb-beat-sel-bar",close:function(){window.__SEL_BEAT=null;var el=document.getElementById("snb-beat-sel-bar");if(el)el.hidden=true;document.querySelectorAll("#sheet .snb-beat-sel-head").forEach(function(x){x.classList.remove("snb-beat-sel-head");});document.querySelectorAll("#sheet .snb-beat-sel-col").forEach(function(x){x.classList.remove("snb-beat-sel-col");});document.querySelectorAll("#score .snb-score-beat-sel-rect,#score .snb-score-beat-sel-pill").forEach(function(x){x.remove();});document.querySelectorAll("#score .snb-score-beat-sel-txt").forEach(function(x){x.classList.remove("snb-score-beat-sel-txt");});}}
+    {id:"snb-beat-sel-bar",close:function(){window.__BEAT_BAR_OPEN=false;window.__SEL_BEAT=null;var el=document.getElementById("snb-beat-sel-bar");if(el)el.hidden=true;document.querySelectorAll("#sheet .snb-beat-sel-head").forEach(function(x){x.classList.remove("snb-beat-sel-head");});document.querySelectorAll("#sheet .snb-beat-sel-col").forEach(function(x){x.classList.remove("snb-beat-sel-col");});document.querySelectorAll("#score .snb-score-beat-sel-rect,#score .snb-score-beat-sel-pill").forEach(function(x){x.remove();});document.querySelectorAll("#score .snb-score-beat-sel-txt").forEach(function(x){x.classList.remove("snb-score-beat-sel-txt");});}}
   ];
   var snbClosingLock=false;
   var snbPrevHidden={};
@@ -12856,12 +13263,6 @@ body.snb-off-edit-beat-copy #snb-beat-sel-bar{display:none!important}
     margin: 0 !important;
     border-radius: 14px !important;
     box-sizing: border-box !important;
-  }
-  #snb-beat-sel-bar {
-    left: 50% !important;
-    right: auto !important;
-    transform: translateX(-50%) !important;
-    bottom: 88px !important;
   }
   /* PC 편집·악보·목록·학습에서도 재생과 동일하게 한줄 마디수(--play-cols, 기본 4)로 테두리 없이 깔끔하게 배치 */
   body:not(.focus-open) #score.snb-pc-grid {
@@ -18804,8 +19205,8 @@ body:not([data-menu="practice"]):not(.mode-play) #snb-bp-pill{display:none!impor
   }
   body[data-menu="edit"]:not(.focus-open) .sheet .mtitle:hover,
   body[data-menu="edit"]:not(.focus-open) .msheet .mtitle:hover{
-    background:#eff6ff!important;
-    box-shadow:inset 0 0 0 1px #93c5fd!important;
+    background:transparent!important;
+    box-shadow:none!important;
   }
   body[data-menu="edit"]:not(.focus-open) .sheet.loop:not(.sel-measure),
   body[data-menu="edit"]:not(.focus-open) .msheet.loop:not(.sel-measure),
@@ -19134,30 +19535,47 @@ body:not([data-menu="practice"]):not(.mode-play) #snb-bp-pill{display:none!impor
       return;
     }
     if(!isPcEdit())return;
-    var hasMod=!!(e.ctrlKey||e.metaKey||e.shiftKey);
+    if(e.target&&e.target.closest&&e.target.closest("[data-beat],.beat-num"))return;
     var card=cardEl(e.target);
     if(!card)return;
-    if(!hasMod&&!isMeasureMarginClick(e.target,card))return;
+    if(!isMeasureMarginClick(e.target,card))return;
     var idx=measureIdxOf(card);
     if(idx<0)return;
     e.preventDefault();
     e.stopPropagation();
     if(typeof SEL_MEASURES==="undefined"||!Array.isArray(SEL_MEASURES))return;
     var cur=selMeasures().slice();
-    if(e.shiftKey&&lastSelAnchor>=0&&lastSelAnchor<S.m){
-      var a=Math.min(lastSelAnchor,idx),b=Math.max(lastSelAnchor,idx);
-      var set={};cur.forEach(function(x){set[x]=true;});
-      for(var i=a;i<=b;i++)set[i]=true;
-      SEL_MEASURES=Object.keys(set).map(function(k){return parseInt(k,10);}).sort(function(x,y){return x-y;});
-    }else{
-      var pos=cur.indexOf(idx);
-      if(pos>=0)cur.splice(pos,1);else cur.push(idx);
-      SEL_MEASURES=cur.sort(function(x,y){return x-y;});
+    if(!cur.length){
+      SEL_MEASURES=[idx];
       lastSelAnchor=idx;
+    }else{
+      var mlo=cur[0],mhi=cur[cur.length-1];
+      if(idx===mlo&&idx===mhi){
+        SEL_MEASURES=[];
+        lastSelAnchor=-1;
+      }else if(idx===mlo){
+        SEL_MEASURES=cur.slice(1);
+        lastSelAnchor=SEL_MEASURES.length?SEL_MEASURES[SEL_MEASURES.length-1]:-1;
+      }else if(idx===mhi){
+        SEL_MEASURES=cur.slice(0,-1);
+        lastSelAnchor=SEL_MEASURES.length?SEL_MEASURES[0]:-1;
+      }else if(idx>mlo&&idx<mhi){
+        try{if(typeof msg==="function")msg("마디 선택: 연속 범위 (끝 마디 클릭으로 축소)");}catch(err){}
+      }else{
+        var anchor=(lastSelAnchor>=0&&lastSelAnchor<S.m)?lastSelAnchor:mlo;
+        var a=Math.min(anchor,idx),b=Math.max(anchor,idx);
+        var next=[];for(var i=a;i<=b;i++)next.push(i);
+        SEL_MEASURES=next;
+      }
+    }
+    if(SEL_MEASURES.length){
+      window.__SEL_BEAT=null;
+      window.__BEAT_BAR_OPEN=false;
+      try{if(typeof window.__snbSyncBeatSelUI==="function")window.__snbSyncBeatSelUI();}catch(err){}
     }
     try{if(typeof render==="function")render();}catch(err){}
     try{if(typeof score==="function")score();}catch(err){}
-    try{if(typeof msg==="function")msg(SEL_MEASURES.length?("선택된 마디: "+SEL_MEASURES.map(function(x){return (x+1);}).join(", ")+"마디 ("+SEL_MEASURES.length+"개)"):"마디 선택이 해제되었습니다.");}catch(err){}
+    try{if(typeof msg==="function")msg(SEL_MEASURES.length?("마디 선택: "+(SEL_MEASURES[0]+1)+(SEL_MEASURES.length>1?"~"+(SEL_MEASURES[SEL_MEASURES.length-1]+1):"")+"마디"):"마디 선택 해제");}catch(err){}
   },true);
   function clearAllSelected(){
     if(typeof SEL_MEASURES==="undefined"||!Array.isArray(SEL_MEASURES)||!SEL_MEASURES.length)return;
@@ -19433,7 +19851,7 @@ body:not([data-menu="practice"]):not(.mode-play) #snb-play-sel-layer{display:non
       lastPlayAnchor=mIdx;
     }
     renderPlaySelections();
-    try{if(typeof msg==="function")msg(PLAY_SEL.length?("선택된 마디: "+PLAY_SEL.map(function(x){return (x+1);}).join(", ")+"마디 ("+PLAY_SEL.length+"개)"):"마디 선택이 해제되었습니다.");}catch(err){}
+    try{if(typeof msg==="function")msg(PLAY_SEL.length?("마디 선택: "+PLAY_SEL.length+"마디"):"마디 선택 해제");}catch(err){}
   });
   document.addEventListener("keydown",function(e){
     if(e.key!=="Escape"||!isPcPlay())return;
@@ -20278,7 +20696,7 @@ body.snb-score-tab-transcribe #snb-pc-score-r > .spw-lbl::after{
 .snb-bld-foot{display:flex;gap:8px;}
 .snb-bld-foot button{flex:1;height:40px;border-radius:10px;font-size:.9rem;font-weight:800;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#334155;}
 .snb-bld-foot button.primary{width:100%;height:46px;font-size:1rem;background:#2563eb;border-color:#1d4ed8;color:#fff;}
-@media (max-width:480px){
+@media (max-width:899px){
   .snb-bld-row{grid-template-columns:62px 1fr 64px;padding:5px 6px;}
   .snb-bld-top{grid-template-columns:1fr 88px;}
 }
@@ -20949,7 +21367,6 @@ body.snb-off-common-menu-edit #help-panel .help-toc button[onclick*="help-edit"]
 body.snb-off-common-menu-play #help-panel .help-toc button[onclick*="help-play"],
 body.snb-off-common-menu-score #help-panel .help-toc button[onclick*="help-score"],
 body.snb-off-common-menu-rhythm #help-panel .help-toc button[onclick*="help-learn"],
-body.snb-off-common-menu-settings #help-panel .help-toc button[onclick*="help-settings"],
 #help-panel [data-snb-hidden="1"]{
   display:none!important;
 }
@@ -20960,8 +21377,7 @@ body.snb-off-common-menu-settings #help-panel .help-toc button[onclick*="help-se
     "help-edit":"snb-off-common-menu-edit",
     "help-play":"snb-off-common-menu-play",
     "help-score":"snb-off-common-menu-score",
-    "help-learn":"snb-off-common-menu-rhythm",
-    "help-settings":"snb-off-common-menu-settings"
+    "help-learn":"snb-off-common-menu-rhythm"
   };
   function syncHelpMenuVisibility(){
     var panel=document.getElementById("help-panel");
@@ -21024,7 +21440,7 @@ body.snb-off-common-menu-settings #help-panel .help-toc button[onclick*="help-se
   line-height:1.45!important;
 }
 </style>
-<style id="snb-help-toc-5-3-css">
+<style id="snb-help-toc-row-css">
 #help-panel .help-toc,
 body.mode-help #help-panel .help-toc{
   display:flex!important;
@@ -21032,23 +21448,44 @@ body.mode-help #help-panel .help-toc{
   gap:6px!important;
 }
 #help-panel .help-toc .snb-toc-sep{
-  flex:0 0 100%!important;
-  height:1px!important;
-  background:#e2e8f0!important;
-  margin:2px 0!important;
-  display:block!important;
+  display:none!important;
 }
-/* 1줄: 편집 · 재생 · 악보 · 리듬 · 도움말 (5등분) */
-#help-panel .help-toc button:nth-of-type(-n+5),
-body.mode-help #help-panel .help-toc button:nth-of-type(-n+5){
+/* 1줄: 편집 · 재생 · 악보 · 리듬 · 표기법 (5등분) */
+#help-panel .help-toc button,
+body.mode-help #help-panel .help-toc button{
   flex:1 1 calc(20% - 5px)!important;
   min-width:0!important;
 }
-/* 2줄: 설정 · 표기법 · 사용자모드 (3등분) */
-#help-panel .help-toc button:nth-of-type(n+6),
-body.mode-help #help-panel .help-toc button:nth-of-type(n+6){
-  flex:1 1 calc(33.333% - 5px)!important;
-  min-width:0!important;
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #help-summary-home{
+    background:var(--panel,#1f2d3b)!important;
+    border-color:var(--line,#35465a)!important;
+    color:var(--ink,#e6edf3)!important;
+  }
+  :root:not([data-theme="light"]) #help-summary-home .hsh-title{
+    color:#60a5fa!important;
+  }
+  :root:not([data-theme="light"]) #help-summary-home .hsh-card{
+    background:#17222d!important;
+    border-color:var(--line,#35465a)!important;
+  }
+  :root:not([data-theme="light"]) #help-summary-home .hsh-card ul{
+    color:#cbd5e1!important;
+  }
+  :root:not([data-theme="light"]) #help-summary-home .hsh-flow{
+    background:#172554!important;
+    color:#bfdbfe!important;
+  }
+  :root:not([data-theme="light"]) #help-panel .help-overview{
+    background:#17222d!important;
+    border-color:var(--line,#35465a)!important;
+    color:#e2e8f0!important;
+  }
+  :root:not([data-theme="light"]) #help-panel .help-toc button:not(.on){
+    background:#263445!important;
+    color:#e6edf3!important;
+    border-color:#35465a!important;
+  }
 }
 </style>
 <style id="snb-msg-show-col-css">
